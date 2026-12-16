@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Off-Grid Solar System Sizing: Generation, Storage and Backup | PVDesk</title>
+    <meta name="description" content="Size an off-grid solar system step by step: daily load, autonomy, LFP battery bank, worst-month array, inverter surge, charge controller limits and generator backup.">
+    <meta name="keywords" content="off grid solar system sizing, off grid battery bank sizing, off grid solar array size, lfp battery 48v, off grid inverter sizing, generator charging solar">
+    <meta name="author" content="PVDesk Engineering">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://pvdesk.website/off-grid-solar-system-sizing.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="Off-Grid Solar System Sizing: Generation, Storage and Backup | PVDesk">
+    <meta property="og:description" content="Size an off-grid solar system step by step: daily load, autonomy, LFP battery bank, worst-month array, inverter surge, charge controller limits and generator backup.">
+    <meta property="og:url" content="https://pvdesk.website/off-grid-solar-system-sizing.html">
+    <meta property="og:image" content="https://pvdesk.website/img/img-600x400-3.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Off-Grid Solar System Sizing: Generation, Storage and Backup | PVDesk">
+    <meta name="twitter:description" content="Size an off-grid solar system step by step: daily load, autonomy, LFP battery bank, worst-month array, inverter surge, charge controller limits and generator backup.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/img-600x400-3.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="img/logo-192.png">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&amp;family=Roboto:wght@500;700;900&amp;display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "url": "https://pvdesk.website/",
+          "logo": "https://pvdesk.website/img/logo-512.png",
+          "description": "Solar design, structures and calculators for engineers, installers, students and homeowners.",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": { "@id": "https://pvdesk.website/#organization" },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Off-Grid Solar System Sizing: Generation, Storage and Backup",
+      "description": "Size an off-grid solar system step by step: daily load, autonomy, LFP battery bank, worst-month array, inverter surge, charge controller limits and generator backup.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "System Planning",
+      "keywords": "off grid solar system sizing, off grid battery bank sizing, off grid solar array size, lfp battery 48v, off grid inverter sizing, generator charging solar",
+      "author": {
+        "@type": "Organization",
+        "name": "PVDesk Engineering",
+        "url": "https://pvdesk.website/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "PVDesk",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://pvdesk.website/img/logo-512.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pvdesk.website/off-grid-solar-system-sizing.html"
+      },
+      "image": "https://pvdesk.website/img/img-600x400-3.jpg"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pvdesk.website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://pvdesk.website/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Off-Grid Solar System Sizing: Generation, Storage and Backup",
+          "item": "https://pvdesk.website/off-grid-solar-system-sizing.html"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many days of autonomy do I need off-grid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two to three days for a full-time home with a generator or regular sunny spells, and three to five days where winter cloud is persistent and no generator is wanted. Each extra day adds roughly 25% to 30% to the battery cost."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I start with a smaller battery and add more later?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if the battery is in a separate cabinet, the busbars and cabling are sized for the final bank, and the added modules are the same voltage, chemistry and, ideally, age. Mixing a new battery with an old one in parallel can cause uneven current sharing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What size generator do I need to charge the battery?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Match it to the charger's output plus the simultaneous house load, and then make sure the generator will run loaded at 50% to 80% of its rating. For the 400 Ah, 48 V bank here, a 5 kW to 6 kW generator with a 60 A charger is a reasonable match."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the array larger than a grid-tied system for the same load?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because it must cover the worst month, recharge the battery after cloudy spells and make up for battery round-trip losses. A grid-tied array can use the annual average and export or import the difference."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="index.html" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="calculators.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="calculators.html">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="design-guides.html" class="nav-link">Guides</a></li>
+                    <li class="nav-item"><a href="blog.html" class="nav-link active">Blog</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="design-guides.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Design</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="solar-design-basics.html">PV System Design Basics</a>
+                            <a class="dropdown-item" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="solar-cable-sizing-guide.html">Cable Sizing</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="solar-mounting-structures-guide.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Structures</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="solar-mounting-structures-guide.html">Mounting Structures Guide</a>
+                            <a class="dropdown-item" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="contact.html#get-quote" class="btn btn-accent rounded-0 px-4 navbar-cta">Get a Design Quote<i class="fas fa-arrow-right ms-3"></i></a>
+                <div class="navbar-extra">
+                    <p class="section-eyebrow mb-2">Talk To PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="work-with-us.html">
+                        <i class="fas fa-drafting-compass"></i><span>Work With Us</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="img/img-600x400-3.jpg" class="page-header-bg" alt="">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="blog.html" class="text-white-50">Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">System Planning</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">Off-Grid Solar System Sizing: Generation, Storage and Backup</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i><a href="blog.html?category=planning" class="text-white-50">System Planning</a></span>
+                    <span><i class="fas fa-clock"></i>8 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published 2026-12-16</span>
+                    <span><i class="fas fa-drafting-compass"></i>PVDesk Engineering</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">Start with a measured daily load, then size the battery for the chosen days of autonomy, the array for the <strong>worst month's peak sun hours</strong>, and the inverter for the largest motor surge. For <strong>8 kWh per day, two days of autonomy and a 48 V LFP bank</strong>, expect roughly <strong>19 kWh of battery and a 3.3 kWp array</strong>, plus an 80 A MPPT controller and a small backup generator.</p>
+                    </div>
+
+                    <nav class="toc" aria-label="Table of contents">
+                        <p class="toc-title">In this article</p>
+                        <ol><li><a href="#fix-the-design-load-and-autonomy-first">Fix the design load and autonomy first</a></li><li><a href="#size-the-battery-bank">Size the battery bank</a></li><li><a href="#size-the-array-for-the-worst-month">Size the array for the worst month</a></li><li><a href="#inverter-charge-controller-and-backup-generator">Inverter, charge controller and backup generator</a></li><li><a href="#derates-margins-and-seasonal-reality">Derates, margins and seasonal reality</a></li><li><a href="#bottom-line">Bottom line</a></li></ol>
+                    </nav>
+                    <article class="article-body">
+                        <figure>
+                            <img src="img/img-600x400-3.jpg" alt="Off-grid solar power installation with battery bank, charge controller and inverter" loading="lazy" width="600" height="400">
+                            <figcaption>Off-grid sizing ties four choices together: daily load, days of storage, worst-month array output and a reliable way to recharge in cloudy weather.</figcaption>
+                        </figure>
+
+<h2 id="fix-the-design-load-and-autonomy-first">Fix the design load and autonomy first</h2>
+<p>Everything in an off-grid design hangs off two decisions: how much energy the house uses per day and how many sunless days the battery must cover. Neither should be guessed.</p>
+<p>Start with the <a href="load-calculator.html">load calculator</a> and an appliance-level audit. Use the average daily consumption across the year for the battery, but note the worst month's consumption as well, because winter lighting and pumps can coincide with the least sunshine. Separate essential loads from optional ones so that a cloudy week can be managed by turning something off.</p>
+<p>Then choose autonomy. Two days is a reasonable minimum for a full-time home in a climate with regular sunny spells; three to five days is more comfortable in cloudy winter regions, and many owners add a generator rather than doubling the battery. For a weekend cabin, autonomy of one to two days plus a generator is normal.</p>
+<p>The example in this article uses <strong>8 kWh per day</strong> of AC load, <strong>two days of autonomy</strong>, a <strong>48 V lithium iron phosphate (LFP)</strong> battery, and an inverter with <strong>92% efficiency</strong>.</p>
+<h2 id="size-the-battery-bank">Size the battery bank</h2>
+<p>The nominal battery capacity must cover the daily load times the autonomy days, allowing for the depth of discharge you want to use and the inverter's conversion loss. Wiring losses between battery and inverter are separate; add a few percent if the run is long.</p>
+<div class="formula-box">E_batt = daily kWh × autonomy days / (DoD × η_inverter)<br>8 × 2 / (0.90 × 0.92) = 19.3 kWh</div>
+<p>At 48 V nominal, 19.3 kWh corresponds to 19,300 / 48 ≈ 402 Ah. The nearest standard bank is <strong>400 Ah at 48 V, or 19.2 kWh</strong>. With LFP's 90% usable depth, the bank delivers about 17.3 kWh from its terminals and about 15.9 kWh at the inverter output, just under two full days of the 8 kWh load.</p>
+<p>Why LFP is the usual choice for a new off-grid build: 80% to 90% depth of discharge, high round-trip efficiency, long cycle life and no regular watering. Compare that with lead-acid, which is cheaper per kWh upfront but should only be cycled to 50% and loses capacity at low temperatures.</p>
+<p>Check the peak charge and discharge current against the bank's rating. A 400 Ah LFP bank rated at 0.5C can accept 200 A and deliver 200 A continuously, far more than this design needs, but the inverter's surge current and the charge controller's maximum output must still be checked against it.</p>
+<h2 id="size-the-array-for-the-worst-month">Size the array for the worst month</h2>
+<p>The array must do two jobs: replace daily consumption and recharge the battery after cloudy days. Design on the worst month's peak sun hours, not the annual average.</p>
+<p>For the example, assume the worst month offers <strong>4.0 peak sun hours</strong> per day on the array plane, and the array-to-AC efficiency is <strong>0.75</strong>. That figure bundles soiling, temperature, mismatch, MPPT conversion, battery round-trip loss and inverter efficiency.</p>
+<div class="formula-box">kWp = daily kWh / (PSH_worst × PR_system)<br>8 / (4.0 × 0.75) = 2.67 kWp</div>
+<p>Add a margin for ageing, unusually cloudy weeks and loads that exceed the audit, say 15% to 20%, and the target becomes about 3.1 kWp to 3.2 kWp. Six 550 W modules give <strong>3.3 kWp</strong>. In the worst month they produce 3.3 × 4.0 × 0.75 ≈ 9.9 kWh per day, a 24% surplus over the 8 kWh load, which recovers some of what the battery lost during cloudy spells.</p>
+<table><thead><tr><th>Month (illustrative)</th><th>PSH</th><th>AC energy from 3.3 kWp at PR 0.75</th></tr></thead><tbody><tr><td>December</td><td>2.5</td><td>6.2 kWh per day</td></tr><tr><td>January (worst month)</td><td>4.0</td><td>9.9 kWh per day</td></tr><tr><td>April</td><td>5.2</td><td>12.9 kWh per day</td></tr><tr><td>July</td><td>5.5</td><td>13.6 kWh per day</td></tr></tbody></table>
+<p>In December the array produces less than the load, so the battery or generator must carry the difference, which is why autonomy and a backup charge source are part of the design rather than an optional extra.</p>
+<h2 id="inverter-charge-controller-and-backup-generator">Inverter, charge controller and backup generator</h2>
+<p><strong>Inverter.</strong> Size for the highest simultaneous load, not the daily energy. From the load audit, assume the base load is 2.5 kW and the well pump adds a 2.2 kW surge for a second. A <strong>5 kW continuous inverter with 10 kW surge for 5 seconds</strong> covers that with margin. Check the surge rating is specified for the load type you have: motors and compressors are harder to start than resistive heaters.</p>
+<p><strong>Charge controller.</strong> The MPPT controller must accept the array's cold-weather open-circuit voltage and its full short-circuit current. The example array has six 550 W modules, each with Voc around 49.5 V at 25 °C. At −10 °C, string voltage rises roughly 9%, so three modules in series reach 3 × 49.5 × 1.09 ≈ 162 V. Choose a controller rated at 250 V input, or arrange the array as two in series per string. The output current at 48 V nominal charging is roughly 3,250 W / 54 V ≈ 60 A; an <strong>80 A, 250 V MPPT controller</strong> leaves headroom. The array can be wired as three parallel strings of two modules, giving about 108 V at the coldest expected temperature and around 40 A of array current.</p>
+<p><strong>Generator and charger.</strong> A generator is chosen for the power the charger can put into the battery, plus the house load running at the same time. Charging at 0.15C for the 400 Ah bank is 60 A, which at 54 V is about 3.2 kW into the battery. With charger efficiency around 0.85, the generator needs about 3.8 kW for charging, plus roughly 1 kW of simultaneous house load, so a <strong>5 kW to 6 kW generator</strong> is sensible. Bigger is not better: a generator run at less than half load for hours is inefficient and can wet-stack a diesel engine. Make sure the charger and generator are compatible, and set the charger's absorption voltage to the battery manufacturer's specification.</p>
+<h2 id="derates-margins-and-seasonal-reality">Derates, margins and seasonal reality</h2>
+<p>A resilient off-grid design carries explicit margins rather than hoping the weather cooperates:</p>
+<ul><li><strong>Battery usable energy</strong> is below nominal because of depth of discharge, inverter efficiency and cold-cell capacity reduction. LFP loses usable capacity at low temperatures, and many systems heat the battery or derate charging below freezing.</li><li><strong>Array yield</strong> falls with heat, dust, snow cover and partial shading. Allow 15% to 25% extra array capacity if the site is dusty, shaded part of the day or snow-prone.</li><li><strong>Ageing</strong> reduces both battery capacity and module output. A 10% capacity fade over the first decade is a reasonable planning allowance.</li><li><strong>Load creep</strong> is common once people live off-grid; add 10% to 20% to the audited load.</li><li><strong>Maintenance and monitoring</strong> matter more than for a grid-tied system. Remote monitoring, a battery state-of-charge display and a low-voltage alarm are basic equipment, not luxuries.</li></ul>
+<div class="callout callout-warning"><strong class="callout-title">Do not double count battery losses</strong><p>Use one efficiency chain and stick to it. If your PR for the array already includes battery round-trip and inverter losses, do not apply them again when checking daily output. In this example, PR 0.75 covers array-to-AC including the battery round trip.</p></div>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="how-many-days-of-autonomy-do-i-need-off-grid">How many days of autonomy do I need off-grid?</h3>
+<p>Two to three days for a full-time home with a generator or regular sunny spells, and three to five days where winter cloud is persistent and no generator is wanted. Each extra day adds roughly 25% to 30% to the battery cost.</p>
+<h3 id="can-i-start-with-a-smaller-battery-and-add-more-later">Can I start with a smaller battery and add more later?</h3>
+<p>Yes, if the battery is in a separate cabinet, the busbars and cabling are sized for the final bank, and the added modules are the same voltage, chemistry and, ideally, age. Mixing a new battery with an old one in parallel can cause uneven current sharing.</p>
+<h3 id="what-size-generator-do-i-need-to-charge-the-battery">What size generator do I need to charge the battery?</h3>
+<p>Match it to the charger's output plus the simultaneous house load, and then make sure the generator will run loaded at 50% to 80% of its rating. For the 400 Ah, 48 V bank here, a 5 kW to 6 kW generator with a 60 A charger is a reasonable match.</p>
+<h3 id="why-is-the-array-larger-than-a-grid-tied-system-for-the-same-load">Why is the array larger than a grid-tied system for the same load?</h3>
+<p>Because it must cover the worst month, recharge the battery after cloudy spells and make up for battery round-trip losses. A grid-tied array can use the annual average and export or import the difference.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p>Off-grid sizing is a chain: load audit, autonomy, battery capacity, worst-month array, inverter surge and charge source. For 8 kWh per day with two days of autonomy, a 48 V, 400 Ah LFP bank (19.2 kWh), a 3.3 kWp array, an 80 A MPPT controller and a 5 kW to 6 kW generator form a coherent design. Measure the real load before buying, keep the efficiency assumptions in one place, and size the cables and fuses for the final currents. Use the <a href="battery-calculator.html">battery calculator</a>, the <a href="pv-sizing-calculator.html">PV sizing calculator</a> and the <a href="load-calculator.html">load calculator</a> to test your own numbers.</p>
+                    </article>
+
+                    <div class="blog-author-box">
+                        <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                        <div>
+                            <p class="blog-author-name mb-1">PVDesk Engineering</p>
+                            <p class="mb-0">PVDesk publishes practical solar design, mounting structure and battery
+                                engineering resources, plus free calculators. Questions or corrections? <a href="contact.html">Get in touch</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="blog-related mt-5">
+                        <span class="section-eyebrow">Keep Reading</span>
+                        <h2 class="mt-2 mb-4">Related articles</h2>
+                        <div class="row g-4">
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="solar-load-audit-worksheet.html" class="guide-card-media">
+                                    <img src="img/img-600x400-1.jpg" alt="Notebook and calculator on a table beside a home appliance energy worksheet" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <span class="guide-tag">System Planning</span>
+                                    <h3><a href="solar-load-audit-worksheet.html">Solar Load Audit: Building a Daily kWh Worksheet</a></h3>
+                                    <p>Build an appliance-level solar load audit: watts, hours, duty cycles, standby loads, seasonal variation and diversity, with a worked daily kWh table for a small home.</p>
+                                    <a class="guide-more" href="solar-load-audit-worksheet.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="solar-system-size-kwh-to-kwp.html" class="guide-card-media">
+                                    <img src="img/img-600x400-2.jpg" alt="Rooftop solar array sized from a daily household electricity consumption figure" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <span class="guide-tag">System Planning</span>
+                                    <h3><a href="solar-system-size-kwh-to-kwp.html">How to Convert Daily kWh Needs into a Solar System Size</a></h3>
+                                    <p>Turn a daily kWh figure into a solar array size in kWp: the formula, performance ratio, worked example, module count, roof area, DC/AC ratio and seasonal checks.</p>
+                                    <a class="guide-more" href="solar-system-size-kwh-to-kwp.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="solar-payback-period-calculation.html" class="guide-card-media">
+                                    <img src="img/img-600x400-4.jpg" alt="Household electricity meter and a spreadsheet showing solar payback cash flows" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <span class="guide-tag">System Planning</span>
+                                    <h3><a href="solar-payback-period-calculation.html">Solar Payback Period Calculation with Tariffs and Degradation</a></h3>
+                                    <p>Calculate solar payback with self-consumption, export tariffs, degradation, O&amp;M and inverter replacement: a clearly labelled worked example, cash-flow table and sensitivity.</p>
+                                    <a class="guide-more" href="solar-payback-period-calculation.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                        </div>
+                    </div>
+
+                    <nav class="blog-pager" aria-label="More articles">
+                        <a class="blog-pager-link" href="solar-system-size-kwh-to-kwp.html"><span><i class="fas fa-arrow-left me-2"></i>Previous</span>How to Convert Daily kWh Needs into a Solar System Size</a>
+                        <a class="blog-pager-link text-md-end" href="solar-payback-period-calculation.html"><span>Next<i class="fas fa-arrow-right ms-2"></i></span>Solar Payback Period Calculation with Tariffs and Degradation</a>
+                    </nav>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="sidebar-box">
+                        <h4>Free Solar Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="calculators.html">All calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>More in System Planning</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="solar-load-audit-worksheet.html">Solar Load Audit: Building a Daily kWh Worksheet</a></li>
+                            <li><a href="solar-system-size-kwh-to-kwp.html">How to Convert Daily kWh Needs into a Solar System Size</a></li>
+                            <li><a href="solar-payback-period-calculation.html">Solar Payback Period Calculation with Tariffs and Degradation</a></li>
+                            <li><a href="solar-panel-count-roof-area.html">How Many Solar Panels Fit Your Roof? Area, Layout and Wattage</a></li>
+                            <li><a href="grid-tied-vs-hybrid-vs-off-grid.html">Grid-Tied vs Hybrid vs Off-Grid Solar: Which Fits Your Site?</a></li>
+                            <li><a href="solar-system-monitoring-metrics.html">What to Track in Solar Monitoring: Yield, PR and Alarms</a></li>
+                        </ul>
+                        <a class="guide-more d-inline-block mt-3" href="blog.html?category=planning">View all System Planning<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Core Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
+                            <li><a href="solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
+                            <li><a href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Need a design review?</h4>
+                        <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
+                        <a href="work-with-us.html" class="btn btn-accent rounded-0 px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+
+
+    <!-- Footer Start -->
+    <div class="footer mt-5 pt-5">
+        <div class="container py-4">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <a href="index.html" class="footer-brand" aria-label="PVDesk home">
+                        <img src="img/logo-mark.svg" alt="" width="40" height="40">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="mb-3">Solar design, structures and calculators. Practical engineering resources for
+                        homeowners, solar engineers, installers, students and EPC teams &mdash; worldwide.</p>
+                    <p class="mb-2"><i class="fas fa-phone-alt text-accent me-3"></i><a href="tel:+923171084016">0317 1084016</a></p>
+                    <p class="mb-2"><i class="fab fa-whatsapp text-accent me-3"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></p>
+                    <p class="mb-2"><i class="fas fa-envelope text-accent me-3"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></p>
+                    <p class="mb-0"><i class="fas fa-globe text-accent me-3"></i>Online, serving a worldwide audience</p>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Free Calculators</h5>
+                    <a class="btn btn-link" href="load-calculator.html">Solar Load Calculator</a>
+                    <a class="btn btn-link" href="pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                    <a class="btn btn-link" href="battery-calculator.html">Battery Bank Sizing</a>
+                    <a class="btn btn-link" href="calculators.html">All Calculators</a>
+                    <h5 class="mb-4 mt-4">Company</h5>
+                    <a class="btn btn-link" href="about.html">About PVDesk</a>
+                    <a class="btn btn-link" href="blog.html">PVDesk Blog</a>
+                    <a class="btn btn-link" href="contact.html">Contact</a>
+                    <a class="btn btn-link" href="work-with-us.html">Work With Us</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Solar Design Guides</h5>
+                    <a class="btn btn-link" href="solar-design-basics.html">How to Design a PV System</a>
+                    <a class="btn btn-link" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                    <a class="btn btn-link" href="solar-string-sizing-guide.html">String Sizing</a>
+                    <a class="btn btn-link" href="solar-cable-sizing-guide.html">Cable Sizing</a>
+                    <a class="btn btn-link" href="battery-bank-sizing-guide.html">Battery Bank Sizing</a>
+                    <a class="btn btn-link" href="solar-site-survey-checklist.html">Site Survey Checklist</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Structures &amp; More</h5>
+                    <a class="btn btn-link" href="solar-mounting-structures-guide.html">Solar Mounting Structures</a>
+                    <a class="btn btn-link" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                    <a class="btn btn-link" href="design-guides.html">All Guides</a>
+                    <h5 class="mb-4 mt-4">Legal</h5>
+                    <a class="btn btn-link" href="privacy-policy.html">Privacy Policy</a>
+                    <a class="btn btn-link" href="terms.html">Terms of Use</a>
+                    <a class="btn btn-link" href="disclaimer.html">Engineering Disclaimer</a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <span id="footer-year">2026</span> <a href="index.html">PVDesk</a>. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        Template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <div class="mobile-action-bar">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="calculators.html"><i class="fas fa-calculator"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="design-guides.html"><i class="fas fa-book-open"></i><span>Guides</span></a>
+    </div>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm rounded-0 px-3 py-2" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/enquiry-form.js"></script>
+</body>
+
+</html>

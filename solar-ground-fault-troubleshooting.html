@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Array Ground Fault and Insulation Fault Finding | PVDesk</title>
+    <meta name="description" content="Insulation faults trip solar inverters and are easy to misdiagnose. Find the damaged string safely with isolation, Riso testing and a logical split.">
+    <meta name="keywords" content="solar ground fault, pv insulation resistance, riso fault inverter, solar dc earth fault, megger test solar, solar cable damage">
+    <meta name="author" content="PVDesk Engineering">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://pvdesk.website/solar-ground-fault-troubleshooting.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="Solar Array Ground Fault and Insulation Fault Finding | PVDesk">
+    <meta property="og:description" content="Insulation faults trip solar inverters and are easy to misdiagnose. Find the damaged string safely with isolation, Riso testing and a logical split.">
+    <meta property="og:url" content="https://pvdesk.website/solar-ground-fault-troubleshooting.html">
+    <meta property="og:image" content="https://pvdesk.website/img/img-600x400-6.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Solar Array Ground Fault and Insulation Fault Finding | PVDesk">
+    <meta name="twitter:description" content="Insulation faults trip solar inverters and are easy to misdiagnose. Find the damaged string safely with isolation, Riso testing and a logical split.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/img-600x400-6.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="img/logo-192.png">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&amp;family=Roboto:wght@500;700;900&amp;display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "url": "https://pvdesk.website/",
+          "logo": "https://pvdesk.website/img/logo-512.png",
+          "description": "Solar design, structures and calculators for engineers, installers, students and homeowners.",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": { "@id": "https://pvdesk.website/#organization" },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Solar Array Ground Fault and Insulation Fault Finding",
+      "description": "Insulation faults trip solar inverters and are easy to misdiagnose. Find the damaged string safely with isolation, Riso testing and a logical split.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "Maintenance & Troubleshooting",
+      "keywords": "solar ground fault, pv insulation resistance, riso fault inverter, solar dc earth fault, megger test solar, solar cable damage",
+      "author": {
+        "@type": "Organization",
+        "name": "PVDesk Engineering",
+        "url": "https://pvdesk.website/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "PVDesk",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://pvdesk.website/img/logo-512.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pvdesk.website/solar-ground-fault-troubleshooting.html"
+      },
+      "image": "https://pvdesk.website/img/img-600x400-6.jpg"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pvdesk.website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://pvdesk.website/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Solar Array Ground Fault and Insulation Fault Finding",
+          "item": "https://pvdesk.website/solar-ground-fault-troubleshooting.html"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I reset the inverter and keep running with an R_iso fault?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The inverter is reporting a real leakage path. Resetting may restore production briefly, but the fault remains and can worsen into a shock or fire risk. Isolate the array and have it tested."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the fault only appear when it rains?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Water is reaching a live part. The usual culprits are a connector that is not fully mated, a cracked junction box, or cable with damaged insulation sitting in a puddle. Dry weather hides the fault without fixing it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is a ground fault different from a residual current trip?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A ground fault is the physical leakage path. A residual current trip is the protection device responding to it. The inverter may report either an R_iso value, a residual current fault, or both, depending on the model and the size of the leakage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a low insulation reading always a fault?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not always. Very humid conditions, long cable runs and some inverter measurement methods produce lower readings than a dry laboratory test. Compare against the commissioning value and the manufacturer's threshold, and look for a trend rather than a single number."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="index.html" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="calculators.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="calculators.html">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="design-guides.html" class="nav-link">Guides</a></li>
+                    <li class="nav-item"><a href="blog.html" class="nav-link active">Blog</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="design-guides.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Design</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="solar-design-basics.html">PV System Design Basics</a>
+                            <a class="dropdown-item" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="solar-cable-sizing-guide.html">Cable Sizing</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="solar-mounting-structures-guide.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Structures</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="solar-mounting-structures-guide.html">Mounting Structures Guide</a>
+                            <a class="dropdown-item" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="contact.html#get-quote" class="btn btn-accent rounded-0 px-4 navbar-cta">Get a Design Quote<i class="fas fa-arrow-right ms-3"></i></a>
+                <div class="navbar-extra">
+                    <p class="section-eyebrow mb-2">Talk To PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="work-with-us.html">
+                        <i class="fas fa-drafting-compass"></i><span>Work With Us</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="img/img-600x400-6.jpg" class="page-header-bg" alt="">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="blog.html" class="text-white-50">Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Maintenance &amp; Troubleshooting</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">Solar Array Ground Fault and Insulation Fault Finding</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i><a href="blog.html?category=maintenance" class="text-white-50">Maintenance &amp; Troubleshooting</a></span>
+                    <span><i class="fas fa-clock"></i>8 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published 2026-12-16</span>
+                    <span><i class="fas fa-drafting-compass"></i>PVDesk Engineering</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">A ground or insulation fault means DC current has found a path to earth through damaged cable, water or a failed component. The inverter reports it as a low R_iso value or a residual current trip. Only a qualified electrician should test it: the array stays live in daylight and a DC fault can arc.</p>
+                    </div>
+
+                    <nav class="toc" aria-label="Table of contents">
+                        <p class="toc-title">In this article</p>
+                        <ol><li><a href="#what-an-insulation-fault-is">What an insulation fault is</a></li><li><a href="#how-the-inverter-detects-it">How the inverter detects it</a></li><li><a href="#common-causes">Common causes</a></li><li><a href="#safe-isolation-before-any-testing">Safe isolation before any testing</a></li><li><a href="#locating-the-faulty-string-and-repairing-it">Locating the faulty string and repairing it</a></li><li><a href="#preventing-repeat-faults">Preventing repeat faults</a></li><li><a href="#bottom-line">Bottom line</a></li></ol>
+                    </nav>
+                    <article class="article-body">
+                        <figure>
+                            <img src="img/img-600x400-6.jpg" alt="Technician testing solar string insulation resistance with the inverter isolated" loading="lazy" width="600" height="400">
+                            <figcaption>An insulation fault is a path to earth. Finding it means splitting the array until the faulty section is isolated.</figcaption>
+                        </figure>
+
+<h2 id="what-an-insulation-fault-is">What an insulation fault is</h2>
+<p>Every PV array has an insulation system: the cable jacket, module backsheet, junction box potting, connector seals and the frame. In a healthy array, the resistance between the live DC conductors and earth is very high, typically tens or hundreds of megohms. An insulation fault is a reduction in that resistance, which lets a small current leak to earth.</p>
+<p>The current may be microamps, or it may be amps if a conductor is touching the frame or a wet junction box. Either way, the fault compromises the safety of the installation and often trips the inverter before it becomes dangerous.</p>
+<p>Two different measurements get confused:</p>
+<ul><li><strong>Insulation resistance (R_iso)</strong> is a passive measurement of the leakage path, expressed in MΩ. Inverters measure it at startup and periodically during operation.</li><li><strong>Residual current</strong> is the operating current imbalance between the positive and negative conductors, measured in mA. A residual current device or the inverter's own monitoring trips on it.</li></ul>
+<p>A fault can be a hard short to earth, a soft moisture path that appears only in rain, or an intermittent connection that shows up when the array warms up and expands.</p>
+<h2 id="how-the-inverter-detects-it">How the inverter detects it</h2>
+<p>Before connecting to the grid, most inverters run an insulation test: they apply a voltage between the array and earth and measure the resulting current. If the calculated resistance is below the configured threshold, the inverter refuses to start and displays an R_iso fault.</p>
+<p>Thresholds vary by model and grid code. A common commissioning criterion for arrays up to 1,000 V is at least 1 MΩ, and many inverters alarm below a figure in that region. Treat the manufacturer's value as the reference and the standard for your jurisdiction as the requirement.</p>
+<div class="formula-box">R_iso = V_test ÷ I_leak<br>Example: 500 V test voltage ÷ 250 µA leakage = 2 MΩ</div>
+<p>A reading that is low but not zero usually means moisture or partial damage. A reading close to zero means a solid connection between a live conductor and earth, which needs immediate isolation.</p>
+<div class="callout callout-warning"><strong class="callout-title">DC faults do not self-clear</strong><p>A PV array cannot be switched off while it is illuminated. There is no safe way to "just have a look" at a suspected DC fault without isolating and proving dead. Work on the DC side only with a qualified electrician using DC-rated test equipment and arc-rated protective clothing.</p></div>
+<h2 id="common-causes">Common causes</h2>
+<table><thead><tr><th>Cause</th><th>Typical sign</th><th>Where to look</th></tr></thead><tbody><tr><td>Water in a junction box or connector</td><td>Fault appears after rain, clears when dry</td><td>Connector pairs, module junction boxes</td></tr><tr><td>Rodent damage</td><td>Chewed insulation, fault on one string</td><td>Cable runs near ground, under arrays, in loft spaces</td></tr><tr><td>Pinched or abraded cable</td><td>Fault after installation or roof work</td><td>Cable clips, roof edges, metal penetrations</td></tr><tr><td>Damaged backsheet</td><td>Cracked or burnt patch, low R_iso</td><td>Module rear, especially near frames</td></tr><tr><td>Failed connector</td><td>Discoloured or melted housing</td><td>MC4 pairs, combiner box entries</td></tr><tr><td>Damaged module glass</td><td>Crack with water ingress</td><td>Impact points, hail damage</td></tr><tr><td>Moisture in the inverter DC compartment</td><td>Fault in humid weather</td><td>Glands, cable entries, breathers</td></tr><tr><td>Cable UV degradation</td><td>Brittle jacket, cracks near supports</td><td>Exposed runs without conduit</td></tr></tbody></table>
+<p>The pattern in time is as useful as the location. A fault that appears only during rain points to water ingress. One that appears in the early morning points to condensation. One that follows a storm points to mechanical damage. One that appears after a roof repair points to a screw or a clamp.</p>
+<h2 id="safe-isolation-before-any-testing">Safe isolation before any testing</h2>
+<p>The sequence matters more than the instrument.</p>
+<ol><li><strong>Notify and secure the area.</strong> Keep others away from the array and the inverter.</li><li><strong>Shut down in the correct order.</strong> Usually the inverter is switched off at the AC isolator first, then the DC isolator, following the manufacturer's procedure.</li><li><strong>Wait for the discharge time.</strong> Inverter capacitors hold charge after shutdown; the manual states how long.</li><li><strong>Isolate each string.</strong> Open the DC isolators or disconnect the string connectors at the combiner, using insulated tools and DC-rated equipment.</li><li><strong>Prove dead.</strong> Measure between positive and negative, positive and earth, negative and earth with a tester rated for the system voltage. Confirm the tester works before and after.</li><li><strong>Lock off and tag.</strong> Treat the array as live at all times when modules are illuminated, even with isolators open.</li></ol>
+<p>Only after isolation should anyone test insulation resistance. A megger applies a high voltage to the circuit, so the inverter, monitoring hardware and any surge protection must be disconnected first. Test voltage selection follows the system rating and the applicable standard: 250 V, 500 V or 1,000 V DC are common, and the test voltage must never exceed the rating of the components being tested.</p>
+<h2 id="locating-the-faulty-string-and-repairing-it">Locating the faulty string and repairing it</h2>
+<p>Divide and conquer. With all strings isolated, test each string's insulation resistance at the combiner. The faulty string will read far lower than the rest. If the array has only one string, test sections of it by disconnecting module connectors, working from the middle outward.</p>
+<p>Then inspect the suspect string physically:</p>
+<ul><li>Look for water staining, corrosion or discolouration at every connector.</li><li>Check cable runs for rodent damage, abrasion against metal, and sharp bends at clips.</li><li>Look at the rear of each module for backsheet damage, burnt spots or delamination.</li><li>Check that connectors are the same brand and type, fully mated, and not carrying water.</li></ul>
+<p>A fault that clears after a dry spell is a moisture fault. Drying is not a repair: find the entry point and reseal or replace the component. Re-crimp or replace damaged connectors rather than taping them, and replace cable sections that have lost jacket integrity.</p>
+<p>After repair, repeat the insulation test on the whole array and record the value. Then compare it at the next service. A downward trend over a year is a warning, even if the value is still above the threshold.</p>
+<h2 id="preventing-repeat-faults">Preventing repeat faults</h2>
+<p>Most repeat faults come from the original installation rather than wear. Cable supported only by zip ties on a sharp roof edge will fail again. Connectors crimped with the wrong tool will corrode again. A junction box that collects water needs a drip loop, not a fresh gasket alone.</p>
+<p>Use double-insulated, UV-rated DC cable, support it at regular intervals, and keep it out of standing water. Fit rodent mesh at entry points. Route cable so it does not rest on the roof surface where debris and water collect. Follow the <a href="solar-cable-sizing-guide.html">cable sizing guide</a> for current capacity and the <a href="solar-mc4-connector-safety.html">connector safety guide</a> for mating and crimping practice.</p>
+<p>Keep an insulation resistance record from commissioning onward. A baseline of 200 MΩ falling to 5 MΩ over three years tells you something is degrading long before the inverter trips.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="can-i-reset-the-inverter-and-keep-running-with-an-r-iso-fault">Can I reset the inverter and keep running with an R_iso fault?</h3>
+<p>No. The inverter is reporting a real leakage path. Resetting may restore production briefly, but the fault remains and can worsen into a shock or fire risk. Isolate the array and have it tested.</p>
+<h3 id="why-does-the-fault-only-appear-when-it-rains">Why does the fault only appear when it rains?</h3>
+<p>Water is reaching a live part. The usual culprits are a connector that is not fully mated, a cracked junction box, or cable with damaged insulation sitting in a puddle. Dry weather hides the fault without fixing it.</p>
+<h3 id="how-is-a-ground-fault-different-from-a-residual-current-trip">How is a ground fault different from a residual current trip?</h3>
+<p>A ground fault is the physical leakage path. A residual current trip is the protection device responding to it. The inverter may report either an R_iso value, a residual current fault, or both, depending on the model and the size of the leakage.</p>
+<h3 id="is-a-low-insulation-reading-always-a-fault">Is a low insulation reading always a fault?</h3>
+<p>Not always. Very humid conditions, long cable runs and some inverter measurement methods produce lower readings than a dry laboratory test. Compare against the commissioning value and the manufacturer's threshold, and look for a trend rather than a single number.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p>A ground fault is a leakage path to earth, and the safe way to find it is to isolate, prove dead, then split the array until the faulty section is isolated. Water ingress, rodent damage and damaged connectors account for most cases. Fix the cause rather than drying the symptom, and keep insulation resistance readings in the service record so the next fault is easier to place.</p>
+                    </article>
+
+                    <div class="blog-author-box">
+                        <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                        <div>
+                            <p class="blog-author-name mb-1">PVDesk Engineering</p>
+                            <p class="mb-0">PVDesk publishes practical solar design, mounting structure and battery
+                                engineering resources, plus free calculators. Questions or corrections? <a href="contact.html">Get in touch</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="blog-related mt-5">
+                        <span class="section-eyebrow">Keep Reading</span>
+                        <h2 class="mt-2 mb-4">Related articles</h2>
+                        <div class="row g-4">
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="solar-hot-spot-diagnosis.html" class="guide-card-media">
+                                    <img src="img/img-600x400-2.jpg" alt="Thermal camera image of a solar module showing a hot cell and bypassed substring" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <span class="guide-tag">Maintenance &amp; Troubleshooting</span>
+                                    <h3><a href="solar-hot-spot-diagnosis.html">Solar Hot Spots: Causes, Thermal Imaging and Prevention</a></h3>
+                                    <p>Hot spots form from shading, cracked cells and failed bypass diodes. Learn how thermal imaging and I-V tracing separate a fault from normal warmth.</p>
+                                    <a class="guide-more" href="solar-hot-spot-diagnosis.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="solar-pid-degradation-fix.html" class="guide-card-media">
+                                    <img src="img/img-600x400-3.jpg" alt="Solar technician measuring string I-V curve to check for potential induced degradation" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <span class="guide-tag">Maintenance &amp; Troubleshooting</span>
+                                    <h3><a href="solar-pid-degradation-fix.html">Potential Induced Degradation (PID) in Solar Modules</a></h3>
+                                    <p>PID quietly cuts solar output through voltage-driven leakage in the modules. Learn the conditions, detection methods, prevention and realistic recovery.</p>
+                                    <a class="guide-more" href="solar-pid-degradation-fix.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="solar-soiling-cleaning-frequency.html" class="guide-card-media">
+                                    <img src="img/img-600x400-4.jpg" alt="Solar array being cleaned with a soft brush and low-pressure water on a rooftop" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <span class="guide-tag">Maintenance &amp; Troubleshooting</span>
+                                    <h3><a href="solar-soiling-cleaning-frequency.html">Solar Panel Cleaning: Soiling Losses and Frequency</a></h3>
+                                    <p>Soiling losses vary from 1% to 20% depending on where you live. Work out a cleaning interval that pays for itself, and clean without damaging glass.</p>
+                                    <a class="guide-more" href="solar-soiling-cleaning-frequency.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                        </div>
+                    </div>
+
+                    <nav class="blog-pager" aria-label="More articles">
+                        <a class="blog-pager-link" href="solar-inverter-derating-troubleshooting.html"><span><i class="fas fa-arrow-left me-2"></i>Previous</span>Solar Inverter Derating and Overheating Troubleshooting</a>
+                        <a class="blog-pager-link text-md-end" href="solar-microcrack-causes-inspection.html"><span>Next<i class="fas fa-arrow-right ms-2"></i></span>Microcracks in Solar Panels: Causes, Handling and Inspection</a>
+                    </nav>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="sidebar-box">
+                        <h4>Free Solar Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="calculators.html">All calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>More in Maintenance &amp; Troubleshooting</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="solar-hot-spot-diagnosis.html">Solar Hot Spots: Causes, Thermal Imaging and Prevention</a></li>
+                            <li><a href="solar-pid-degradation-fix.html">Potential Induced Degradation (PID) in Solar Modules</a></li>
+                            <li><a href="solar-soiling-cleaning-frequency.html">Solar Panel Cleaning: Soiling Losses and Frequency</a></li>
+                            <li><a href="solar-inverter-derating-troubleshooting.html">Solar Inverter Derating and Overheating Troubleshooting</a></li>
+                            <li><a href="solar-microcrack-causes-inspection.html">Microcracks in Solar Panels: Causes, Handling and Inspection</a></li>
+                            <li><a href="solar-system-underperformance-diagnosis.html">Solar Output Dropped: A Step-by-Step Diagnosis Checklist</a></li>
+                        </ul>
+                        <a class="guide-more d-inline-block mt-3" href="blog.html?category=maintenance">View all Maintenance &amp; Troubleshooting<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Core Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
+                            <li><a href="solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
+                            <li><a href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Need a design review?</h4>
+                        <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
+                        <a href="work-with-us.html" class="btn btn-accent rounded-0 px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+
+
+    <!-- Footer Start -->
+    <div class="footer mt-5 pt-5">
+        <div class="container py-4">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <a href="index.html" class="footer-brand" aria-label="PVDesk home">
+                        <img src="img/logo-mark.svg" alt="" width="40" height="40">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="mb-3">Solar design, structures and calculators. Practical engineering resources for
+                        homeowners, solar engineers, installers, students and EPC teams &mdash; worldwide.</p>
+                    <p class="mb-2"><i class="fas fa-phone-alt text-accent me-3"></i><a href="tel:+923171084016">0317 1084016</a></p>
+                    <p class="mb-2"><i class="fab fa-whatsapp text-accent me-3"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></p>
+                    <p class="mb-2"><i class="fas fa-envelope text-accent me-3"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></p>
+                    <p class="mb-0"><i class="fas fa-globe text-accent me-3"></i>Online, serving a worldwide audience</p>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Free Calculators</h5>
+                    <a class="btn btn-link" href="load-calculator.html">Solar Load Calculator</a>
+                    <a class="btn btn-link" href="pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                    <a class="btn btn-link" href="battery-calculator.html">Battery Bank Sizing</a>
+                    <a class="btn btn-link" href="calculators.html">All Calculators</a>
+                    <h5 class="mb-4 mt-4">Company</h5>
+                    <a class="btn btn-link" href="about.html">About PVDesk</a>
+                    <a class="btn btn-link" href="blog.html">PVDesk Blog</a>
+                    <a class="btn btn-link" href="contact.html">Contact</a>
+                    <a class="btn btn-link" href="work-with-us.html">Work With Us</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Solar Design Guides</h5>
+                    <a class="btn btn-link" href="solar-design-basics.html">How to Design a PV System</a>
+                    <a class="btn btn-link" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                    <a class="btn btn-link" href="solar-string-sizing-guide.html">String Sizing</a>
+                    <a class="btn btn-link" href="solar-cable-sizing-guide.html">Cable Sizing</a>
+                    <a class="btn btn-link" href="battery-bank-sizing-guide.html">Battery Bank Sizing</a>
+                    <a class="btn btn-link" href="solar-site-survey-checklist.html">Site Survey Checklist</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Structures &amp; More</h5>
+                    <a class="btn btn-link" href="solar-mounting-structures-guide.html">Solar Mounting Structures</a>
+                    <a class="btn btn-link" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                    <a class="btn btn-link" href="design-guides.html">All Guides</a>
+                    <h5 class="mb-4 mt-4">Legal</h5>
+                    <a class="btn btn-link" href="privacy-policy.html">Privacy Policy</a>
+                    <a class="btn btn-link" href="terms.html">Terms of Use</a>
+                    <a class="btn btn-link" href="disclaimer.html">Engineering Disclaimer</a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <span id="footer-year">2026</span> <a href="index.html">PVDesk</a>. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        Template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <div class="mobile-action-bar">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="calculators.html"><i class="fas fa-calculator"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="design-guides.html"><i class="fas fa-book-open"></i><span>Guides</span></a>
+    </div>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm rounded-0 px-3 py-2" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/enquiry-form.js"></script>
+</body>
+
+</html>

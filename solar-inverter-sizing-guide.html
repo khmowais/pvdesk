@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Size a Solar Inverter for a PV Array | PVDesk</title>
+    <meta name="description" content="Match a PV array to an inverter using AC power, DC voltage limits, MPPT window and per-MPPT current, with a worked 11 kWp example and topology comparison.">
+    <meta name="keywords" content="solar inverter sizing, inverter dc ac ratio, mppt voltage window, string inverter sizing, max dc input voltage, solar inverter selection">
+    <meta name="author" content="PVDesk Engineering">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://pvdesk.website/solar-inverter-sizing-guide.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="How to Size a Solar Inverter for a PV Array | PVDesk">
+    <meta property="og:description" content="Match a PV array to an inverter using AC power, DC voltage limits, MPPT window and per-MPPT current, with a worked 11 kWp example and topology comparison.">
+    <meta property="og:url" content="https://pvdesk.website/solar-inverter-sizing-guide.html">
+    <meta property="og:image" content="https://pvdesk.website/img/img-600x400-3.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Size a Solar Inverter for a PV Array | PVDesk">
+    <meta name="twitter:description" content="Match a PV array to an inverter using AC power, DC voltage limits, MPPT window and per-MPPT current, with a worked 11 kWp example and topology comparison.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/img-600x400-3.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="img/logo-192.png">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&amp;family=Roboto:wght@500;700;900&amp;display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "url": "https://pvdesk.website/",
+          "logo": "https://pvdesk.website/img/logo-512.png",
+          "description": "Solar design, structures and calculators for engineers, installers, students and homeowners.",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": { "@id": "https://pvdesk.website/#organization" },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "How to Size a Solar Inverter for a PV Array",
+      "description": "Match a PV array to an inverter using AC power, DC voltage limits, MPPT window and per-MPPT current, with a worked 11 kWp example and topology comparison.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "Design & Sizing",
+      "keywords": "solar inverter sizing, inverter dc ac ratio, mppt voltage window, string inverter sizing, max dc input voltage, solar inverter selection",
+      "author": {
+        "@type": "Organization",
+        "name": "PVDesk Engineering",
+        "url": "https://pvdesk.website/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "PVDesk",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://pvdesk.website/img/logo-512.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pvdesk.website/solar-inverter-sizing-guide.html"
+      },
+      "image": "https://pvdesk.website/img/img-600x400-3.jpg"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pvdesk.website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://pvdesk.website/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Size a Solar Inverter for a PV Array",
+          "item": "https://pvdesk.website/solar-inverter-sizing-guide.html"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can the inverter be smaller than my peak household load?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes for grid-tied systems: the grid supplies the difference, so the inverter only needs to cover generation. For off-grid or backup operation it must cover the loads directly, and peak load plus surge governs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if the array exceeds the maximum DC input power?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The inverter limits its DC draw, so nothing fails immediately, but the warranty may be void and the safety certification no longer covers the configuration. Do not exceed the datasheet figure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need one MPPT per roof orientation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not always, but it is the cleanest solution. Two orientations on one tracker lose a few percent because it settles between the two maximum power points. Beyond about 30° of difference, separate MPPTs are worth the cost."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much clearance does an inverter need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Follow the installation manual, which usually specifies 200 mm to 300 mm above and below for convection. Units in enclosed garages often need more because ambient temperature rises."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="index.html" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="calculators.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="calculators.html">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="design-guides.html" class="nav-link">Guides</a></li>
+                    <li class="nav-item"><a href="blog.html" class="nav-link active">Blog</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="design-guides.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Design</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="solar-design-basics.html">PV System Design Basics</a>
+                            <a class="dropdown-item" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="solar-cable-sizing-guide.html">Cable Sizing</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="solar-mounting-structures-guide.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Structures</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="solar-mounting-structures-guide.html">Mounting Structures Guide</a>
+                            <a class="dropdown-item" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="contact.html#get-quote" class="btn btn-accent rounded-0 px-4 navbar-cta">Get a Design Quote<i class="fas fa-arrow-right ms-3"></i></a>
+                <div class="navbar-extra">
+                    <p class="section-eyebrow mb-2">Talk To PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="work-with-us.html">
+                        <i class="fas fa-drafting-compass"></i><span>Work With Us</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="img/img-600x400-3.jpg" class="page-header-bg" alt="">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="blog.html" class="text-white-50">Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Design &amp; Sizing</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">How to Size a Solar Inverter for a PV Array</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i><a href="blog.html?category=design" class="text-white-50">Design &amp; Sizing</a></span>
+                    <span><i class="fas fa-clock"></i>8 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published 2026-12-16</span>
+                    <span><i class="fas fa-drafting-compass"></i>PVDesk Engineering</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">Size the inverter on <strong>AC continuous power</strong> first, then check four DC limits: maximum DC input power, maximum DC voltage at the coldest expected cell temperature, the MPPT window at the hottest, and current per MPPT. Most arrays land at a <strong>DC/AC ratio of 1.1 to 1.3</strong>, set by the <a href="solar-string-sizing-guide.html">string sizing</a> rules.</p>
+                    </div>
+
+                    <nav class="toc" aria-label="Table of contents">
+                        <p class="toc-title">In this article</p>
+                        <ol><li><a href="#start-with-ac-power-not-module-count">Start with AC power, not module count</a></li><li><a href="#the-four-dc-limits-that-decide-the-string-layout">The four DC limits that decide the string layout</a></li><li><a href="#worked-example-11-kwp-on-a-10-kw-inverter">Worked example: 11 kWp on a 10 kW inverter</a></li><li><a href="#string-central-microinverter-or-hybrid">String, central, microinverter or hybrid</a></li><li><a href="#oversizing-part-load-efficiency-and-heat">Oversizing, part-load efficiency and heat</a></li><li><a href="#bottom-line">Bottom line</a></li></ol>
+                    </nav>
+                    <article class="article-body">
+                        <figure>
+                            <img src="img/img-600x400-3.jpg" alt="Wall-mounted string inverter with DC isolator and cable entries below a residential solar array" loading="lazy" width="600" height="400">
+                            <figcaption>The inverter is the only component that sees every kilowatt-hour the array produces, so its limits define the whole array layout.</figcaption>
+                        </figure>
+
+<h2 id="start-with-ac-power-not-module-count">Start with AC power, not module count</h2>
+<p>Inverter sizing goes wrong when it starts from the module count. Begin on the AC side, because that is what the inverter is rated to deliver.</p>
+<ul><li><strong>Grid-tied residential:</strong> cover the array's realistic peak output, not the theoretical kWp. A 10 kWp array rarely exceeds 8.5 kW, so an 8 kW unit is normal.</li><li><strong>Commercial with export limits:</strong> the inverter is often capped by the connection agreement rather than the array.</li><li><strong>Off-grid:</strong> size for the largest simultaneous load plus motor starting surge, then add 20% to 30% margin.</li><li><strong>Hybrid with battery:</strong> the inverter must carry backup loads and charge the battery, so the AC rating follows the load schedule, not the PV array.</li></ul>
+<p>Once the AC rating is fixed, the DC side becomes a set of compatibility checks.</p>
+<h2 id="the-four-dc-limits-that-decide-the-string-layout">The four DC limits that decide the string layout</h2>
+<p>These four limits, plus the number of MPPTs, decide how many modules go in series and how many strings run in parallel.</p>
+<table><thead><tr><th>Limit</th><th>Where it comes from</th><th>Condition to check</th></tr></thead><tbody><tr><td>Maximum DC input power</td><td>Inverter datasheet, often 1.3–1.5 × AC rating</td><td>Sum of module kWp</td></tr><tr><td>Maximum DC voltage</td><td>Absolute limit, often 1000 V or 1100 V</td><td>String Voc at the coldest expected cell temperature</td></tr><tr><td>MPPT voltage window</td><td>Lower and upper tracking limits</td><td>String Vmp at the hottest expected cell temperature</td></tr><tr><td>Maximum current per MPPT</td><td>Datasheet, with a separate Isc limit</td><td>Sum of parallel string Imp and Isc</td></tr></tbody></table>
+<p>The number of MPPTs matters as much as the current rating. Two orientations, or one shaded string and one clear string, need separate trackers or the weaker string pulls the stronger one down.</p>
+<div class="callout callout-warning"><strong class="callout-title">Cold weather sets the maximum string length</strong><p>Module voltage rises as temperature falls. A string that sits under 1000 V in summer can exceed it on a clear winter morning and destroy the inverter input stage. Use the coldest expected cell temperature for the site, not the annual average.</p></div>
+<h2 id="worked-example-11-kwp-on-a-10-kw-inverter">Worked example: 11 kWp on a 10 kW inverter</h2>
+<p>Take twenty 550 W modules, giving 11.0 kWp, with Voc 49.6 V, Vmp 41.8 V, Isc 14.0 A, Imp 13.2 A, Voc coefficient −0.25%/°C and Vmp coefficient −0.35%/°C.</p>
+<p>The inverter is rated 10 kW AC, 15 kW maximum DC input, 1000 V maximum DC voltage, 200 V to 850 V MPPT window, 16 A and 24 A Isc per MPPT, with two MPPTs.</p>
+<p>Cold check at −10 °C, a 35 °C drop from 25 °C:</p>
+<div class="formula-box">Voc(cold) = 49.6 × (1 + (−0.0025 × −35)) = 49.6 × 1.0875 = 53.9 V<br>18 modules in series: 18 × 53.9 = 970 V (inside 1000 V)<br>19 modules in series: 19 × 53.9 = 1025 V (over the limit)</div>
+<p>Hot check at 65 °C cell temperature, a 40 °C rise:</p>
+<div class="formula-box">Vmp(hot) = 41.8 × (1 + (−0.0035 × 40)) = 41.8 × 0.86 = 35.9 V<br>10 modules in series: 10 × 35.9 = 359 V (above the 200 V minimum)</div>
+<p>Twenty modules cannot split into 18 plus 2, since a two-module string would sit at 72 V in hot weather, far below the 200 V minimum. The layout is two strings of ten, one per MPPT, each carrying 13.2 A against a 16 A limit.</p>
+<table><thead><tr><th>Check</th><th>Datasheet limit</th><th>Array value</th><th>Result</th></tr></thead><tbody><tr><td>Maximum DC power</td><td>15.0 kW</td><td>11.0 kWp</td><td>Pass</td></tr><tr><td>Maximum DC voltage</td><td>1000 V</td><td>539 V cold Voc</td><td>Pass</td></tr><tr><td>MPPT window</td><td>200–850 V</td><td>359–539 V</td><td>Pass</td></tr><tr><td>Current per MPPT</td><td>16 A</td><td>13.2 A</td><td>Pass</td></tr></tbody></table>
+<p>The DC/AC ratio is 11.0 ÷ 10 = 1.1, comfortably conservative. Four more modules could go on a second MPPT, but not on an existing tracker.</p>
+<h2 id="string-central-microinverter-or-hybrid">String, central, microinverter or hybrid</h2>
+<p>Topology changes what "sizing" means, because the conversion stage moves.</p>
+<table><thead><tr><th>Topology</th><th>Typical size</th><th>Strengths</th><th>Weak points</th></tr></thead><tbody><tr><td>String inverter</td><td>1–30 kW</td><td>One unit to service, high efficiency, low cost</td><td>Single point of failure, string-level tracking only</td></tr><tr><td>Central inverter</td><td>100 kW to several MW</td><td>Low cost per kW, easy maintenance access</td><td>Long DC runs, one failure stops a whole block</td></tr><tr><td>Microinverter</td><td>0.25–2 kW per unit</td><td>Per-module tracking, no high-voltage DC on the roof</td><td>More electronics, higher cost, more devices to monitor</td></tr></tbody></table>
+<p>Microinverters suit roofs where shade is irregular or capacity is added in stages. Central inverters suit utility-scale blocks, and hybrid units suit sites with a DC-coupled battery. String inverters cover most residential and small commercial work because they are simple and repairable.</p>
+<h2 id="oversizing-part-load-efficiency-and-heat">Oversizing, part-load efficiency and heat</h2>
+<p>Efficiency is not flat across the load range. It rises from zero, peaks around 30% to 60% of rated output and flattens near full load. A lightly loaded inverter runs slightly less efficiently, but the difference is a few tenths of a percent, not a reason to downsize.</p>
+<p>What matters more:</p>
+<ol><li><strong>Thermal derating.</strong> Most inverters reduce output above roughly 40 °C to 45 °C ambient. Check the derating curve and mount the unit out of direct sun with the specified clearance.</li><li><strong>Altitude.</strong> Above about 2000 m, thinner air reduces cooling capacity and some manufacturers derate.</li><li><strong>Standby and night consumption.</strong> A few watts overnight adds up over 4000 dark hours a year.</li><li><strong>Grid code behaviour.</strong> Voltage ride-through, reactive power and export limiting may reduce available AC output, changing the effective ratio.</li></ol>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="can-the-inverter-be-smaller-than-my-peak-household-load">Can the inverter be smaller than my peak household load?</h3>
+<p>Yes for grid-tied systems: the grid supplies the difference, so the inverter only needs to cover generation. For off-grid or backup operation it must cover the loads directly, and peak load plus surge governs.</p>
+<h3 id="what-happens-if-the-array-exceeds-the-maximum-dc-input-power">What happens if the array exceeds the maximum DC input power?</h3>
+<p>The inverter limits its DC draw, so nothing fails immediately, but the warranty may be void and the safety certification no longer covers the configuration. Do not exceed the datasheet figure.</p>
+<h3 id="do-i-need-one-mppt-per-roof-orientation">Do I need one MPPT per roof orientation?</h3>
+<p>Not always, but it is the cleanest solution. Two orientations on one tracker lose a few percent because it settles between the two maximum power points. Beyond about 30° of difference, separate MPPTs are worth the cost.</p>
+<h3 id="how-much-clearance-does-an-inverter-need">How much clearance does an inverter need?</h3>
+<p>Follow the installation manual, which usually specifies 200 mm to 300 mm above and below for convection. Units in enclosed garages often need more because ambient temperature rises.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p>Fix the AC rating from the load or connection limit, then let the DC limits shape the array. Check cold Voc against maximum DC voltage, hot Vmp against the MPPT floor, and current against the per-MPPT rating. Run the numbers through the <a href="pv-sizing-calculator.html">PV sizing calculator</a>, then confirm the string layout with the <a href="solar-string-sizing-guide.html">string sizing guide</a>.</p>
+                    </article>
+
+                    <div class="blog-author-box">
+                        <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                        <div>
+                            <p class="blog-author-name mb-1">PVDesk Engineering</p>
+                            <p class="mb-0">PVDesk publishes practical solar design, mounting structure and battery
+                                engineering resources, plus free calculators. Questions or corrections? <a href="contact.html">Get in touch</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="blog-related mt-5">
+                        <span class="section-eyebrow">Keep Reading</span>
+                        <h2 class="mt-2 mb-4">Related articles</h2>
+                        <div class="row g-4">
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="solar-panel-degradation-rate-guide.html" class="guide-card-media">
+                                    <img src="img/img-600x400-1.jpg" alt="Rooftop solar array showing the long-term output of modules over 25 years" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <span class="guide-tag">Design &amp; Sizing</span>
+                                    <h3><a href="solar-panel-degradation-rate-guide.html">Solar Panel Degradation Rate: What 0.5% per Year Means</a></h3>
+                                    <p>How solar panel degradation works, typical annual rates, linear vs compounded loss, and how to model 25 years of output in your design and payback calculations.</p>
+                                    <a class="guide-more" href="solar-panel-degradation-rate-guide.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="dc-ac-ratio-solar-design.html" class="guide-card-media">
+                                    <img src="img/img-600x400-2.jpg" alt="Ground-mounted solar array with a compact inverter cabinet, showing the DC to AC sizing relationship" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <span class="guide-tag">Design &amp; Sizing</span>
+                                    <h3><a href="dc-ac-ratio-solar-design.html">DC/AC Ratio in Solar Design: Clipping and the Right Number</a></h3>
+                                    <p>How the DC/AC ratio works in PV design, why inverters clip, typical overload factors by system type, and a worked hourly example at a ratio of 1.33.</p>
+                                    <a class="guide-more" href="dc-ac-ratio-solar-design.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="solar-irradiance-vs-peak-sun-hours.html" class="guide-card-media">
+                                    <img src="img/img-600x400-4.jpg" alt="Pyrheliometer and irradiance sensors mounted beside a solar array on a clear day" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <span class="guide-tag">Design &amp; Sizing</span>
+                                    <h3><a href="solar-irradiance-vs-peak-sun-hours.html">Solar Irradiance vs Peak Sun Hours: What the Numbers Mean</a></h3>
+                                    <p>Irradiance in W/m², irradiation in kWh/m² and peak sun hours are three different things. Learn the conversions, global ranges and why 4.5 PSH is not 4.5 hours of sun.</p>
+                                    <a class="guide-more" href="solar-irradiance-vs-peak-sun-hours.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                        </div>
+                    </div>
+
+                    <nav class="blog-pager" aria-label="More articles">
+                        <a class="blog-pager-link" href="dc-ac-ratio-solar-design.html"><span><i class="fas fa-arrow-left me-2"></i>Previous</span>DC/AC Ratio in Solar Design: Clipping and the Right Number</a>
+                        <a class="blog-pager-link text-md-end" href="solar-irradiance-vs-peak-sun-hours.html"><span>Next<i class="fas fa-arrow-right ms-2"></i></span>Solar Irradiance vs Peak Sun Hours: What the Numbers Mean</a>
+                    </nav>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="sidebar-box">
+                        <h4>Free Solar Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="calculators.html">All calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>More in Design &amp; Sizing</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="solar-panel-degradation-rate-guide.html">Solar Panel Degradation Rate: What 0.5% per Year Means</a></li>
+                            <li><a href="dc-ac-ratio-solar-design.html">DC/AC Ratio in Solar Design: Clipping and the Right Number</a></li>
+                            <li><a href="solar-irradiance-vs-peak-sun-hours.html">Solar Irradiance vs Peak Sun Hours: What the Numbers Mean</a></li>
+                            <li><a href="solar-performance-ratio-guide.html">Solar Performance Ratio: Calculating and Improving PR</a></li>
+                            <li><a href="bifacial-solar-panels-design.html">Bifacial Solar Panels: Rear Yield, Height and Albedo</a></li>
+                            <li><a href="solar-shading-analysis-guide.html">Solar Shading Analysis: Shadows, Strings and Yield Loss</a></li>
+                        </ul>
+                        <a class="guide-more d-inline-block mt-3" href="blog.html?category=design">View all Design &amp; Sizing<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Core Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
+                            <li><a href="solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
+                            <li><a href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Need a design review?</h4>
+                        <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
+                        <a href="work-with-us.html" class="btn btn-accent rounded-0 px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+
+
+    <!-- Footer Start -->
+    <div class="footer mt-5 pt-5">
+        <div class="container py-4">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <a href="index.html" class="footer-brand" aria-label="PVDesk home">
+                        <img src="img/logo-mark.svg" alt="" width="40" height="40">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="mb-3">Solar design, structures and calculators. Practical engineering resources for
+                        homeowners, solar engineers, installers, students and EPC teams &mdash; worldwide.</p>
+                    <p class="mb-2"><i class="fas fa-phone-alt text-accent me-3"></i><a href="tel:+923171084016">0317 1084016</a></p>
+                    <p class="mb-2"><i class="fab fa-whatsapp text-accent me-3"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></p>
+                    <p class="mb-2"><i class="fas fa-envelope text-accent me-3"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></p>
+                    <p class="mb-0"><i class="fas fa-globe text-accent me-3"></i>Online, serving a worldwide audience</p>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Free Calculators</h5>
+                    <a class="btn btn-link" href="load-calculator.html">Solar Load Calculator</a>
+                    <a class="btn btn-link" href="pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                    <a class="btn btn-link" href="battery-calculator.html">Battery Bank Sizing</a>
+                    <a class="btn btn-link" href="calculators.html">All Calculators</a>
+                    <h5 class="mb-4 mt-4">Company</h5>
+                    <a class="btn btn-link" href="about.html">About PVDesk</a>
+                    <a class="btn btn-link" href="blog.html">PVDesk Blog</a>
+                    <a class="btn btn-link" href="contact.html">Contact</a>
+                    <a class="btn btn-link" href="work-with-us.html">Work With Us</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Solar Design Guides</h5>
+                    <a class="btn btn-link" href="solar-design-basics.html">How to Design a PV System</a>
+                    <a class="btn btn-link" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                    <a class="btn btn-link" href="solar-string-sizing-guide.html">String Sizing</a>
+                    <a class="btn btn-link" href="solar-cable-sizing-guide.html">Cable Sizing</a>
+                    <a class="btn btn-link" href="battery-bank-sizing-guide.html">Battery Bank Sizing</a>
+                    <a class="btn btn-link" href="solar-site-survey-checklist.html">Site Survey Checklist</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Structures &amp; More</h5>
+                    <a class="btn btn-link" href="solar-mounting-structures-guide.html">Solar Mounting Structures</a>
+                    <a class="btn btn-link" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                    <a class="btn btn-link" href="design-guides.html">All Guides</a>
+                    <h5 class="mb-4 mt-4">Legal</h5>
+                    <a class="btn btn-link" href="privacy-policy.html">Privacy Policy</a>
+                    <a class="btn btn-link" href="terms.html">Terms of Use</a>
+                    <a class="btn btn-link" href="disclaimer.html">Engineering Disclaimer</a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <span id="footer-year">2026</span> <a href="index.html">PVDesk</a>. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        Template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <div class="mobile-action-bar">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="calculators.html"><i class="fas fa-calculator"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="design-guides.html"><i class="fas fa-book-open"></i><span>Guides</span></a>
+    </div>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm rounded-0 px-3 py-2" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/enquiry-form.js"></script>
+</body>
+
+</html>

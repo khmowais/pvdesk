@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Module Clamp Placement and Mechanical Load Limits | PVDesk</title>
+    <meta name="description" content="How clamp position, torque and rail layout affect module mechanical loads: reading clamp zones, test versus design load, portrait and landscape layouts.">
+    <meta name="keywords" content="solar module clamp placement, mid clamp end clamp solar, solar module mechanical load, clamp torque solar, module clamp zones, solar rail clamp spacing">
+    <meta name="author" content="PVDesk Engineering">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://pvdesk.website/solar-mounting-clamp-placement.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="Solar Module Clamp Placement and Mechanical Load Limits | PVDesk">
+    <meta property="og:description" content="How clamp position, torque and rail layout affect module mechanical loads: reading clamp zones, test versus design load, portrait and landscape layouts.">
+    <meta property="og:url" content="https://pvdesk.website/solar-mounting-clamp-placement.html">
+    <meta property="og:image" content="https://pvdesk.website/img/img-600x400-1.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Solar Module Clamp Placement and Mechanical Load Limits | PVDesk">
+    <meta name="twitter:description" content="How clamp position, torque and rail layout affect module mechanical loads: reading clamp zones, test versus design load, portrait and landscape layouts.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/img-600x400-1.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="img/logo-192.png">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&amp;family=Roboto:wght@500;700;900&amp;display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "url": "https://pvdesk.website/",
+          "logo": "https://pvdesk.website/img/logo-512.png",
+          "description": "Solar design, structures and calculators for engineers, installers, students and homeowners.",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": { "@id": "https://pvdesk.website/#organization" },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Solar Module Clamp Placement and Mechanical Load Limits",
+      "description": "How clamp position, torque and rail layout affect module mechanical loads: reading clamp zones, test versus design load, portrait and landscape layouts.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "Structures & Mounting",
+      "keywords": "solar module clamp placement, mid clamp end clamp solar, solar module mechanical load, clamp torque solar, module clamp zones, solar rail clamp spacing",
+      "author": {
+        "@type": "Organization",
+        "name": "PVDesk Engineering",
+        "url": "https://pvdesk.website/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "PVDesk",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://pvdesk.website/img/logo-512.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pvdesk.website/solar-mounting-clamp-placement.html"
+      },
+      "image": "https://pvdesk.website/img/img-600x400-1.jpg"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pvdesk.website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://pvdesk.website/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Solar Module Clamp Placement and Mechanical Load Limits",
+          "item": "https://pvdesk.website/solar-mounting-clamp-placement.html"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I clamp a module outside the marked zone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, if you want the manufacturer's mechanical warranty and the tested load rating. Clamping outside the zone changes the frame bending and can crack cells even if the clamp looks secure. If the roof layout forces a clamp position, choose a module with a suitable zone or change the rail layout."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What torque should I use for solar module clamps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the value in the clamp or rail manufacturer's manual for the exact bolt and rail combination. Typical M8 values are around 12–20 N·m, but this is not a universal figure. Calibrate the wrench and record the setting."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I mount modules in landscape?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, when the module manual lists a landscape mounting configuration and gives the rail and clamp positions. Landscape mounting often needs different rail spacing or an extra rail. Do not assume the portrait pattern applies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do clamps need to be earthed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Modules and rails must be earthed as required by the electrical code. Some clamp systems provide a listed bonding path through teeth or separate bonding hardware; others do not. Follow the system's installation manual and the local electrical code, and test continuity after installation. Bottom line: the module manual's clamp drawing governs clamp position, rail location, orientation and load rating. Stay inside the zones, torque to the maker's value, use the specified hardware, and keep records. The mounting structures guide covers rails and roof fixings, and the rail sizing article covers span and load checks."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="index.html" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="calculators.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="calculators.html">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="design-guides.html" class="nav-link">Guides</a></li>
+                    <li class="nav-item"><a href="blog.html" class="nav-link active">Blog</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="design-guides.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Design</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="solar-design-basics.html">PV System Design Basics</a>
+                            <a class="dropdown-item" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="solar-cable-sizing-guide.html">Cable Sizing</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="solar-mounting-structures-guide.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Structures</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="solar-mounting-structures-guide.html">Mounting Structures Guide</a>
+                            <a class="dropdown-item" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="contact.html#get-quote" class="btn btn-accent rounded-0 px-4 navbar-cta">Get a Design Quote<i class="fas fa-arrow-right ms-3"></i></a>
+                <div class="navbar-extra">
+                    <p class="section-eyebrow mb-2">Talk To PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="work-with-us.html">
+                        <i class="fas fa-drafting-compass"></i><span>Work With Us</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="img/img-600x400-1.jpg" class="page-header-bg" alt="">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="blog.html" class="text-white-50">Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Structures &amp; Mounting</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">Solar Module Clamp Placement and Mechanical Load Limits</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i><a href="blog.html?category=structures" class="text-white-50">Structures &amp; Mounting</a></span>
+                    <span><i class="fas fa-clock"></i>7 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published 2026-12-16</span>
+                    <span><i class="fas fa-drafting-compass"></i>PVDesk Engineering</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">Clamps must sit inside the <strong>allowed zones marked in the module installation manual</strong> and be torqued to the rail and clamp maker's value. Moving a clamp outside those zones can crack cells or bend the frame even if the roof load is unchanged. Match clamp type, bolt torque and rail positions to the manual for the module's exact model and orientation, and keep written records for any warranty claim.</p>
+                    </div>
+
+                    <nav class="toc" aria-label="Table of contents">
+                        <p class="toc-title">In this article</p>
+                        <ol><li><a href="#why-clamp-position-matters">Why clamp position matters</a></li><li><a href="#reading-clamp-zones-in-the-installation-manual">Reading clamp zones in the installation manual</a></li><li><a href="#test-load-versus-design-load">Test load versus design load</a></li><li><a href="#clamp-torque-and-hardware">Clamp torque and hardware</a></li><li><a href="#portrait-versus-landscape">Portrait versus landscape</a></li><li><a href="#rail-layout-thermal-expansion-and-warranty">Rail layout, thermal expansion and warranty</a></li></ol>
+                    </nav>
+                    <article class="article-body">
+                        <figure>
+                            <img src="img/img-600x400-1.jpg" alt="Aluminium mid clamps and end clamps fixing solar modules to a mounting rail" loading="lazy" width="600" height="400">
+                            <figcaption>Clamps hold the module frame, not the glass. Bearing position and torque decide whether the frame and cells stay within their tested limits.</figcaption>
+                        </figure>
+
+<h2 id="why-clamp-position-matters">Why clamp position matters</h2>
+<p>A solar module is a laminated glass sheet in a thin aluminium frame. The frame carries the module between supports, while the clamps hold the frame down onto the rails. Wind and snow push and pull the glass and frame; the frame bends between rails and the clamp points concentrate the reaction.</p>
+<p>Move a clamp closer to a frame corner and the bending span changes. Move it outside the tested zone and the frame may twist, the laminate may flex more than intended, and microcracks can form in the cells. Those cracks may not show up in the first month; they grow with thermal cycling and reduce output years later. The datasheet's power warranty depends on installing the module within its mechanical mounting limits.</p>
+<h2 id="reading-clamp-zones-in-the-installation-manual">Reading clamp zones in the installation manual</h2>
+<p>Module manuals usually show a drawing of the frame with dimensions from the frame edge and the permitted clamp ranges. The drawing is the authority. The values below show the structure of a typical instruction, not a specification for any particular module.</p>
+<table><thead><tr><th>Clamp</th><th>Where it bears</th><th>Example manual range</th><th>Notes</th></tr></thead><tbody><tr><td>End clamp</td><td>Frame end, at the array edge</td><td>Within 150–250 mm of the corner</td><td>Holds one frame to the rail</td></tr><tr><td>Mid clamp</td><td>Between two modules</td><td>200–400 mm from each frame edge</td><td>Holds two frames side by side</td></tr><tr><td>Rail position</td><td>Under the long frame edge</td><td>Near the quarter points</td><td>Sets the frame's bending span</td></tr><tr><td>Clamp width</td><td>Along the frame</td><td>Typically 30–40 mm</td><td>Too narrow concentrates load</td></tr></tbody></table>
+<p>Typical frame height is 30–35 mm and frame wall thickness 1–1.5 mm, but these vary by maker and by module size. Larger modules carry more load and may allow narrower zones. Use the exact model, not just the brand, because the same brand sells frames with different profiles.</p>
+<p>Clamp zones usually change with orientation and with the number of rails. A manual may allow a wider range in portrait with two rails than in landscape. Check both the zone distances and the rail positions; one correct clamp in the wrong place along the rail is still outside the tested mounting configuration.</p>
+<h2 id="test-load-versus-design-load">Test load versus design load</h2>
+<p>Modules are tested to mechanical load standards such as IEC 61215. A common test level is 2,400 Pa, applied as pressure or suction for a set time; some modules are rated for 5,400 Pa. That is a test condition, not the load the module is expected to carry every day.</p>
+<p>For a 2.0 m² module, 2,400 Pa corresponds to 2.4 kN/m² × 2.0 m² = 4.8 kN total force. Shared between four clamps, the average is 1,200 N per clamp, though the distribution is not equal and the test setup specifies the clamp positions.</p>
+<div class="formula-box">F_total = p × A<br>F_clamp ≈ F_total / n<br>Example: 2.4 kN/m² × 2.0 m² = 4.8 kN total</div>
+<p>The design load is lower than the test load and includes the code's safety factor on wind and snow. Do not take the test level as the allowable design pressure. Also do not assume a 5,400 Pa module can ignore clamp zones; the higher rating is valid only in the mounting configurations listed by the manufacturer.</p>
+<h2 id="clamp-torque-and-hardware">Clamp torque and hardware</h2>
+<p>Clamp bolts are usually M8, with specified torques commonly in the range of 12–20 N·m for the rail and clamp system in use. That range is not a default: the correct value depends on the bolt grade, the rail wall, washers and whether the joint is lubricated.</p>
+<ul><li>Use a calibrated torque wrench. An impact driver can strip threads or crush a rail before the operator notices.</li><li>Follow the manufacturer's tightening sequence and value rather than "tight enough".</li><li>Over-torque collapses the frame flange or the rail top, reducing the contact area and damaging the module.</li><li>Under-torque lets the module move under vibration and thermal cycling, wearing the frame and loosening the joint.</li><li>Use the specified washers and any insulating pads. A missing pad changes both friction and galvanic isolation.</li><li>Mark tightened bolts with a paint pen and re-check a sample after the first thermal cycles.</li></ul>
+<p>If a bolt is reused after loosening, check whether the manufacturer permits reuse. A stretched bolt loses preload and should be replaced.</p>
+<h2 id="portrait-versus-landscape">Portrait versus landscape</h2>
+<p>Orientation changes the structural behaviour. In portrait, the module's long side is vertical and two horizontal rails usually support the long frame edges, with clamps near the quarter points. In landscape, the long side is horizontal and the module's shorter dimension spans between rails; the rail count, clamp edge and permitted zone distances can all change.</p>
+<p>Do not rotate the portrait clamp layout onto a landscape installation. A layout that uses two rails in portrait may need three rails or different clamp spacing in landscape, and the end and mid clamp positions differ. The installation manual usually has separate drawings for each orientation and rail count. If it does not, ask the manufacturer before designing the rails.</p>
+<h2 id="rail-layout-thermal-expansion-and-warranty">Rail layout, thermal expansion and warranty</h2>
+<p>Aluminium expands about 23 × 10⁻⁶ per kelvin. A 2.0 m frame moves about 1.8 mm over a 40 K temperature swing, and a 4 m rail moves about 3.7 mm. Clamp and rail details must accommodate that movement without loosening or stressing the module. Slotted holes, sliding clamps and correct end gaps do this; rigidly clamping every rail point does not.</p>
+<p>Avoid mixing clamp brands unless both manufacturers approve the combination. The clamp's tested pull-out and the module's tested clamp zone belong to a system, and mixing them can void either warranty. Keep the rail layout drawing, clamp type, torque records and photos of the installed clamps. If a module later cracks, those records are what separate an installation fault from a product claim.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="can-i-clamp-a-module-outside-the-marked-zone">Can I clamp a module outside the marked zone?</h3>
+<p>No, if you want the manufacturer's mechanical warranty and the tested load rating. Clamping outside the zone changes the frame bending and can crack cells even if the clamp looks secure. If the roof layout forces a clamp position, choose a module with a suitable zone or change the rail layout.</p>
+<h3 id="what-torque-should-i-use-for-solar-module-clamps">What torque should I use for solar module clamps?</h3>
+<p>Use the value in the clamp or rail manufacturer's manual for the exact bolt and rail combination. Typical M8 values are around 12–20 N·m, but this is not a universal figure. Calibrate the wrench and record the setting.</p>
+<h3 id="can-i-mount-modules-in-landscape">Can I mount modules in landscape?</h3>
+<p>Yes, when the module manual lists a landscape mounting configuration and gives the rail and clamp positions. Landscape mounting often needs different rail spacing or an extra rail. Do not assume the portrait pattern applies.</p>
+<h3 id="do-clamps-need-to-be-earthed">Do clamps need to be earthed?</h3>
+<p>Modules and rails must be earthed as required by the electrical code. Some clamp systems provide a listed bonding path through teeth or separate bonding hardware; others do not. Follow the system's installation manual and the local electrical code, and test continuity after installation.</p>
+<p><strong>Bottom line:</strong> the module manual's clamp drawing governs clamp position, rail location, orientation and load rating. Stay inside the zones, torque to the maker's value, use the specified hardware, and keep records. The <a href="solar-mounting-structures-guide.html">mounting structures guide</a> covers rails and roof fixings, and the <a href="rooftop-solar-rail-sizing.html">rail sizing article</a> covers span and load checks.</p>
+                    </article>
+
+                    <div class="blog-author-box">
+                        <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                        <div>
+                            <p class="blog-author-name mb-1">PVDesk Engineering</p>
+                            <p class="mb-0">PVDesk publishes practical solar design, mounting structure and battery
+                                engineering resources, plus free calculators. Questions or corrections? <a href="contact.html">Get in touch</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="blog-related mt-5">
+                        <span class="section-eyebrow">Keep Reading</span>
+                        <h2 class="mt-2 mb-4">Related articles</h2>
+                        <div class="row g-4">
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="rooftop-solar-rail-sizing.html" class="guide-card-media">
+                                    <img src="img/img-600x400-5.jpg" alt="Aluminium mounting rails and mid-clamps fixed to a pitched roof with solar modules partly installed" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <span class="guide-tag">Structures &amp; Mounting</span>
+                                    <h3><a href="rooftop-solar-rail-sizing.html">Rooftop Solar Rail Sizing: Span, Loads and Deflection</a></h3>
+                                    <p>Size rooftop mounting rails properly: load path, wind and snow combinations, span limits, a worked bending and deflection check, and clamp placement rules.</p>
+                                    <a class="guide-more" href="rooftop-solar-rail-sizing.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="solar-roof-hook-installation.html" class="guide-card-media">
+                                    <img src="img/img-600x400-6.jpg" alt="Stainless steel solar roof hook fitted over a tiled roof batten ready for a mounting rail" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <span class="guide-tag">Structures &amp; Mounting</span>
+                                    <h3><a href="solar-roof-hook-installation.html">Solar Roof Hook Installation on Tile Roofs: A Practical Guide</a></h3>
+                                    <p>How roof hooks fix solar rails to tiled roofs: hook anatomy, tile cutting, flashing, rafter or batten fixing, pull-out testing and leak prevention.</p>
+                                    <a class="guide-more" href="solar-roof-hook-installation.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="standing-seam-metal-roof-solar.html" class="guide-card-media">
+                                    <img src="img/img-600x400-1.jpg" alt="Solar modules mounted with clamps on the raised seams of a standing-seam metal roof" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <span class="guide-tag">Structures &amp; Mounting</span>
+                                    <h3><a href="standing-seam-metal-roof-solar.html">Solar Mounting on Standing-Seam Metal Roofs</a></h3>
+                                    <p>How non-penetrating seam clamps work on standing-seam metal roofs: profile compatibility, thermal movement, purlin load paths and uplift checks.</p>
+                                    <a class="guide-more" href="standing-seam-metal-roof-solar.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                        </div>
+                    </div>
+
+                    <nav class="blog-pager" aria-label="More articles">
+                        <a class="blog-pager-link" href="solar-panel-wind-uplift-roof-zones.html"><span><i class="fas fa-arrow-left me-2"></i>Previous</span>Wind Uplift on Rooftop Solar: Roof Zones and Edge Setbacks</a>
+                        <a class="blog-pager-link text-md-end" href="solar-structure-foundation-expansive-soil.html"><span>Next<i class="fas fa-arrow-right ms-2"></i></span>Solar Foundations in Expansive or Weak Soils</a>
+                    </nav>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="sidebar-box">
+                        <h4>Free Solar Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="calculators.html">All calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>More in Structures &amp; Mounting</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="rooftop-solar-rail-sizing.html">Rooftop Solar Rail Sizing: Span, Loads and Deflection</a></li>
+                            <li><a href="solar-roof-hook-installation.html">Solar Roof Hook Installation on Tile Roofs: A Practical Guide</a></li>
+                            <li><a href="standing-seam-metal-roof-solar.html">Solar Mounting on Standing-Seam Metal Roofs</a></li>
+                            <li><a href="flat-roof-solar-ballast-design.html">Ballasted Flat-Roof Solar Systems: Weight, Membrane and Wind</a></li>
+                            <li><a href="solar-ground-screw-pile-design.html">Ground Screw Piles vs Concrete Foundations for Solar</a></li>
+                            <li><a href="solar-structure-corrosion-galvanizing.html">Galvanizing and Corrosion Protection for Solar Structures</a></li>
+                        </ul>
+                        <a class="guide-more d-inline-block mt-3" href="blog.html?category=structures">View all Structures &amp; Mounting<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Core Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
+                            <li><a href="solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
+                            <li><a href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Need a design review?</h4>
+                        <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
+                        <a href="work-with-us.html" class="btn btn-accent rounded-0 px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+
+
+    <!-- Footer Start -->
+    <div class="footer mt-5 pt-5">
+        <div class="container py-4">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <a href="index.html" class="footer-brand" aria-label="PVDesk home">
+                        <img src="img/logo-mark.svg" alt="" width="40" height="40">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="mb-3">Solar design, structures and calculators. Practical engineering resources for
+                        homeowners, solar engineers, installers, students and EPC teams &mdash; worldwide.</p>
+                    <p class="mb-2"><i class="fas fa-phone-alt text-accent me-3"></i><a href="tel:+923171084016">0317 1084016</a></p>
+                    <p class="mb-2"><i class="fab fa-whatsapp text-accent me-3"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></p>
+                    <p class="mb-2"><i class="fas fa-envelope text-accent me-3"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></p>
+                    <p class="mb-0"><i class="fas fa-globe text-accent me-3"></i>Online, serving a worldwide audience</p>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Free Calculators</h5>
+                    <a class="btn btn-link" href="load-calculator.html">Solar Load Calculator</a>
+                    <a class="btn btn-link" href="pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                    <a class="btn btn-link" href="battery-calculator.html">Battery Bank Sizing</a>
+                    <a class="btn btn-link" href="calculators.html">All Calculators</a>
+                    <h5 class="mb-4 mt-4">Company</h5>
+                    <a class="btn btn-link" href="about.html">About PVDesk</a>
+                    <a class="btn btn-link" href="blog.html">PVDesk Blog</a>
+                    <a class="btn btn-link" href="contact.html">Contact</a>
+                    <a class="btn btn-link" href="work-with-us.html">Work With Us</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Solar Design Guides</h5>
+                    <a class="btn btn-link" href="solar-design-basics.html">How to Design a PV System</a>
+                    <a class="btn btn-link" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                    <a class="btn btn-link" href="solar-string-sizing-guide.html">String Sizing</a>
+                    <a class="btn btn-link" href="solar-cable-sizing-guide.html">Cable Sizing</a>
+                    <a class="btn btn-link" href="battery-bank-sizing-guide.html">Battery Bank Sizing</a>
+                    <a class="btn btn-link" href="solar-site-survey-checklist.html">Site Survey Checklist</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Structures &amp; More</h5>
+                    <a class="btn btn-link" href="solar-mounting-structures-guide.html">Solar Mounting Structures</a>
+                    <a class="btn btn-link" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                    <a class="btn btn-link" href="design-guides.html">All Guides</a>
+                    <h5 class="mb-4 mt-4">Legal</h5>
+                    <a class="btn btn-link" href="privacy-policy.html">Privacy Policy</a>
+                    <a class="btn btn-link" href="terms.html">Terms of Use</a>
+                    <a class="btn btn-link" href="disclaimer.html">Engineering Disclaimer</a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <span id="footer-year">2026</span> <a href="index.html">PVDesk</a>. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        Template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <div class="mobile-action-bar">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="calculators.html"><i class="fas fa-calculator"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="design-guides.html"><i class="fas fa-book-open"></i><span>Guides</span></a>
+    </div>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm rounded-0 px-3 py-2" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/enquiry-form.js"></script>
+</body>
+
+</html>

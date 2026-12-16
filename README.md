@@ -17,6 +17,8 @@ GitHub Pages.
 | PV Array Sizing Calculator | `pv-sizing-calculator.html` |
 | Battery Bank Sizing Calculator | `battery-calculator.html` |
 | Design Guides hub | `design-guides.html` |
+| Blog hub | `blog.html` |
+| Blog articles (50) | `*.html` generated from `tools/blog/*.md` |
 | Grid-tied PV design basics | `solar-design-basics.html` |
 | Tilt angle & azimuth | `solar-tilt-angle-guide.html` |
 | String sizing | `solar-string-sizing-guide.html` |
@@ -45,8 +47,11 @@ GitHub Pages.
 ├── img/                       photos, logo SVGs, generated icons, favicon
 ├── lib/                       WOW.js, Waypoints, CounterUp, easing
 ├── tools/
-│   ├── build.py               page builder
-│   └── pages/*.html           page content fragments
+│   ├── build.py               page + blog builder
+│   ├── blog_lib.py            blog Markdown parser and renderer
+│   ├── pages/*.html           page content fragments
+│   └── blog/*.md              blog article sources + metadata
+├── .nojekyll                  serve the built static files without Jekyll
 ├── robots.txt, sitemap.xml, CNAME, ads.txt
 ```
 
@@ -68,8 +73,27 @@ Fragment markers:
 - `<!--HEAD--> … <!--/HEAD-->` — extra `<head>` content (JSON-LD, page-specific tags)
 - `<!--SCRIPTS--> … <!--/SCRIPTS-->` — page-specific `<script>` tags
 
-The build also regenerates `sitemap.xml`. Only pages using relative URLs are
-deployed; the 404 page uses `<base href="/">` so it works at any path.
+The build also regenerates `sitemap.xml` and every blog article, and fills the blog
+index and homepage teaser with the current posts.
+
+## Blog posts
+
+Articles live in `tools/blog/*.md`. Each file starts with a `---` front-matter
+block containing: `order`, `title`, `description`, `keywords`, `category`, `image`,
+`image_alt`, `image_caption`, `read_time` and `quick_answer`. Valid categories are
+`Design & Sizing`, `Structures & Mounting`, `Batteries & Storage`,
+`Cables & Protection`, `System Planning` and `Maintenance & Troubleshooting`.
+
+The body uses a small, safe Markdown subset: `##`/`###` headings, paragraphs,
+lists, pipe tables, bold/italic/code, relative links, and `:::tip`, `:::warning`,
+`:::note` or `:::formula` containers closed with `:::`. Raw HTML is escaped, so use
+UTF-8 characters for symbols such as ° and ×. Headings become automatic table of
+contents entries, and a `## Frequently asked questions` section with `###`
+questions also generates FAQ structured data.
+
+Add or edit a file in `tools/blog/`, then run `python3 tools/build.py`. The post is
+written to the repository root as `<slug>.html` (the filename without `.md`), added
+to `blog.html` and included in `sitemap.xml`.
 
 ## Local preview
 
@@ -111,14 +135,14 @@ state clearly that a qualified professional must verify a final design.
 
 ## Deployment (GitHub Pages)
 
-1. Push the repository to GitHub (`work-owais/pvdesk`).
+1. Push the repository to GitHub (`khmowais/pvdesk`).
 2. Repository **Settings → Pages**: source **Deploy from a branch**, branch `main`,
-   folder `/ (root)`.
+   folder `/ (root)`. The `.nojekyll` file serves the generated files directly.
 3. Custom domain: `pvdesk.website` (the `CNAME` file is already included).
 4. DNS at the registrar (Namecheap):
    - `A @ 185.199.108.153`, `A @ 185.199.109.153`, `A @ 185.199.110.153`,
      `A @ 185.199.111.153`
-   - `CNAME www → work-owais.github.io`
+   - `CNAME www → khmowais.github.io`
    - Remove the default parking `CNAME` and URL-redirect records first.
 5. Enable **Enforce HTTPS** after the certificate is issued.
 

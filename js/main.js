@@ -92,6 +92,61 @@
     }
 
 
+    // Blog index: category filter and text search
+    var $blogGrid = $('#blog-grid');
+    if ($blogGrid.length > 0) {
+        var $blogItems = $blogGrid.find('.blog-item');
+        var $blogFilters = $('.blog-filter-btn');
+        var $blogSearch = $('#blog-search-input');
+        var $blogCount = $('#blog-result-count');
+        var $blogEmpty = $('#blog-empty');
+        var activeBlogFilter = 'all';
+
+        var applyBlogFilter = function () {
+            var query = String($blogSearch.val() || '').trim().toLowerCase();
+            var shown = 0;
+            $blogItems.each(function () {
+                var $item = $(this);
+                var categoryMatch = activeBlogFilter === 'all' ||
+                    String($item.data('category')) === activeBlogFilter;
+                var queryMatch = !query ||
+                    String($item.data('search') || '').indexOf(query) !== -1;
+                var visible = categoryMatch && queryMatch;
+                $item.prop('hidden', !visible);
+                if (visible) {
+                    shown += 1;
+                }
+            });
+            $blogCount.text('Showing ' + shown + ' of ' + $blogItems.length + ' articles');
+            $blogEmpty.prop('hidden', shown !== 0);
+        };
+
+        var setBlogFilter = function (filter, updateUrl) {
+            activeBlogFilter = filter;
+            $blogFilters.each(function () {
+                var $btn = $(this);
+                var isActive = String($btn.data('filter')) === filter;
+                $btn.toggleClass('active', isActive).attr('aria-pressed', isActive ? 'true' : 'false');
+            });
+            if (updateUrl && window.history && window.history.replaceState) {
+                var nextUrl = filter === 'all' ? 'blog.html' : 'blog.html?category=' + encodeURIComponent(filter);
+                window.history.replaceState(null, '', nextUrl);
+            }
+            applyBlogFilter();
+        };
+
+        $blogFilters.on('click', function () {
+            setBlogFilter(String($(this).data('filter')), true);
+        });
+        $blogSearch.on('input', applyBlogFilter);
+
+        var initialFilter = new URLSearchParams(window.location.search).get('category');
+        var hasInitialFilter = initialFilter &&
+            $blogFilters.filter(function () { return String($(this).data('filter')) === initialFilter; }).length > 0;
+        setBlogFilter(hasInitialFilter ? initialFilter : 'all', false);
+    }
+
+
     // Pre-fill a contact form from the last saved Load Calculator summary (shared session)
     var storedSummary = null;
     try {

@@ -2301,3 +2301,142 @@ a:hover {
     .article-body table { display: block; overflow-x: auto; }
     .formula-box { font-size: .98rem; }
 }
+
+/*** Blog index and articles ***/
+.blog-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+}
+.blog-filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+.blog-filter-btn {
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--secondary);
+    font-size: .84rem;
+    font-weight: 600;
+    line-height: 1.3;
+    padding: .48rem .8rem;
+    cursor: pointer;
+    transition: background-color .2s, color .2s, border-color .2s;
+}
+.blog-filter-btn span {
+    display: inline-block;
+    margin-left: .3rem;
+    font-size: .74rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+.blog-filter-btn:hover { border-color: var(--secondary); color: var(--primary); }
+.blog-filter-btn.active { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
+.blog-filter-btn.active span { color: var(--accent); }
+.blog-search { position: relative; min-width: 240px; flex: 1 1 240px; max-width: 320px; }
+.blog-search i {
+    position: absolute;
+    left: .85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: .85rem;
+    pointer-events: none;
+}
+.blog-search input { padding-left: 2.25rem; border-radius: 0; border-color: var(--line); font-size: .9rem; }
+.blog-search input:focus { border-color: var(--secondary); box-shadow: 0 0 0 .15rem rgba(13,42,82,.12); }
+.blog-result-count { font-size: .86rem; color: var(--muted); margin-bottom: 0; }
+.blog-item[hidden] { display: none !important; }
+.blog-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-top: auto;
+}
+.blog-card-foot .guide-more { margin-top: 0; }
+.blog-read-time { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.blog-empty h3 { font-size: 1.3rem; }
+
+.article-body code {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: .1rem .35rem;
+    font-size: .9em;
+    color: var(--secondary);
+}
+.article-meta a { text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 3px; }
+.article-meta a:hover { color: var(--accent) !important; }
+
+.blog-author-box {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-top: 2.5rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    font-size: .93rem;
+    color: var(--muted);
+}
+.blog-author-mark {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary);
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+.blog-author-name {
+    font-family: "Roboto", sans-serif;
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1rem;
+}
+.blog-related .guide-card h3 { font-size: 1.05rem; }
+.blog-related .guide-card p { font-size: .88rem; }
+.blog-pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+}
+.blog-pager-link {
+    display: flex;
+    flex-direction: column;
+    max-width: 48%;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: .95rem;
+    line-height: 1.4;
+    text-decoration: none;
+}
+.blog-pager-link span {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    margin-bottom: .3rem;
+}
+.blog-pager-link:hover { color: var(--secondary); text-decoration: underline; }
+.sidebar-cta { background: var(--primary); border-color: var(--primary); }
+.sidebar-cta h4 { color: #FFFFFF; }
+.sidebar-cta p { color: rgba(255,255,255,.78); font-size: .93rem; }
+
+@media (max-width: 767.98px) {
+    .blog-toolbar { padding: .9rem; }
+    .blog-search { max-width: none; }
+    .blog-filter-btn { font-size: .8rem; padding: .42rem .65rem; }
+    .blog-pager-link { max-width: 100%; }
+    .blog-author-box { flex-direction: column; }
+}

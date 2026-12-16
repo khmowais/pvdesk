@@ -14,6 +14,8 @@ import html
 import json
 from pathlib import Path
 
+import blog_lib
+
 ROOT = Path(__file__).resolve().parent.parent
 PAGES_DIR = Path(__file__).resolve().parent / "pages"
 
@@ -155,6 +157,15 @@ PAGES = [
         active="guides",
     ),
     dict(
+        slug="blog.html",
+        title="PVDesk Blog – Practical Solar Engineering Articles & Explainers",
+        description="Focused, practical articles on solar PV design, mounting structures, batteries, cable protection and system troubleshooting, with formulas, tables and worked examples.",
+        keywords="solar blog, solar engineering articles, pv design blog, solar mounting structures, solar battery guide, solar troubleshooting",
+        priority="0.9",
+        changefreq="weekly",
+        active="blog",
+    ),
+    dict(
         slug="about.html",
         title="About PVDesk – Solar Design, Structure & Calculators",
         description="PVDesk is an independent solar engineering resource publishing original design guides, mounting structure explainers and free calculators for a worldwide audience.",
@@ -230,7 +241,8 @@ def esc(value: str) -> str:
 def head(page: dict, extra_head: str = "") -> str:
     slug = page["slug"]
     canonical = f"{SITE}/" + ("" if slug == "index.html" else slug)
-    og_image = f"{SITE}/img/carousel-2.jpg"
+    og_image = f"{SITE}/{page.get('og_image', 'img/carousel-2.jpg').lstrip('/')}"
+    og_type = esc(page.get("og_type", "website"))
     title = esc(page["title"])
     description = esc(page["description"])
     keywords = esc(page.get("keywords", ""))
@@ -246,12 +258,12 @@ def head(page: dict, extra_head: str = "") -> str:
     <title>{title}</title>
     <meta name="description" content="{description}">
     <meta name="keywords" content="{keywords}">
-    <meta name="author" content="PVDesk">
+    <meta name="author" content="{esc(page.get('author', 'PVDesk'))}">
     <meta name="robots" content="{robots}">
     <link rel="canonical" href="{canonical}">
 
     <!-- Open Graph / social -->
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="{og_type}">
     <meta property="og:site_name" content="PVDesk">
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{description}">
@@ -376,6 +388,7 @@ def navbar(active: str) -> str:
                         </div>
                     </li>
                     <li class="nav-item"><a href="design-guides.html" class="nav-link{act({'guides'})}">Guides</a></li>
+                    <li class="nav-item"><a href="blog.html" class="nav-link{act({'blog'})}">Blog</a></li>
                     <li class="nav-item dropdown">
                         <a href="design-guides.html" class="nav-link dropdown-toggle{act({'design'})}" role="button" data-bs-toggle="dropdown" aria-expanded="false">Design</a>
                         <div class="dropdown-menu bg-light m-0">
@@ -443,6 +456,7 @@ def footer() -> str:
                     <a class="btn btn-link" href="calculators.html">All Calculators</a>
                     <h5 class="mb-4 mt-4">Company</h5>
                     <a class="btn btn-link" href="about.html">About PVDesk</a>
+                    <a class="btn btn-link" href="blog.html">PVDesk Blog</a>
                     <a class="btn btn-link" href="contact.html">Contact</a>
                     <a class="btn btn-link" href="work-with-us.html">Work With Us</a>
                 </div>
@@ -533,9 +547,13 @@ def scripts(extra_scripts: str = "") -> str:
     return base
 
 
-def build_page(page: dict) -> str:
+def build_page(page: dict, posts: list[dict] | None = None) -> str:
     fragment_path = PAGES_DIR / page["slug"]
     fragment = fragment_path.read_text().rstrip()
+    if page["slug"] == "blog.html" and posts is not None:
+        fragment = blog_lib.expand_index_fragment(fragment, posts)
+    elif page["slug"] == "index.html" and posts is not None:
+        fragment = blog_lib.expand_home_fragment(fragment, posts)
 
     extra_head = ""
     extra_scripts = ""
@@ -572,7 +590,7 @@ def build_page(page: dict) -> str:
     return html_out
 
 
-def build_sitemap() -> str:
+def build_sitemap(posts: list[dict]) -> str:
     today = "2026-12-16"
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -590,23 +608,320 @@ def build_sitemap() -> str:
             f"    <priority>{page['priority']}</priority>",
             "  </url>",
         ]
+    for post in posts:
+        lines += [
+            "  <url>",
+            f"    <loc>{SITE}/{post['slug']}.html</loc>",
+            f"    <lastmod>{post.get('published', today)}</lastmod>",
+            "    <changefreq>monthly</changefreq>",
+            "    <priority>0.7</priority>",
+            "  </url>",
+        ]
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
 
 
+def _json_ld(data: dict) -> str:
+    pretty = json.dumps(data, ensure_ascii=False, indent=2).replace("\n", "\n    ")
+    return f'    <script type="application/ld+json">\n    {pretty}\n    </script>'
+
+
+def _related_posts(post: dict, posts: list[dict]) -> list[dict]:
+    same = [
+        p
+        for p in posts
+        if p["category_slug"] == post["category_slug"] and p["slug"] != post["slug"]
+    ]
+    others = [
+        p
+        for p in posts
+        if p["category_slug"] != post["category_slug"] and p["slug"] != post["slug"]
+    ]
+    return (same + others)[:3]
+
+
+def _category_posts(post: dict, posts: list[dict], limit: int = 6) -> list[dict]:
+    return [
+        p
+        for p in posts
+        if p["category_slug"] == post["category_slug"] and p["slug"] != post["slug"]
+    ][:limit]
+
+
+def build_post_page(post: dict, posts: list[dict]) -> str:
+    """Render one blog article wrapped in the shared PVDesk layout."""
+    body_html, toc, faq = blog_lib.render_post_body(post["body"])
+    slug = f"{post['slug']}.html"
+    canonical = f"{SITE}/{slug}"
+    page = {
+        "slug": slug,
+        "title": post["title"] + " | PVDesk",
+        "description": post["description"],
+        "keywords": post["keywords"],
+        "og_type": "article",
+        "og_image": post["image"],
+        "author": "PVDesk Engineering",
+    }
+    extra_head = _json_ld(
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": post["title"],
+            "description": post["description"],
+            "datePublished": post["published"],
+            "dateModified": post["published"],
+            "inLanguage": "en",
+            "articleSection": post["category_label"],
+            "keywords": post["keywords"],
+            "author": {
+                "@type": "Organization",
+                "name": "PVDesk Engineering",
+                "url": f"{SITE}/about.html",
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "PVDesk",
+                "logo": {"@type": "ImageObject", "url": f"{SITE}/img/logo-512.png"},
+            },
+            "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
+            "image": f"{SITE}/{post['image']}",
+        }
+    ) + "\n" + _json_ld(
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Blog",
+                    "item": f"{SITE}/blog.html",
+                },
+                {"@type": "ListItem", "position": 3, "name": post["title"], "item": canonical},
+            ],
+        }
+    )
+    if faq:
+        extra_head += "\n" + _json_ld(
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": question,
+                        "acceptedAnswer": {"@type": "Answer", "text": answer},
+                    }
+                    for question, answer in faq
+                ],
+            }
+        )
+
+    index = next((i for i, p in enumerate(posts) if p["slug"] == post["slug"]), 0)
+    prev_post = posts[index - 1] if index > 0 else None
+    next_post = posts[index + 1] if index + 1 < len(posts) else None
+
+    toc_html = ""
+    if toc:
+        items = "".join(
+            f'<li><a href="#{anchor}">{esc(label)}</a></li>' for anchor, label in toc
+        )
+        toc_html = (
+            '                    <nav class="toc" aria-label="Table of contents">\n'
+            '                        <p class="toc-title">In this article</p>\n'
+            f"                        <ol>{items}</ol>\n"
+            "                    </nav>\n"
+        )
+
+    caption_html = (
+        f"<figcaption>{esc(post['image_caption'])}</figcaption>"
+        if post.get("image_caption")
+        else ""
+    )
+
+    related_cards = []
+    for item in _related_posts(post, posts):
+        related_cards.append(
+            f'''                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="{item['slug']}.html" class="guide-card-media">
+                                    <img src="{item['image']}" alt="{esc(item['image_alt'])}" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <span class="guide-tag">{esc(item['category_label'])}</span>
+                                    <h3><a href="{item['slug']}.html">{esc(item['title'])}</a></h3>
+                                    <p>{esc(item['description'])}</p>
+                                    <a class="guide-more" href="{item['slug']}.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </article>
+                        </div>'''
+        )
+    related_html = "\n".join(related_cards)
+
+    category_box = ""
+    category_posts = _category_posts(post, posts)
+    if category_posts:
+        category_links = "\n".join(
+            f'                            <li><a href="{item["slug"]}.html">{esc(item["title"])}</a></li>'
+            for item in category_posts
+        )
+        category_box = f'''                    <div class="sidebar-box">
+                        <h4>More in {esc(post['category_label'])}</h4>
+                        <ul class="sidebar-links">
+{category_links}
+                        </ul>
+                        <a class="guide-more d-inline-block mt-3" href="blog.html?category={post['category_slug']}">View all {esc(post['category_label'])}<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+'''
+
+    pager = ""
+    if prev_post or next_post:
+        prev_html = (
+            f'<a class="blog-pager-link" href="{prev_post["slug"]}.html"><span><i class="fas fa-arrow-left me-2"></i>Previous</span>{esc(prev_post["title"])}</a>'
+            if prev_post
+            else "<span></span>"
+        )
+        next_html = (
+            f'<a class="blog-pager-link text-md-end" href="{next_post["slug"]}.html"><span>Next<i class="fas fa-arrow-right ms-2"></i></span>{esc(next_post["title"])}</a>'
+            if next_post
+            else "<span></span>"
+        )
+        pager = f'''                    <nav class="blog-pager" aria-label="More articles">
+                        {prev_html}
+                        {next_html}
+                    </nav>
+'''
+
+    fragment = f"""    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="{post['image']}" class="page-header-bg" alt="">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="blog.html" class="text-white-50">Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{esc(post['category_label'])}</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">{esc(post['title'])}</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i><a href="blog.html?category={post['category_slug']}" class="text-white-50">{esc(post['category_label'])}</a></span>
+                    <span><i class="fas fa-clock"></i>{post['read_time']} min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published {esc(post['published'])}</span>
+                    <span><i class="fas fa-drafting-compass"></i>PVDesk Engineering</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">{blog_lib.render_inline(post['quick_answer'])}</p>
+                    </div>
+
+{toc_html}                    <article class="article-body">
+                        <figure>
+                            <img src="{post['image']}" alt="{esc(post['image_alt'])}" loading="lazy" width="600" height="400">
+                            {caption_html}
+                        </figure>
+
+{body_html}
+                    </article>
+
+                    <div class="blog-author-box">
+                        <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                        <div>
+                            <p class="blog-author-name mb-1">PVDesk Engineering</p>
+                            <p class="mb-0">PVDesk publishes practical solar design, mounting structure and battery
+                                engineering resources, plus free calculators. Questions or corrections? <a href="contact.html">Get in touch</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="blog-related mt-5">
+                        <span class="section-eyebrow">Keep Reading</span>
+                        <h2 class="mt-2 mb-4">Related articles</h2>
+                        <div class="row g-4">
+{related_html}
+                        </div>
+                    </div>
+
+{pager}                </div>
+
+                <aside class="col-lg-4">
+                    <div class="sidebar-box">
+                        <h4>Free Solar Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="calculators.html">All calculators</a></li>
+                        </ul>
+                    </div>
+{category_box}                    <div class="sidebar-box">
+                        <h4>Core Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
+                            <li><a href="solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
+                            <li><a href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Need a design review?</h4>
+                        <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
+                        <a href="work-with-us.html" class="btn btn-accent rounded-0 px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+"""
+    return (
+        head(page, extra_head)
+        + "<body>\n"
+        + topbar()
+        + "\n"
+        + navbar("blog")
+        + "\n"
+        + fragment
+        + "\n\n"
+        + footer()
+        + "\n"
+        + floating("blog")
+        + "\n\n"
+        + scripts("")
+        + "</body>\n\n</html>\n"
+    )
+
+
 def main() -> None:
+    posts = blog_lib.load_posts()
     for page in PAGES:
         fragment_path = PAGES_DIR / page["slug"]
         if not fragment_path.exists():
-            # 404 and any special pages are handled separately
             print(f"skip (no fragment): {page['slug']}")
             continue
-        out = build_page(page)
+        out = build_page(page, posts)
         (ROOT / page["slug"]).write_text(out)
         print(f"built {page['slug']} ({len(out):,} bytes)")
 
-    (ROOT / "sitemap.xml").write_text(build_sitemap())
-    print("built sitemap.xml")
+    for post in posts:
+        out = build_post_page(post, posts)
+        (ROOT / f"{post['slug']}.html").write_text(out)
+        print(f"built {post['slug']}.html ({len(out):,} bytes)")
+
+    (ROOT / "sitemap.xml").write_text(build_sitemap(posts))
+    print(f"built sitemap.xml with {len(posts)} blog posts")
 
 
 if __name__ == "__main__":

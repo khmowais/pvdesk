@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DC Isolators and Rapid Shutdown for Rooftop Solar | PVDesk</title>
+    <meta name="description" content="How DC isolators protect rooftop solar: placement, voltage and current ratings, load-break, polarity, arc risk, lockable isolation and rapid shutdown basics.">
+    <meta name="keywords" content="dc isolator solar, solar rapid shutdown, pv dc switch, dc isolator rating, string combiner box, solar isolation procedure, dc-pv2">
+    <meta name="author" content="PVDesk Engineering">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://pvdesk.website/solar-dc-isolator-switch-guide.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="DC Isolators and Rapid Shutdown for Rooftop Solar | PVDesk">
+    <meta property="og:description" content="How DC isolators protect rooftop solar: placement, voltage and current ratings, load-break, polarity, arc risk, lockable isolation and rapid shutdown basics.">
+    <meta property="og:url" content="https://pvdesk.website/solar-dc-isolator-switch-guide.html">
+    <meta property="og:image" content="https://pvdesk.website/img/img-600x400-6.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DC Isolators and Rapid Shutdown for Rooftop Solar | PVDesk">
+    <meta name="twitter:description" content="How DC isolators protect rooftop solar: placement, voltage and current ratings, load-break, polarity, arc risk, lockable isolation and rapid shutdown basics.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/img-600x400-6.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="img/logo-192.png">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&amp;family=Roboto:wght@500;700;900&amp;display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "url": "https://pvdesk.website/",
+          "logo": "https://pvdesk.website/img/logo-512.png",
+          "description": "Solar design, structures and calculators for engineers, installers, students and homeowners.",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": { "@id": "https://pvdesk.website/#organization" },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "DC Isolators and Rapid Shutdown for Rooftop Solar",
+      "description": "How DC isolators protect rooftop solar: placement, voltage and current ratings, load-break, polarity, arc risk, lockable isolation and rapid shutdown basics.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "Cables & Protection",
+      "keywords": "dc isolator solar, solar rapid shutdown, pv dc switch, dc isolator rating, string combiner box, solar isolation procedure, dc-pv2",
+      "author": {
+        "@type": "Organization",
+        "name": "PVDesk Engineering",
+        "url": "https://pvdesk.website/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "PVDesk",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://pvdesk.website/img/logo-512.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pvdesk.website/solar-dc-isolator-switch-guide.html"
+      },
+      "image": "https://pvdesk.website/img/img-600x400-6.jpg"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pvdesk.website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://pvdesk.website/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "DC Isolators and Rapid Shutdown for Rooftop Solar",
+          "item": "https://pvdesk.website/solar-dc-isolator-switch-guide.html"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I use an AC isolator as a DC dump load switch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. AC-rated devices are not tested to break DC arcs at string voltage. Use a device marked for DC-21B or DC-PV2 with the correct voltage, current and pole arrangement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the DC isolator de-energise the whole PV system?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only the circuit downstream of it. The string cables between the modules and the isolator stay live in daylight. A complete isolation procedure must cover the array side, the AC side and any batteries."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a DC isolator the same as rapid shutdown?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. An isolator is for maintenance isolation. Rapid shutdown is an emergency function that reduces voltage in the array conductors, usually with module-level or string-level electronics and a labelled initiator."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does a DC isolator fail after a few years?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Heat, water and loose connections. Terminals loosen under thermal cycling, water enters through a poor gland, and the contacts arc every time the switch is opened under load. Correct rating, torque and enclosure choice are what make them last."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="index.html" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="calculators.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="calculators.html">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="design-guides.html" class="nav-link">Guides</a></li>
+                    <li class="nav-item"><a href="blog.html" class="nav-link active">Blog</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="design-guides.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Design</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="solar-design-basics.html">PV System Design Basics</a>
+                            <a class="dropdown-item" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="solar-cable-sizing-guide.html">Cable Sizing</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="solar-mounting-structures-guide.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Structures</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="solar-mounting-structures-guide.html">Mounting Structures Guide</a>
+                            <a class="dropdown-item" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="contact.html#get-quote" class="btn btn-accent rounded-0 px-4 navbar-cta">Get a Design Quote<i class="fas fa-arrow-right ms-3"></i></a>
+                <div class="navbar-extra">
+                    <p class="section-eyebrow mb-2">Talk To PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="work-with-us.html">
+                        <i class="fas fa-drafting-compass"></i><span>Work With Us</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="img/img-600x400-6.jpg" class="page-header-bg" alt="">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="blog.html" class="text-white-50">Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Cables &amp; Protection</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">DC Isolators and Rapid Shutdown for Rooftop Solar</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i><a href="blog.html?category=cables" class="text-white-50">Cables &amp; Protection</a></span>
+                    <span><i class="fas fa-clock"></i>7 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published 2026-12-16</span>
+                    <span><i class="fas fa-drafting-compass"></i>PVDesk Engineering</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">Fit a <strong>DC-rated, load-break isolator</strong> on each string group at a position that can be reached safely and locked off, rated for the string's <strong>cold-weather open-circuit voltage</strong> and its short-circuit current. Use DC-21B or DC-PV rated devices with correct polarity, seal them against weather, and treat rapid shutdown as a separate requirement that needs module or string-level electronics.</p>
+                    </div>
+
+                    <nav class="toc" aria-label="Table of contents">
+                        <p class="toc-title">In this article</p>
+                        <ol><li><a href="#what-the-dc-isolator-does-and-where-it-goes">What the DC isolator does and where it goes</a></li><li><a href="#ratings-voltage-current-temperature-and-load-break">Ratings: voltage, current, temperature and load-break</a></li><li><a href="#polarity-wiring-and-arc-risk">Polarity, wiring and arc risk</a></li><li><a href="#lockable-isolation-and-rapid-shutdown">Lockable isolation and rapid shutdown</a></li><li><a href="#commissioning-checks-and-common-failures">Commissioning checks and common failures</a></li><li><a href="#bottom-line">Bottom line</a></li></ol>
+                    </nav>
+                    <article class="article-body">
+                        <figure>
+                            <img src="img/img-600x400-6.jpg" alt="Lockable rooftop DC isolator switch mounted beside a solar inverter" loading="lazy" width="600" height="400">
+                            <figcaption>A DC isolator must break the array&#x27;s full voltage and current, and stay sealed against rain and UV for decades.</figcaption>
+                        </figure>
+
+<h2 id="what-the-dc-isolator-does-and-where-it-goes">What the DC isolator does and where it goes</h2>
+<p>The DC isolator gives a PV array a way to be made dead at a known point. It is needed so that an electrician can work on the inverter, replace a string fuse or fault-find a string without the array energising the DC circuit. It is also the point firefighters or roof workers can use to break the DC path.</p>
+<p>Placement depends on the local code and the system layout. Common arrangements are:</p>
+<ul><li><strong>At the inverter</strong>, on the DC input, so the inverter can be isolated for service.</li><li><strong>At the array</strong>, so the DC cables running through the building can be de-energised near their source.</li><li><strong>Both</strong>, which is common where the inverter is far from the roof or where the wiring rules require array-side isolation.</li></ul>
+<p>An isolator in a roof space is hard to reach in an emergency and may be cooked by summer heat. Mount it on an accessible external wall or beside the inverter in a ventilated, shaded position, with the label visible from the equipment it isolates. In a string combiner box, each string group gets its own isolating device, and the enclosure needs drainage, UV resistance and a serviceable lock.</p>
+<h2 id="ratings-voltage-current-temperature-and-load-break">Ratings: voltage, current, temperature and load-break</h2>
+<p>A DC isolator is not an AC switch. Direct current has no zero crossing, so an arc struck when contacts part continues until the gap is wide enough or the current falls. A DC-rated device uses wider contact gaps, magnetic arc chutes and often several poles in series per circuit to stretch and quench the arc. An AC-rated switch or MCB used on DC may appear to work at low current and fail to break a fault.</p>
+<p>The voltage rating must cover the highest voltage the string can produce. That happens on a cold, bright morning, not at the datasheet's 25 °C test condition.</p>
+<div class="formula-box">Voc,max = Voc,STC × [1 + (Tmin − 25) × |βVoc|]<br>Voc,max = cold-weather string voltage, Tmin = expected minimum cell temperature in °C, βVoc = open-circuit voltage temperature coefficient per °C</div>
+<p>Take ten 550 W modules with Voc = 49.5 V and a voltage coefficient of −0.25% per °C. At −10 °C the correction is 0.0025 × 35 = 8.75%, so Voc,max = 49.5 × 1.0875 × 10 ≈ 538 V. A 600 V isolator is close to its limit; a 1000 V device gives margin and is easier to source. Current is sized on the string's short-circuit current at the site with the usual continuous multiplier, commonly 1.25. The table summarises the checks for the example.</p>
+<table><thead><tr><th>Parameter</th><th>Rule</th><th>Example value</th></tr></thead><tbody><tr><td>Maximum voltage</td><td>At or above Voc,max at the coldest expected temperature</td><td>538 V, choose a 1000 V DC device</td></tr><tr><td>Maximum current</td><td>At or above 1.25 × Isc of the string group</td><td>1.25 × 13.5 A = 16.9 A, choose a 25 A device</td></tr><tr><td>Utilisation category</td><td>DC-21B or DC-PV2 for PV string circuits</td><td>Check the marking on the device</td></tr><tr><td>Poles</td><td>Both positive and negative poles broken for each circuit</td><td>Two poles per string</td></tr><tr><td>Ambient and enclosure</td><td>Derated for the enclosure temperature in summer</td><td>Shaded wall, ventilation, IP rating as installed</td></tr><tr><td>Load-break</td><td>Rated to break the string current at string voltage</td><td>Device marked for DC load breaking</td></tr></tbody></table>
+<p>Temperature affects the switch as well as the array. A device in a sealed box on a sun-exposed wall can sit well above the ambient temperature used for its rating, so check the manufacturer's derating curve and derate the continuous current accordingly. The array's cold-temperature voltage is calculated in more detail in the <a href="solar-string-sizing-guide.html">string sizing guide</a>.</p>
+<h2 id="polarity-wiring-and-arc-risk">Polarity, wiring and arc risk</h2>
+<p>Wire each isolator so that the labels on its terminals match the actual polarity, and break both the positive and negative conductors. Do not switch the protective earth bond, and do not rely on a single-pole switch on the negative side. Where one four-pole isolator handles two strings, keep each string's pair of poles separate and clearly marked.</p>
+<p>Cables entering the enclosure need proper glands, UV-rated sheathing and a drip loop so that water cannot run along the cable into the terminals. Tighten terminals to the maker's torque and re-check after thermal cycling. Loose strands inside a terminal are the classic cause of a hot joint, which then carbonises the switch housing and eventually fails the switch into an open arc.</p>
+<p>Failure signs that show up in service include:</p>
+<ul><li>Discoloured or melted plastic around the toggle or terminals.</li><li>A charred smell or black soot inside the enclosure.</li><li>A switch that feels loose, gritty or does not click positively.</li><li>Thermal camera readings where one pole runs much hotter than its neighbour under load.</li><li>An instrument reading that shows full string voltage on the inverter side even with the isolator set to OFF.</li></ul>
+<p>If any of these appear, isolate and replace the device rather than exercising it. Repeated operation under load shortens the life of even a load-break switch, so use the AC isolator to shut the inverter down before opening the DC isolator wherever the inverter procedure allows it.</p>
+<div class="callout callout-warning"><strong class="callout-title">Treat the array side as live whenever it is daylight</strong><p>Opening the DC isolator does not de-energise the cables between the array and the switch. The string side remains live at full voltage whenever the modules see light, rain or a cloudy bright sky. Prove zero volts before touching terminals, and cover or isolate the array side when that is the only way to work safely.</p></div>
+<h2 id="lockable-isolation-and-rapid-shutdown">Lockable isolation and rapid shutdown</h2>
+<p>For maintenance, the isolator must be lockable in the OFF position, with a padlock or lockout hasp and a clear label identifying the PV supply. A lockable isolator protects the electrician from another person re-closing the circuit, but it does not itself reduce the voltage on the array side. A documented isolation procedure covering both AC and DC, with a prove-dead step, is the only safe basis for work.</p>
+<p>Rapid shutdown is a different function. It is intended to reduce array voltage quickly so that firefighters can work on or around a burning building without exposing themselves to live DC conductors. It is required in some jurisdictions for rooftop systems and is not automatically satisfied by the DC isolator beside the inverter. The concept is a shutdown device or electronics that responds to a clearly labelled initiation point, disconnecting or shorting modules into small groups so that conductors in the building drop below a safe voltage within a defined time.</p>
+<table><thead><tr><th>Approach</th><th>How it works</th><th>Trade-offs</th></tr></thead><tbody><tr><td>String-level shutdown device</td><td>Disconnects string groups at a roof-mounted box</td><td>Simpler, but conductors between box and modules stay live</td></tr><tr><td>Module-level optimisers or microinverters</td><td>Each module drops to a safe low voltage on shutdown</td><td>Covers the whole array, higher cost and more roof electronics</td></tr><tr><td>Inverter-only DC isolator</td><td>Breaks the DC circuit at the inverter</td><td>Does not by itself meet rapid shutdown rules for the array</td></tr><tr><td>Initiator point</td><td>Clearly labelled switch or transmitter for fire service</td><td>Must be accessible and documented in the handover pack</td></tr></tbody></table>
+<p>The <a href="solar-surge-protection-guide.html">surge protection guide</a> covers the SPDs that sit in or near the same DC enclosure, and DC cable selection is covered in the <a href="solar-cable-sizing-guide.html">DC cable sizing guide</a>.</p>
+<h2 id="commissioning-checks-and-common-failures">Commissioning checks and common failures</h2>
+<ol><li><strong>Verify ratings and markings</strong> against the string voltage and current, including cold-temperature voltage.</li><li><strong>Check polarity</strong> with a meter at each terminal before the strings are connected, and confirm the label matches.</li><li><strong>Torque terminals and glands</strong>, record values and check the enclosure seal seat is clean.</li><li><strong>Operate the switch</strong> through a full ON/OFF cycle and confirm it locks off.</li><li><strong>Measure voltage on both sides</strong> with the switch ON and OFF. A reading that should be zero but is not means a wiring error or a leak path.</li><li><strong>Thermal scan under load</strong> on a sunny day and compare poles and phases.</li><li><strong>Hand over</strong> the isolation procedure, a labelled diagram and the rapid shutdown initiation point if fitted.</li></ol>
+<p>Most failures are sealed-in at the start: a wrong rating, a loose terminal, a missing gland seal or a switch chosen on price from a category intended for AC. Water ingress through an oversized gland and UV deterioration of an unpainted enclosure follow within a few seasons.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="can-i-use-an-ac-isolator-as-a-dc-dump-load-switch">Can I use an AC isolator as a DC dump load switch?</h3>
+<p>No. AC-rated devices are not tested to break DC arcs at string voltage. Use a device marked for DC-21B or DC-PV2 with the correct voltage, current and pole arrangement.</p>
+<h3 id="does-the-dc-isolator-de-energise-the-whole-pv-system">Does the DC isolator de-energise the whole PV system?</h3>
+<p>Only the circuit downstream of it. The string cables between the modules and the isolator stay live in daylight. A complete isolation procedure must cover the array side, the AC side and any batteries.</p>
+<h3 id="is-a-dc-isolator-the-same-as-rapid-shutdown">Is a DC isolator the same as rapid shutdown?</h3>
+<p>No. An isolator is for maintenance isolation. Rapid shutdown is an emergency function that reduces voltage in the array conductors, usually with module-level or string-level electronics and a labelled initiator.</p>
+<h3 id="why-does-a-dc-isolator-fail-after-a-few-years">Why does a DC isolator fail after a few years?</h3>
+<p>Heat, water and loose connections. Terminals loosen under thermal cycling, water enters through a poor gland, and the contacts arc every time the switch is opened under load. Correct rating, torque and enclosure choice are what make them last.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p>Choose a DC-rated, load-break isolator with a voltage and current margin for the coldest, sunniest morning, mount it where it can be reached and locked, and wire both poles. Seal it, torque it and check it under load with a thermal camera. Then decide separately whether the building needs rapid shutdown, and if it does, plan the hardware and labels from the start rather than treating them as an afterthought. Size the strings correctly first with the <a href="solar-string-sizing-guide.html">string sizing guide</a>.</p>
+                    </article>
+
+                    <div class="blog-author-box">
+                        <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                        <div>
+                            <p class="blog-author-name mb-1">PVDesk Engineering</p>
+                            <p class="mb-0">PVDesk publishes practical solar design, mounting structure and battery
+                                engineering resources, plus free calculators. Questions or corrections? <a href="contact.html">Get in touch</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="blog-related mt-5">
+                        <span class="section-eyebrow">Keep Reading</span>
+                        <h2 class="mt-2 mb-4">Related articles</h2>
+                        <div class="row g-4">
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="solar-dc-cable-voltage-drop.html" class="guide-card-media">
+                                    <img src="img/img-600x400-5.jpg" alt="Solar DC cables running from a rooftop array to a string combiner box" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <span class="guide-tag">Cables &amp; Protection</span>
+                                    <h3><a href="solar-dc-cable-voltage-drop.html">DC Cable Voltage Drop in Solar Systems: Calculation and Limits</a></h3>
+                                    <p>Calculate DC voltage drop in solar cables with the two-wire formula, a worked 10 A example, copper resistance table and practical 1–2% design limits.</p>
+                                    <a class="guide-more" href="solar-dc-cable-voltage-drop.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="solar-string-fusing-guide.html" class="guide-card-media">
+                                    <img src="img/img-600x400-6.jpg" alt="String combiner box with DIN-rail mounted fuses and surge protection on a commercial rooftop" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <span class="guide-tag">Cables &amp; Protection</span>
+                                    <h3><a href="solar-string-fusing-guide.html">Solar String Fuses: Sizing, Placement and Fault Protection</a></h3>
+                                    <p>When parallel PV strings need fuses, how to size them against module Isc and maximum series fuse rating, and how to place and inspect string protection.</p>
+                                    <a class="guide-more" href="solar-string-fusing-guide.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="solar-surge-protection-guide.html" class="guide-card-media">
+                                    <img src="img/img-600x400-1.jpg" alt="DIN-rail surge protective devices and earthing bar inside a PV combiner and distribution enclosure" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <span class="guide-tag">Cables &amp; Protection</span>
+                                    <h3><a href="solar-surge-protection-guide.html">Surge Protection for Solar PV: DC SPD, AC SPD and Earthing</a></h3>
+                                    <p>How to choose and place DC and AC surge protective devices for a solar PV system, including Type 1 and Type 2 SPDs, voltage protection levels and bonding.</p>
+                                    <a class="guide-more" href="solar-surge-protection-guide.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                        </div>
+                    </div>
+
+                    <nav class="blog-pager" aria-label="More articles">
+                        <a class="blog-pager-link" href="solar-rcd-rcbo-selection.html"><span><i class="fas fa-arrow-left me-2"></i>Previous</span>RCD and RCBO Selection for Solar Inverters and Circuits</a>
+                        <a class="blog-pager-link text-md-end" href="solar-load-audit-worksheet.html"><span>Next<i class="fas fa-arrow-right ms-2"></i></span>Solar Load Audit: Building a Daily kWh Worksheet</a>
+                    </nav>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="sidebar-box">
+                        <h4>Free Solar Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="calculators.html">All calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>More in Cables &amp; Protection</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="solar-dc-cable-voltage-drop.html">DC Cable Voltage Drop in Solar Systems: Calculation and Limits</a></li>
+                            <li><a href="solar-string-fusing-guide.html">Solar String Fuses: Sizing, Placement and Fault Protection</a></li>
+                            <li><a href="solar-surge-protection-guide.html">Surge Protection for Solar PV: DC SPD, AC SPD and Earthing</a></li>
+                            <li><a href="solar-earthing-bonding-guide.html">Earthing and Bonding of Solar Mounting Structures</a></li>
+                            <li><a href="solar-mc4-connector-safety.html">MC4 Connectors: Matching, Crimping and Common Failures</a></li>
+                            <li><a href="solar-ac-cable-sizing-inverter.html">AC Cable Sizing Between Inverter and Consumer Unit</a></li>
+                        </ul>
+                        <a class="guide-more d-inline-block mt-3" href="blog.html?category=cables">View all Cables &amp; Protection<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Core Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
+                            <li><a href="solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
+                            <li><a href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Need a design review?</h4>
+                        <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
+                        <a href="work-with-us.html" class="btn btn-accent rounded-0 px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+
+
+    <!-- Footer Start -->
+    <div class="footer mt-5 pt-5">
+        <div class="container py-4">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <a href="index.html" class="footer-brand" aria-label="PVDesk home">
+                        <img src="img/logo-mark.svg" alt="" width="40" height="40">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="mb-3">Solar design, structures and calculators. Practical engineering resources for
+                        homeowners, solar engineers, installers, students and EPC teams &mdash; worldwide.</p>
+                    <p class="mb-2"><i class="fas fa-phone-alt text-accent me-3"></i><a href="tel:+923171084016">0317 1084016</a></p>
+                    <p class="mb-2"><i class="fab fa-whatsapp text-accent me-3"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></p>
+                    <p class="mb-2"><i class="fas fa-envelope text-accent me-3"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></p>
+                    <p class="mb-0"><i class="fas fa-globe text-accent me-3"></i>Online, serving a worldwide audience</p>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Free Calculators</h5>
+                    <a class="btn btn-link" href="load-calculator.html">Solar Load Calculator</a>
+                    <a class="btn btn-link" href="pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                    <a class="btn btn-link" href="battery-calculator.html">Battery Bank Sizing</a>
+                    <a class="btn btn-link" href="calculators.html">All Calculators</a>
+                    <h5 class="mb-4 mt-4">Company</h5>
+                    <a class="btn btn-link" href="about.html">About PVDesk</a>
+                    <a class="btn btn-link" href="blog.html">PVDesk Blog</a>
+                    <a class="btn btn-link" href="contact.html">Contact</a>
+                    <a class="btn btn-link" href="work-with-us.html">Work With Us</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Solar Design Guides</h5>
+                    <a class="btn btn-link" href="solar-design-basics.html">How to Design a PV System</a>
+                    <a class="btn btn-link" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                    <a class="btn btn-link" href="solar-string-sizing-guide.html">String Sizing</a>
+                    <a class="btn btn-link" href="solar-cable-sizing-guide.html">Cable Sizing</a>
+                    <a class="btn btn-link" href="battery-bank-sizing-guide.html">Battery Bank Sizing</a>
+                    <a class="btn btn-link" href="solar-site-survey-checklist.html">Site Survey Checklist</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Structures &amp; More</h5>
+                    <a class="btn btn-link" href="solar-mounting-structures-guide.html">Solar Mounting Structures</a>
+                    <a class="btn btn-link" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                    <a class="btn btn-link" href="design-guides.html">All Guides</a>
+                    <h5 class="mb-4 mt-4">Legal</h5>
+                    <a class="btn btn-link" href="privacy-policy.html">Privacy Policy</a>
+                    <a class="btn btn-link" href="terms.html">Terms of Use</a>
+                    <a class="btn btn-link" href="disclaimer.html">Engineering Disclaimer</a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <span id="footer-year">2026</span> <a href="index.html">PVDesk</a>. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        Template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <div class="mobile-action-bar">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="calculators.html"><i class="fas fa-calculator"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="design-guides.html"><i class="fas fa-book-open"></i><span>Guides</span></a>
+    </div>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm rounded-0 px-3 py-2" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/enquiry-form.js"></script>
+</body>
+
+</html>

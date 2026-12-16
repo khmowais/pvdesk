@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Payback Period Calculation with Tariffs and Degradation | PVDesk</title>
+    <meta name="description" content="Calculate solar payback with self-consumption, export tariffs, degradation, O&amp;M and inverter replacement: a clearly labelled worked example, cash-flow table and sensitivity.">
+    <meta name="keywords" content="solar payback period, solar payback calculation, solar panel payback, solar lcoe, solar cash flow, solar self consumption, solar roi">
+    <meta name="author" content="PVDesk Engineering">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://pvdesk.website/solar-payback-period-calculation.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="Solar Payback Period Calculation with Tariffs and Degradation | PVDesk">
+    <meta property="og:description" content="Calculate solar payback with self-consumption, export tariffs, degradation, O&amp;M and inverter replacement: a clearly labelled worked example, cash-flow table and sensitivity.">
+    <meta property="og:url" content="https://pvdesk.website/solar-payback-period-calculation.html">
+    <meta property="og:image" content="https://pvdesk.website/img/img-600x400-4.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Solar Payback Period Calculation with Tariffs and Degradation | PVDesk">
+    <meta name="twitter:description" content="Calculate solar payback with self-consumption, export tariffs, degradation, O&amp;M and inverter replacement: a clearly labelled worked example, cash-flow table and sensitivity.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/img-600x400-4.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="img/logo-192.png">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&amp;family=Roboto:wght@500;700;900&amp;display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "url": "https://pvdesk.website/",
+          "logo": "https://pvdesk.website/img/logo-512.png",
+          "description": "Solar design, structures and calculators for engineers, installers, students and homeowners.",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": { "@id": "https://pvdesk.website/#organization" },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Solar Payback Period Calculation with Tariffs and Degradation",
+      "description": "Calculate solar payback with self-consumption, export tariffs, degradation, O&M and inverter replacement: a clearly labelled worked example, cash-flow table and sensitivity.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "System Planning",
+      "keywords": "solar payback period, solar payback calculation, solar panel payback, solar lcoe, solar cash flow, solar self consumption, solar roi",
+      "author": {
+        "@type": "Organization",
+        "name": "PVDesk Engineering",
+        "url": "https://pvdesk.website/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "PVDesk",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://pvdesk.website/img/logo-512.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pvdesk.website/solar-payback-period-calculation.html"
+      },
+      "image": "https://pvdesk.website/img/img-600x400-4.jpg"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pvdesk.website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://pvdesk.website/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Solar Payback Period Calculation with Tariffs and Degradation",
+          "item": "https://pvdesk.website/solar-payback-period-calculation.html"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a good solar payback period?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the tariff you avoid and the cost of capital. In markets with high retail tariffs and good sunshine, 5 to 8 years is common; with low tariffs, high equipment costs or poor orientation, 10 to 15 years is realistic. Compare it with the warranty life of the modules, not just the inverter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I include a battery in the payback calculation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if you are buying it for backup or resilience, or if the tariff spread between import and export is large. Batteries add cost and round-trip losses, and they mostly shift self-consumption rather than create new savings. Model the battery as a separate investment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my calculated payback shorter than the installer's?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Installers often quote simple payback on optimistic yield, high self-consumption and rising tariffs. Check whether they included inverter replacement, O&amp;M and degradation, and whether their export tariff still applies to new systems."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does rising electricity price shorten payback?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. If the retail tariff rises 3% per year and the export tariff stays flat, savings grow each year after degradation, and the payback in the example shortens to roughly 7 years including O&amp;M. Whether that assumption is prudent depends on the market."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="index.html" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="calculators.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="calculators.html">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="design-guides.html" class="nav-link">Guides</a></li>
+                    <li class="nav-item"><a href="blog.html" class="nav-link active">Blog</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="design-guides.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Design</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="solar-design-basics.html">PV System Design Basics</a>
+                            <a class="dropdown-item" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="solar-cable-sizing-guide.html">Cable Sizing</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="solar-mounting-structures-guide.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Structures</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="solar-mounting-structures-guide.html">Mounting Structures Guide</a>
+                            <a class="dropdown-item" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="contact.html#get-quote" class="btn btn-accent rounded-0 px-4 navbar-cta">Get a Design Quote<i class="fas fa-arrow-right ms-3"></i></a>
+                <div class="navbar-extra">
+                    <p class="section-eyebrow mb-2">Talk To PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="work-with-us.html">
+                        <i class="fas fa-drafting-compass"></i><span>Work With Us</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="img/img-600x400-4.jpg" class="page-header-bg" alt="">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="blog.html" class="text-white-50">Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">System Planning</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">Solar Payback Period Calculation with Tariffs and Degradation</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i><a href="blog.html?category=planning" class="text-white-50">System Planning</a></span>
+                    <span><i class="fas fa-clock"></i>8 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published 2026-12-16</span>
+                    <span><i class="fas fa-drafting-compass"></i>PVDesk Engineering</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">Simple payback is <strong>net system cost divided by first-year savings</strong>. Savings equal self-consumed kWh × retail tariff plus exported kWh × export tariff. For a 5 kWp array producing 5,800 kWh in year one, with 45% self-consumed and clearly labelled illustrative tariffs, savings are about <strong>1,038 per year</strong> against a net cost of <strong>7,500</strong>, a simple payback of <strong>7.2 years</strong> before accounting for degradation and maintenance.</p>
+                    </div>
+
+                    <nav class="toc" aria-label="Table of contents">
+                        <p class="toc-title">In this article</p>
+                        <ol><li><a href="#simple-payback-and-what-it-leaves-out">Simple payback and what it leaves out</a></li><li><a href="#worked-example-with-labelled-assumptions">Worked example with labelled assumptions</a></li><li><a href="#cumulative-cash-flow-through-ten-years">Cumulative cash flow through ten years</a></li><li><a href="#degradation-inverter-replacement-o-m-and-discounting">Degradation, inverter replacement, O&amp;amp;M and discounting</a></li><li><a href="#sensitivity-and-practical-use">Sensitivity and practical use</a></li><li><a href="#bottom-line">Bottom line</a></li></ol>
+                    </nav>
+                    <article class="article-body">
+                        <figure>
+                            <img src="img/img-600x400-4.jpg" alt="Household electricity meter and a spreadsheet showing solar payback cash flows" loading="lazy" width="600" height="400">
+                            <figcaption>Payback depends on how much of the output you use on site, the tariffs that apply, and the costs that arrive after the panels are on the roof.</figcaption>
+                        </figure>
+
+<h2 id="simple-payback-and-what-it-leaves-out">Simple payback and what it leaves out</h2>
+<p>The simplest payback calculation is:</p>
+<div class="formula-box">Simple payback (years) = net system cost / first-year savings<br>First-year savings = self-consumed kWh × retail tariff + exported kWh × export tariff</div>
+<p>Net system cost is the price after any grants, tax credits or rebates, including installation, mounting, cabling and metering changes. First-year savings come from two streams, and they behave differently:</p>
+<ul><li><strong>Self-consumption</strong> replaces electricity you would have bought at the full retail tariff, which is usually the higher value. It is higher when the array faces the load profile: daytime occupancy, heat pumps, EVs or a battery.</li><li><strong>Export</strong> earns only the export tariff, which in many markets is lower than retail and can change with policy. If the grid connection has no export payment, exported energy has no direct value and sizing should focus on self-consumption.</li></ul>
+<p>Simple payback ignores everything after year one. That is why it is a screening number, not an investment appraisal. It ignores panel degradation, inverter replacement, cleaning and insurance, rising tariffs, and the time value of money. A more honest figure adjusts for those and is what the rest of this article works through.</p>
+<p>All numbers below are <strong>illustrative assumptions</strong>, not a quote or a forecast for any market. Prices and tariffs vary widely by country, utility and time.</p>
+<h2 id="worked-example-with-labelled-assumptions">Worked example with labelled assumptions</h2>
+<p><strong>Assumptions.</strong> A 5 kWp rooftop array; year-one production 5,800 kWh (specific yield 1,160 kWh per kWp); 45% self-consumed, 55% exported; retail tariff 0.30 per kWh; export tariff 0.08 per kWh; net cost after incentives 7,500; module degradation 0.5% per year, linear; O&amp;M 75 per year (1% of net cost); tariffs held flat in the base case.</p>
+<ol><li><strong>Blended value per kWh.</strong> 0.45 × 0.30 + 0.55 × 0.08 = 0.135 + 0.044 = <strong>0.179 per kWh</strong>.</li><li><strong>Year-one savings.</strong> 5,800 × 0.179 = <strong>1,038</strong>.</li><li><strong>Simple payback.</strong> 7,500 / 1,038 = <strong>7.2 years</strong>.</li><li><strong>With O&amp;M and degradation.</strong> Savings fall each year as production falls, and 75 per year goes out. The net cash flow turns positive in year 8, giving a payback of <strong>7.9 years</strong>.</li></ol>
+<p>The 0.7-year gap is modest here, but it grows when maintenance or inverter costs are higher. The <a href="solar-panel-degradation-rate-guide.html">degradation guide</a> explains how the 0.5% figure is derived and when a compounded curve is more appropriate.</p>
+<h2 id="cumulative-cash-flow-through-ten-years">Cumulative cash flow through ten years</h2>
+<p>Using 0.5% annual production decline, flat tariffs and 75 per year O&amp;M:</p>
+<table><thead><tr><th>Year</th><th>Production kWh</th><th>Energy value</th><th>O&amp;M</th><th>Net cash flow</th><th>Cumulative</th></tr></thead><tbody><tr><td>1</td><td>5,800</td><td>1,038</td><td>75</td><td>963</td><td>−6,537</td></tr><tr><td>2</td><td>5,771</td><td>1,033</td><td>75</td><td>958</td><td>−5,579</td></tr><tr><td>3</td><td>5,742</td><td>1,028</td><td>75</td><td>953</td><td>−4,626</td></tr><tr><td>4</td><td>5,713</td><td>1,023</td><td>75</td><td>948</td><td>−3,678</td></tr><tr><td>5</td><td>5,685</td><td>1,018</td><td>75</td><td>943</td><td>−2,736</td></tr><tr><td>6</td><td>5,656</td><td>1,012</td><td>75</td><td>938</td><td>−1,798</td></tr><tr><td>7</td><td>5,628</td><td>1,007</td><td>75</td><td>932</td><td>−866</td></tr><tr><td>8</td><td>5,600</td><td>1,002</td><td>75</td><td>927</td><td>62</td></tr><tr><td>9</td><td>5,572</td><td>997</td><td>75</td><td>922</td><td>984</td></tr><tr><td>10</td><td>5,544</td><td>992</td><td>75</td><td>917</td><td>1,901</td></tr></tbody></table>
+<p>The cumulative column crosses zero between years 7 and 8, matching the 7.9-year result. By year 10 the system has returned about 1,900 on a 7,500 outlay, before any inverter replacement. Note that the cash flow is not the same as profit: the 7,500 is spent at the start, and the cumulative figures show when that capital comes back.</p>
+<h2 id="degradation-inverter-replacement-o-m-and-discounting">Degradation, inverter replacement, O&amp;M and discounting</h2>
+<p><strong>Degradation</strong> is already in the table. It is a small effect on payback because 0.5% per year takes 12 years to reach a 6% loss, but it matters more over a 25-year life and when comparing module warranties. Use the module datasheet's annual rate rather than a generic figure.</p>
+<p><strong>Inverter replacement</strong> is the big omission from most simple paybacks. A string inverter commonly needs replacement or major repair around year 10 to 15. In this example, allow <strong>900 in year 12</strong> as an illustrative cost. It does not change the 7.9-year payback, but it removes a year's savings and pushes the break-even point for total lifetime profit back.</p>
+<p><strong>O&amp;M</strong> covers cleaning where needed, occasional connector or isolator repair, monitoring, insurance and the cost of getting someone on the roof. It is not normally zero, and on a remote or steep roof it can be significant.</p>
+<p><strong>Discounting</strong> recognises that money received in year 10 is worth less than money saved today. A discounted payback applies a discount rate, often a real rate of 3% to 6% for household decisions, to each year's net cash flow. At a 5% real rate, the 7.9-year undiscounted payback becomes roughly 9 years. The ranking of options is usually unchanged, but the absolute time to break even is longer.</p>
+<p>For electricity systems, two more summary metrics are often quoted:</p>
+<ul><li><strong>IRR (internal rate of return).</strong> The discount rate at which the 25-year net cash flows have a present value of zero. It lets you compare solar with other uses of the same money, but it assumes reinvestment at the same rate and is sensitive to the terminal-year assumption.</li><li><strong>LCOE (levelised cost of electricity).</strong> Total lifecycle cost divided by lifetime energy. Using the assumptions above, a simplified undiscounted LCOE is (7,500 + 75 × 25 + 900) / (5,800 × 23.6 years-equivalent) ≈ 10,275 / 136,900 ≈ <strong>0.075 per kWh</strong>. A discounted LCOE would be higher. Compare it with the retail tariff you would otherwise pay, not with the export tariff.</li></ul>
+<h2 id="sensitivity-and-practical-use">Sensitivity and practical use</h2>
+<p>Payback is far more sensitive to tariffs and self-consumption than to degradation. Recalculating the simple payback from the base case shows which assumptions deserve the most care.</p>
+<table><thead><tr><th>Change from base case</th><th>Year-one savings</th><th>Simple payback</th></tr></thead><tbody><tr><td>Base case</td><td>1,038</td><td>7.2 years</td></tr><tr><td>Retail tariff 20% lower (0.24)</td><td>882</td><td>8.5 years</td></tr><tr><td>Export tariff halved (0.04)</td><td>911</td><td>8.2 years</td></tr><tr><td>Self-consumption rises to 65%</td><td>1,293</td><td>5.8 years</td></tr><tr><td>Net cost 15% higher (8,625)</td><td>1,038</td><td>8.3 years</td></tr><tr><td>Year-one production 10% lower</td><td>934</td><td>8.0 years</td></tr></tbody></table>
+<p>The first two rows are market risk you do not control. The third is designable: shifting daytime loads, adding a diverter for hot water or charging an EV at midday increases the share of output used on site, and it moves payback more than a small change in panel efficiency. The last two rows are the reasons to get accurate quotes, a real yield estimate and a proper shading survey before signing.</p>
+<div class="callout callout-warning"><strong class="callout-title">Keep assumptions visible</strong><p>Write the tariff, self-consumption share, yield, degradation rate and cost assumptions into the same spreadsheet as the payback result. A payback figure quoted without its assumptions cannot be compared with another quote, and it ages badly when tariffs change.</p></div>
+<p>To get the year-one production figure for your own roof, start with the <a href="pv-sizing-calculator.html">PV sizing calculator</a> and the method in <a href="solar-system-size-kwh-to-kwp.html">converting daily kWh into kWp</a>.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="what-is-a-good-solar-payback-period">What is a good solar payback period?</h3>
+<p>It depends on the tariff you avoid and the cost of capital. In markets with high retail tariffs and good sunshine, 5 to 8 years is common; with low tariffs, high equipment costs or poor orientation, 10 to 15 years is realistic. Compare it with the warranty life of the modules, not just the inverter.</p>
+<h3 id="should-i-include-a-battery-in-the-payback-calculation">Should I include a battery in the payback calculation?</h3>
+<p>Only if you are buying it for backup or resilience, or if the tariff spread between import and export is large. Batteries add cost and round-trip losses, and they mostly shift self-consumption rather than create new savings. Model the battery as a separate investment.</p>
+<h3 id="why-is-my-calculated-payback-shorter-than-the-installer-s">Why is my calculated payback shorter than the installer's?</h3>
+<p>Installers often quote simple payback on optimistic yield, high self-consumption and rising tariffs. Check whether they included inverter replacement, O&amp;M and degradation, and whether their export tariff still applies to new systems.</p>
+<h3 id="does-rising-electricity-price-shorten-payback">Does rising electricity price shorten payback?</h3>
+<p>Yes. If the retail tariff rises 3% per year and the export tariff stays flat, savings grow each year after degradation, and the payback in the example shortens to roughly 7 years including O&amp;M. Whether that assumption is prudent depends on the market.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p>Calculate simple payback as net cost divided by first-year savings from self-consumption plus export, then adjust for degradation, maintenance and inverter replacement to get a realistic break-even. In the illustrative example, 7,500 against 1,038 per year gives 7.2 years simple and 7.9 years adjusted. The biggest levers are the retail tariff and the share of production used on site, so get those right before trusting the result.</p>
+                    </article>
+
+                    <div class="blog-author-box">
+                        <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                        <div>
+                            <p class="blog-author-name mb-1">PVDesk Engineering</p>
+                            <p class="mb-0">PVDesk publishes practical solar design, mounting structure and battery
+                                engineering resources, plus free calculators. Questions or corrections? <a href="contact.html">Get in touch</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="blog-related mt-5">
+                        <span class="section-eyebrow">Keep Reading</span>
+                        <h2 class="mt-2 mb-4">Related articles</h2>
+                        <div class="row g-4">
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="solar-load-audit-worksheet.html" class="guide-card-media">
+                                    <img src="img/img-600x400-1.jpg" alt="Notebook and calculator on a table beside a home appliance energy worksheet" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <span class="guide-tag">System Planning</span>
+                                    <h3><a href="solar-load-audit-worksheet.html">Solar Load Audit: Building a Daily kWh Worksheet</a></h3>
+                                    <p>Build an appliance-level solar load audit: watts, hours, duty cycles, standby loads, seasonal variation and diversity, with a worked daily kWh table for a small home.</p>
+                                    <a class="guide-more" href="solar-load-audit-worksheet.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="solar-system-size-kwh-to-kwp.html" class="guide-card-media">
+                                    <img src="img/img-600x400-2.jpg" alt="Rooftop solar array sized from a daily household electricity consumption figure" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <span class="guide-tag">System Planning</span>
+                                    <h3><a href="solar-system-size-kwh-to-kwp.html">How to Convert Daily kWh Needs into a Solar System Size</a></h3>
+                                    <p>Turn a daily kWh figure into a solar array size in kWp: the formula, performance ratio, worked example, module count, roof area, DC/AC ratio and seasonal checks.</p>
+                                    <a class="guide-more" href="solar-system-size-kwh-to-kwp.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="off-grid-solar-system-sizing.html" class="guide-card-media">
+                                    <img src="img/img-600x400-3.jpg" alt="Off-grid solar power installation with battery bank, charge controller and inverter" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <span class="guide-tag">System Planning</span>
+                                    <h3><a href="off-grid-solar-system-sizing.html">Off-Grid Solar System Sizing: Generation, Storage and Backup</a></h3>
+                                    <p>Size an off-grid solar system step by step: daily load, autonomy, LFP battery bank, worst-month array, inverter surge, charge controller limits and generator backup.</p>
+                                    <a class="guide-more" href="off-grid-solar-system-sizing.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                        </div>
+                    </div>
+
+                    <nav class="blog-pager" aria-label="More articles">
+                        <a class="blog-pager-link" href="off-grid-solar-system-sizing.html"><span><i class="fas fa-arrow-left me-2"></i>Previous</span>Off-Grid Solar System Sizing: Generation, Storage and Backup</a>
+                        <a class="blog-pager-link text-md-end" href="solar-panel-count-roof-area.html"><span>Next<i class="fas fa-arrow-right ms-2"></i></span>How Many Solar Panels Fit Your Roof? Area, Layout and Wattage</a>
+                    </nav>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="sidebar-box">
+                        <h4>Free Solar Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="calculators.html">All calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>More in System Planning</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="solar-load-audit-worksheet.html">Solar Load Audit: Building a Daily kWh Worksheet</a></li>
+                            <li><a href="solar-system-size-kwh-to-kwp.html">How to Convert Daily kWh Needs into a Solar System Size</a></li>
+                            <li><a href="off-grid-solar-system-sizing.html">Off-Grid Solar System Sizing: Generation, Storage and Backup</a></li>
+                            <li><a href="solar-panel-count-roof-area.html">How Many Solar Panels Fit Your Roof? Area, Layout and Wattage</a></li>
+                            <li><a href="grid-tied-vs-hybrid-vs-off-grid.html">Grid-Tied vs Hybrid vs Off-Grid Solar: Which Fits Your Site?</a></li>
+                            <li><a href="solar-system-monitoring-metrics.html">What to Track in Solar Monitoring: Yield, PR and Alarms</a></li>
+                        </ul>
+                        <a class="guide-more d-inline-block mt-3" href="blog.html?category=planning">View all System Planning<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Core Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
+                            <li><a href="solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
+                            <li><a href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Need a design review?</h4>
+                        <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
+                        <a href="work-with-us.html" class="btn btn-accent rounded-0 px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+
+
+    <!-- Footer Start -->
+    <div class="footer mt-5 pt-5">
+        <div class="container py-4">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <a href="index.html" class="footer-brand" aria-label="PVDesk home">
+                        <img src="img/logo-mark.svg" alt="" width="40" height="40">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="mb-3">Solar design, structures and calculators. Practical engineering resources for
+                        homeowners, solar engineers, installers, students and EPC teams &mdash; worldwide.</p>
+                    <p class="mb-2"><i class="fas fa-phone-alt text-accent me-3"></i><a href="tel:+923171084016">0317 1084016</a></p>
+                    <p class="mb-2"><i class="fab fa-whatsapp text-accent me-3"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></p>
+                    <p class="mb-2"><i class="fas fa-envelope text-accent me-3"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></p>
+                    <p class="mb-0"><i class="fas fa-globe text-accent me-3"></i>Online, serving a worldwide audience</p>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Free Calculators</h5>
+                    <a class="btn btn-link" href="load-calculator.html">Solar Load Calculator</a>
+                    <a class="btn btn-link" href="pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                    <a class="btn btn-link" href="battery-calculator.html">Battery Bank Sizing</a>
+                    <a class="btn btn-link" href="calculators.html">All Calculators</a>
+                    <h5 class="mb-4 mt-4">Company</h5>
+                    <a class="btn btn-link" href="about.html">About PVDesk</a>
+                    <a class="btn btn-link" href="blog.html">PVDesk Blog</a>
+                    <a class="btn btn-link" href="contact.html">Contact</a>
+                    <a class="btn btn-link" href="work-with-us.html">Work With Us</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Solar Design Guides</h5>
+                    <a class="btn btn-link" href="solar-design-basics.html">How to Design a PV System</a>
+                    <a class="btn btn-link" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                    <a class="btn btn-link" href="solar-string-sizing-guide.html">String Sizing</a>
+                    <a class="btn btn-link" href="solar-cable-sizing-guide.html">Cable Sizing</a>
+                    <a class="btn btn-link" href="battery-bank-sizing-guide.html">Battery Bank Sizing</a>
+                    <a class="btn btn-link" href="solar-site-survey-checklist.html">Site Survey Checklist</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Structures &amp; More</h5>
+                    <a class="btn btn-link" href="solar-mounting-structures-guide.html">Solar Mounting Structures</a>
+                    <a class="btn btn-link" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                    <a class="btn btn-link" href="design-guides.html">All Guides</a>
+                    <h5 class="mb-4 mt-4">Legal</h5>
+                    <a class="btn btn-link" href="privacy-policy.html">Privacy Policy</a>
+                    <a class="btn btn-link" href="terms.html">Terms of Use</a>
+                    <a class="btn btn-link" href="disclaimer.html">Engineering Disclaimer</a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <span id="footer-year">2026</span> <a href="index.html">PVDesk</a>. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        Template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <div class="mobile-action-bar">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="calculators.html"><i class="fas fa-calculator"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="design-guides.html"><i class="fas fa-book-open"></i><span>Guides</span></a>
+    </div>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm rounded-0 px-3 py-2" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/enquiry-form.js"></script>
+</body>
+
+</html>
