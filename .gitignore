@@ -1,0 +1,13 @@
+# Local tooling and OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local development server logs
+*.log
+.htaccess

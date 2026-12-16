@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Design a Grid-Tied Solar PV System: Step by Step | PVDesk</title>
+    <meta name="description" content="A practical step-by-step guide to designing a grid-tied solar PV system: load assessment, array sizing, inverter selection, string design, DC/AC ratio and production estimates, with a worked example.">
+    <meta name="keywords" content="how to design solar pv system, grid tied solar design, solar system design steps, pv system sizing, dc ac ratio">
+    <meta name="author" content="PVDesk">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://pvdesk.website/solar-design-basics.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="How to Design a Grid-Tied Solar PV System: Step by Step | PVDesk">
+    <meta property="og:description" content="A practical step-by-step guide to designing a grid-tied solar PV system: load assessment, array sizing, inverter selection, string design, DC/AC ratio and production estimates, with a worked example.">
+    <meta property="og:url" content="https://pvdesk.website/solar-design-basics.html">
+    <meta property="og:image" content="https://pvdesk.website/img/carousel-2.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Design a Grid-Tied Solar PV System: Step by Step | PVDesk">
+    <meta name="twitter:description" content="A practical step-by-step guide to designing a grid-tied solar PV system: load assessment, array sizing, inverter selection, string design, DC/AC ratio and production estimates, with a worked example.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/carousel-2.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="img/logo-192.png">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&amp;family=Roboto:wght@500;700;900&amp;display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "url": "https://pvdesk.website/",
+          "logo": "https://pvdesk.website/img/logo-512.png",
+          "description": "Solar design, structures and calculators for engineers, installers, students and homeowners.",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": { "@id": "https://pvdesk.website/#organization" },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "How to Design a Grid-Tied Solar PV System: Step by Step",
+      "description": "A practical step-by-step guide to designing a grid-tied solar PV system: load assessment, array sizing, inverter selection, string design, DC/AC ratio and production estimates, with a worked example.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "author": { "@type": "Organization", "name": "PVDesk", "url": "https://pvdesk.website/about.html" },
+      "publisher": { "@type": "Organization", "name": "PVDesk", "logo": { "@type": "ImageObject", "url": "https://pvdesk.website/img/logo-512.png" } },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://pvdesk.website/solar-design-basics.html" },
+      "image": "https://pvdesk.website/img/img-600x400-1.jpg"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pvdesk.website/" },
+        { "@type": "ListItem", "position": 2, "name": "Design Guides", "item": "https://pvdesk.website/design-guides.html" },
+        { "@type": "ListItem", "position": 3, "name": "How to Design a Grid-Tied Solar PV System", "item": "https://pvdesk.website/solar-design-basics.html" }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="index.html" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="calculators.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="calculators.html">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="design-guides.html" class="nav-link">Guides</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="design-guides.html" class="nav-link dropdown-toggle active" role="button" data-bs-toggle="dropdown" aria-expanded="false">Design</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="solar-design-basics.html">PV System Design Basics</a>
+                            <a class="dropdown-item" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="solar-cable-sizing-guide.html">Cable Sizing</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="solar-mounting-structures-guide.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Structures</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="solar-mounting-structures-guide.html">Mounting Structures Guide</a>
+                            <a class="dropdown-item" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="contact.html#get-quote" class="btn btn-accent rounded-0 px-4 navbar-cta">Get a Design Quote<i class="fas fa-arrow-right ms-3"></i></a>
+                <div class="navbar-extra">
+                    <p class="section-eyebrow mb-2">Talk To PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="work-with-us.html">
+                        <i class="fas fa-drafting-compass"></i><span>Work With Us</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+
+
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="img/carousel-2.jpg" class="page-header-bg" alt="">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="design-guides.html" class="text-white-50">Design Guides</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">PV System Design</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">How to Design a Grid-Tied Solar PV System: Step by Step</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i>Solar Design</span>
+                    <span><i class="fas fa-clock"></i>12 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Updated December 2026</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">Designing a grid-tied PV system means matching four things: the site's daily
+                            energy consumption, the array capacity that replaces it, an inverter that can accept the
+                            array's voltage and current, and a mounting layout that fits the structure. Start from a
+                            recent electricity bill, divide monthly kWh by 30.4 for daily use, then size the array
+                            with <strong>kWp = daily kWh &divide; (peak sun hours &times; performance ratio)</strong>,
+                            and finish with string-voltage, cable and structural checks.</p>
+                    </div>
+
+                    <div class="toc">
+                        <p class="toc-title">In this guide</p>
+                        <ol>
+                            <li><a href="#step-1">Step 1: Collect the load and consumption</a></li>
+                            <li><a href="#step-2">Step 2: Estimate local solar resource</a></li>
+                            <li><a href="#step-3">Step 3: Size the PV array</a></li>
+                            <li><a href="#step-4">Step 4: Select the inverter</a></li>
+                            <li><a href="#step-5">Step 5: Design the strings</a></li>
+                            <li><a href="#step-6">Step 6: Check DC/AC ratio and clipping</a></li>
+                            <li><a href="#step-7">Step 7: Size cables and protection</a></li>
+                            <li><a href="#step-8">Step 8: Plan mounting and layout</a></li>
+                            <li><a href="#step-9">Step 9: Estimate production</a></li>
+                            <li><a href="#worked-example">Worked example: 10 kW grid-tied home</a></li>
+                            <li><a href="#mistakes">Common design mistakes</a></li>
+                        </ol>
+                    </div>
+
+                    <article class="article-body">
+                        <p>A grid-tied solar PV system is a modest engineering problem, but the steps have to be done
+                            in the right order. If you pick the inverter first and size the array afterwards, you end
+                            up forcing the numbers to fit &mdash; which is how string-voltage and clipping problems
+                            get designed in. This guide walks through the nine steps a designer should work through,
+                            using formulas you can reproduce in a spreadsheet or with the free
+                            <a href="pv-sizing-calculator.html">PV Array Sizing Calculator</a>.</p>
+
+                        <figure>
+                            <img src="img/img-600x400-1.jpg" alt="Rooftop solar panels installed at an angle, used as an example of a grid-tied PV system" loading="lazy">
+                            <figcaption>A typical grid-tied rooftop system: no battery, all production exported or
+                                consumed on site, and the utility grid acts as the storage.</figcaption>
+                        </figure>
+
+                        <h2 id="step-1">Step 1: Collect the load and consumption</h2>
+                        <p>Every grid-tied design starts with consumption, not roof area. There are two figures to
+                            collect, and they answer different questions:</p>
+                        <ul>
+                            <li><strong>Monthly energy (kWh).</strong> Read it from the last 12&ndash;24 bills. Divide
+                                monthly kWh by 30.4 to get an average daily consumption. Look for seasonal variation
+                                &mdash; air-conditioning in summer can double a household's use.</li>
+                            <li><strong>Connected load (kW).</strong> Add the nameplate wattage of everything that
+                                might run at the same time. This tells you whether the supply is single-phase or
+                                three-phase and sets the upper limit on inverter output for self-consumption.</li>
+                        </ul>
+                        <p>If you only have appliance ratings, build an appliance table:
+                            <strong>energy per day (kWh) = watts &times; quantity &times; hours per day &divide; 1000</strong>.
+                            The <a href="load-calculator.html">Solar Load Calculator</a> does this automatically and
+                            separates connected load from energy use.</p>
+                        <div class="formula-box">E<sub>day</sub> = Monthly kWh &divide; 30.4</div>
+                        <p>Decide the design target: for a new system, a common approach is to cover 80&ndash;100% of
+                            average annual consumption. Covering 100% of the single highest summer month can lead to
+                            an oversized array and significant exported energy at low tariff, so check your local
+                            export rules or net-metering scheme before assuming every kWh is credited.</p>
+
+                        <h2 id="step-2">Step 2: Estimate the local solar resource</h2>
+                        <p>Solar resource is measured in <strong>peak sun hours (PSH)</strong> &mdash; the equivalent
+                            number of hours per day at 1,000 W/m&sup2; irradiance. One kWh/m&sup2;/day equals one peak
+                            sun hour. PSH is not the same as daylight hours: a site with 12 daylight hours typically
+                            receives 4&ndash;6 peak sun hours.</p>
+                        <p>Use a long-term average from a reputable dataset for the exact coordinates &mdash;
+                            Global Solar Atlas, PVGIS, or NASA POWER are standard free sources. Two important habits:</p>
+                        <ul>
+                            <li>Use the <strong>plane-of-array</strong> value at the chosen tilt, not just horizontal.</li>
+                            <li>If the system must perform year-round, check the <strong>worst month</strong> too, not
+                                just the annual average.</li>
+                        </ul>
+                        <table>
+                            <thead>
+                                <tr><th>Location type</th><th>Annual PSH range</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Northern Europe, UK, Canada</td><td>2.5&ndash;3.5</td></tr>
+                                <tr><td>Central Europe, northern USA</td><td>3.0&ndash;4.2</td></tr>
+                                <tr><td>Southern Europe, southern USA, China</td><td>4.2&ndash;5.5</td></tr>
+                                <tr><td>Middle East, North Africa, South Asia</td><td>5.0&ndash;6.5</td></tr>
+                                <tr><td>Australia, high-altitude deserts</td><td>5.5&ndash;7.0</td></tr>
+                            </tbody>
+                        </table>
+
+                        <h2 id="step-3">Step 3: Size the PV array</h2>
+                        <p>The array must produce the energy the load uses. Because real systems lose energy to heat,
+                            soiling, wiring and inverter conversion, those losses are captured in a single factor: the
+                            <strong>performance ratio (PR)</strong>. A well-designed, well-ventilated system typically
+                            has PR of 0.75&ndash;0.85.</p>
+                        <div class="formula-box">P<sub>array</sub> (kWp) = E<sub>day</sub> (kWh) &divide; (PSH &times; PR)</div>
+                        <p>Then convert the array capacity to modules. Divide the required kilowatts by the chosen
+                            module rating and round <em>up</em> to a whole module:</p>
+                        <div class="formula-box">Modules = &lceil; (P<sub>array</sub> &times; 1000) &divide; Module watts &rceil;</div>
+                        <p>Whether to round up to a whole module or up to a whole string depends on the inverter design
+                            &mdash; which is Step 5. For now, keep the exact kWp figure and move on to the inverter.</p>
+                        <div class="callout callout-tip">
+                            <strong class="callout-title">Performance ratio is a design assumption, not a constant</strong>
+                            <p>Hot, flat rooftops with poor airflow can drop to 0.70&ndash;0.75, while cool, windy
+                                ground mounts with bifacial modules can exceed 0.85. Choose the number you can defend
+                                for your site, and state it in your proposal.</p>
+                        </div>
+
+                        <h2 id="step-4">Step 4: Select the inverter</h2>
+                        <p>For a grid-tied system the inverter's job is to convert DC to grid-quality AC while tracking
+                            the array's maximum power point (MPPT). Match the inverter on four parameters:</p>
+                        <ol>
+                            <li><strong>AC power rating.</strong> The inverter's continuous AC output should be close
+                                to the array's DC capacity. Many designers choose an AC rating of 0.8&ndash;1.0 times
+                                the array kWp.</li>
+                            <li><strong>DC voltage window.</strong> The array's coldest-string Voc must stay below the
+                                inverter's maximum input voltage (often 1,000 V or 1,100 V), and its hottest-string Vmp
+                                must stay above the MPPT minimum startup voltage.</li>
+                            <li><strong>MPPT count.</strong> Multiple MPPTs let you split arrays with different
+                                orientations, tilts or shading &mdash; worth paying for on complex roofs.</li>
+                            <li><strong>Max input current per MPPT.</strong> Ideally at least 1.25&times; the string's
+                                short-circuit current at STC, and within the datasheet's maximum.</li>
+                        </ol>
+                        <p>Also confirm the inverter is approved for your utility's grid code (for example IEEE 1547,
+                            EN 50549, AS/NZS 4777.2, or the local grid-code certificate) and has the required
+                            anti-islanding protection. For a first-pass sizing exercise, use the
+                            <a href="pv-sizing-calculator.html">PV Array Sizing Calculator</a>.</p>
+
+                        <h2 id="step-5">Step 5: Design the strings</h2>
+                        <p>A string is a series chain of modules. Series connection adds voltage; parallel strings add
+                            current. The string design must satisfy two limits at the same time &mdash; high voltage at
+                            cold temperatures and low voltage at hot temperatures &mdash; and stay inside the inverter's
+                            MPPT window. The full method, including cold-weather temperature coefficients, is in the
+                            <a href="solar-string-sizing-guide.html">Solar String Sizing Guide</a>. The key checks:</p>
+                        <div class="formula-box">V<sub>oc,max</sub> = V<sub>oc,stc</sub> &times; N<sub>series</sub> &times; [1 + &beta;<sub>Voc</sub> &times; (T<sub>min</sub> &minus; 25)] &le; V<sub>dcmax,inverter</sub></div>
+                        <div class="formula-box">V<sub>mp,min</sub> = V<sub>mp,stc</sub> &times; N<sub>series</sub> &times; [1 + &beta;<sub>Voc</sub> &times; (T<sub>cell,max</sub> &minus; 25)] &ge; V<sub>mppt,min</sub></div>
+                        <p>where <strong>&beta;<sub>Voc</sub></strong> is the module's voltage temperature coefficient
+                            (typically &minus;0.25 to &minus;0.30%/&deg;C for crystalline silicon) and
+                            <strong>T<sub>cell,max</sub></strong> is cell temperature, roughly ambient plus
+                            25&ndash;30&deg;C in full sun. Then check the number of parallel strings so that
+                            total array current stays within the inverter's per-MPPT current rating.</p>
+
+                        <h2 id="step-6">Step 6: Check DC/AC ratio and clipping</h2>
+                        <p>The <strong>DC/AC ratio</strong> (also called the oversizing or loading ratio) is array kWp
+                            divided by inverter AC kW. A ratio of 1.1&ndash;1.25 is common and usually economic: the
+                            array rarely produces its nameplate output, so a slightly smaller inverter runs closer to
+                            full load more of the time, and the small amount of midday output that exceeds the
+                            inverter's capacity (clipping) is cheaper than buying a larger inverter.</p>
+                        <div class="formula-box">DC/AC ratio = Array kWp &divide; Inverter rated AC kW</div>
+                        <p>Be cautious with ratios above about 1.3 in locations with high irradiance and cool
+                            temperatures, and check the inverter manufacturer's maximum continuous DC input power
+                            and max short-circuit current. In high-temperature climates, a ratio of 1.15&ndash;1.25
+                            is a good starting range.</p>
+
+                        <h2 id="step-7">Step 7: Size cables and protection</h2>
+                        <p>DC string cables must carry at least 1.25&times; the short-circuit current (a common code
+                            requirement), and the voltage drop should be kept low &mdash; typically 1&ndash;2% for the
+                            DC section and up to 3% for the AC section, with 5% total as an outer limit. The full
+                            method is in the <a href="solar-cable-sizing-guide.html">Solar Cable Sizing Guide</a>. In
+                            outline:</p>
+                        <div class="formula-box">I<sub>design</sub> = 1.25 &times; I<sub>sc,stc</sub> &nbsp;&nbsp;and&nbsp;&nbsp; &Delta;V = 2 &times; L &times; I &times; R<sub>per metre</sub></div>
+                        <p>Choose DC-rated double-insulated solar cable (H1Z2Z2-K or PV1-F) with a temperature rating
+                            of at least 90&deg;C, and confirm the current-carrying capacity for the installation
+                            method (in conduit, in free air, in roof insulation). On the AC side, size the cable for
+                            the inverter's maximum output current and the local breaker / isolator requirements. All
+                            DC circuits need a means of isolation, and string fuses or a DC combiner are needed when
+                            more than two strings are paralleled.</p>
+
+                        <h2 id="step-8">Step 8: Plan mounting and layout</h2>
+                        <p>The array must physically fit the roof or ground area with space for edge setbacks,
+                            walkways and service access. For tilted modules, the inter-row spacing has to avoid
+                            self-shading at the winter solstice &mdash; see the
+                            <a href="solar-tilt-angle-guide.html">tilt angle guide</a> for the spacing formula and the
+                            <a href="solar-mounting-structures-guide.html">mounting structures guide</a> for mounting
+                            types and materials. Check the roof structure, its remaining load capacity and the wind
+                            zones at the edges and corners, where uplift is highest &mdash; the
+                            <a href="wind-load-solar-mounting.html">wind load guide</a> covers the calculation.</p>
+
+                        <h2 id="step-9">Step 9: Estimate production</h2>
+                        <p>Finally, estimate expected generation from the installed array and the site's solar
+                            resource:</p>
+                        <div class="formula-box">E<sub>day</sub> = Installed kWp &times; PSH &times; PR &nbsp;&nbsp;&rarr;&nbsp;&nbsp; E<sub>annual</sub> = E<sub>day</sub> &times; 365</div>
+                        <p>Compare the result with the consumption from Step 1. Account for shading losses from a
+                            site survey (or a shade analysis tool) and consider degradation of roughly 0.4&ndash;0.7%
+                            per year for modern modules. Present annual and monthly numbers, and be explicit about
+                            assumptions &mdash; that makes the proposal credible.</p>
+
+                        <h2 id="worked-example">Worked example: 10 kW grid-tied home</h2>
+                        <p>Consider a home with a monthly consumption of 1,050 kWh, local PSH of 4.5, a performance
+                            ratio of 0.80, 550 W modules and a single-phase grid connection.</p>
+                        <ol>
+                            <li><strong>Daily energy:</strong> 1,050 &divide; 30.4 = <strong>34.5 kWh/day</strong>.</li>
+                            <li><strong>Array size:</strong> 34.5 &divide; (4.5 &times; 0.80) = <strong>9.59 kWp</strong>.</li>
+                            <li><strong>Modules:</strong> 9,590 W &divide; 550 W = 17.4, round up to
+                                <strong>18 modules = 9.9 kWp</strong>.</li>
+                            <li><strong>Inverter:</strong> a 8&ndash;10 kW single-phase inverter; for a 9.9 kWp array
+                                a 8.0 kW inverter gives a DC/AC ratio of 1.24, or a 10 kW inverter gives 0.99. The
+                                8 kW unit is usually the better value, subject to the 1.25&times; current check.</li>
+                            <li><strong>Strings:</strong> with 18 modules, split into two strings of 9 on two MPPTs.
+                                Check cold Voc: 9 &times; 49.5 V &times; [1 + (&minus;0.0029) &times; (&minus;5 &minus; 25)] &asymp;
+                                <strong>483 V</strong>, comfortably below a 1,000 V limit and above a 200 V MPPT
+                                minimum even hot.</li>
+                            <li><strong>Production:</strong> 9.9 kWp &times; 4.5 &times; 0.80 = <strong>35.6 kWh/day</strong>,
+                                about 1,080 kWh/month and <strong>13,000 kWh/year</strong> &mdash; a slight surplus
+                                over the 1,050 kWh/month average consumption, giving cover for hotter months.</li>
+                        </ol>
+                        <div class="answer-box mt-4">
+                            <span class="answer-label">Result</span>
+                            <p class="mb-0">About <strong>9.9 kWp</strong> (18 &times; 550 W modules) with an 8&ndash;10 kW
+                                single-phase inverter, two strings of 9 on separate MPPTs, and roughly
+                                <strong>13,000 kWh/year</strong> of estimated generation.</p>
+                        </div>
+
+                        <h2 id="mistakes">Common design mistakes</h2>
+                        <ul>
+                            <li><strong>Sizing on the worst-case summer month.</strong> That oversizes the array and
+                                inflates export; use annual consumption or a deliberate design target.</li>
+                            <li><strong>Forgetting cold-temperature Voc.</strong> A string that is safe at 25&deg;C can
+                                exceed the inverter's maximum input voltage on a cold, clear morning.</li>
+                            <li><strong>Ignoring shading.</strong> One shaded cell string can cut string output
+                                dramatically; check with a site survey or shade tool before finalising layout.</li>
+                            <li><strong>Using the wrong PSH.</strong> Peak sun hours are a daily average in
+                                kWh/m&sup2;/day, not sunshine hours.</li>
+                            <li><strong>Too high a DC/AC ratio.</strong> Above roughly 1.3, clipping losses grow and
+                                the inverter may exceed its maximum input current.</li>
+                            <li><strong>No allowance for self-consumption.</strong> A system designed for maximum
+                                export may be uneconomic if export credits are low; talk to the client about load
+                                shifting or battery storage.</li>
+                        </ul>
+
+                        <div class="callout callout-warning">
+                            <strong class="callout-title">Verify before you build</strong>
+                            <p>This guide explains the standard method for planning and study. Final designs must be
+                                checked against local electrical codes, utility interconnection rules, structural
+                                requirements and manufacturer datasheets by a qualified engineer.</p>
+                        </div>
+                    </article>
+
+                    <!-- Article CTA -->
+                    <div class="cta-band p-4 p-lg-5 mt-5">
+                        <div class="row align-items-center g-4 position-relative" style="z-index: 2;">
+                            <div class="col-lg-7">
+                                <h2 class="mb-2">Try the numbers on your own project</h2>
+                                <p class="mb-0">Use the free calculators to size the array and battery, then send the
+                                    summary to PVDesk if you want a second pair of eyes on the design.</p>
+                            </div>
+                            <div class="col-lg-5 d-flex flex-column flex-sm-row gap-2 justify-content-lg-end">
+                                <a href="pv-sizing-calculator.html" class="btn btn-accent rounded-0 py-3 px-4 text-nowrap">PV Sizing Tool<i class="fas fa-arrow-right ms-2"></i></a>
+                                <a href="contact.html" class="btn btn-outline-accent rounded-0 py-3 px-4 text-nowrap">Ask PVDesk</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Related Guides -->
+                    <div class="mt-5">
+                        <span class="section-eyebrow">Read Next</span>
+                        <h2 class="h3 mt-2 mb-4">Related guides</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <article class="guide-card">
+                                    <div class="guide-card-body">
+                                        <span class="guide-tag">Solar Design</span>
+                                        <h3><a href="solar-string-sizing-guide.html">Solar String Sizing: Voltage Window and MPPT Limits</a></h3>
+                                        <p>The cold-temperature Voc and hot-temperature Vmp checks in full detail.</p>
+                                        <a class="guide-more" href="solar-string-sizing-guide.html">Read guide<i class="fas fa-arrow-right ms-2"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="col-md-6">
+                                <article class="guide-card">
+                                    <div class="guide-card-body">
+                                        <span class="guide-tag">Structures</span>
+                                        <h3><a href="solar-mounting-structures-guide.html">Solar Mounting Structures: Types, Materials and Design</a></h3>
+                                        <p>How to choose and specify the structure that holds the array.</p>
+                                        <a class="guide-more" href="solar-mounting-structures-guide.html">Read guide<i class="fas fa-arrow-right ms-2"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="col-lg-4">
+                    <div class="sidebar-box">
+                        <h4>Free Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>All Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="solar-string-sizing-guide.html">Solar String Sizing</a></li>
+                            <li><a href="solar-cable-sizing-guide.html">Solar Cable Sizing</a></li>
+                            <li><a href="solar-mounting-structures-guide.html">Mounting Structures</a></li>
+                            <li><a href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                            <li><a href="battery-bank-sizing-guide.html">Battery Bank Sizing</a></li>
+                            <li><a href="solar-site-survey-checklist.html">Site Survey Checklist</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Need a Design Review?</h4>
+                        <p class="text-muted-2 mb-3">Send your load list, roof details or calculator summary and
+                            PVDesk will connect you with practical engineering help.</p>
+                        <a href="work-with-us.html" class="btn btn-primary rounded-0 py-2 px-3 w-100">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+
+    <!-- Footer Start -->
+    <div class="footer mt-5 pt-5">
+        <div class="container py-4">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <a href="index.html" class="footer-brand" aria-label="PVDesk home">
+                        <img src="img/logo-mark.svg" alt="" width="40" height="40">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="mb-3">Solar design, structures and calculators. Practical engineering resources for
+                        homeowners, solar engineers, installers, students and EPC teams &mdash; worldwide.</p>
+                    <p class="mb-2"><i class="fas fa-phone-alt text-accent me-3"></i><a href="tel:+923171084016">0317 1084016</a></p>
+                    <p class="mb-2"><i class="fab fa-whatsapp text-accent me-3"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></p>
+                    <p class="mb-2"><i class="fas fa-envelope text-accent me-3"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></p>
+                    <p class="mb-0"><i class="fas fa-globe text-accent me-3"></i>Online, serving a worldwide audience</p>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Free Calculators</h5>
+                    <a class="btn btn-link" href="load-calculator.html">Solar Load Calculator</a>
+                    <a class="btn btn-link" href="pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                    <a class="btn btn-link" href="battery-calculator.html">Battery Bank Sizing</a>
+                    <a class="btn btn-link" href="calculators.html">All Calculators</a>
+                    <h5 class="mb-4 mt-4">Company</h5>
+                    <a class="btn btn-link" href="about.html">About PVDesk</a>
+                    <a class="btn btn-link" href="contact.html">Contact</a>
+                    <a class="btn btn-link" href="work-with-us.html">Work With Us</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Solar Design Guides</h5>
+                    <a class="btn btn-link" href="solar-design-basics.html">How to Design a PV System</a>
+                    <a class="btn btn-link" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                    <a class="btn btn-link" href="solar-string-sizing-guide.html">String Sizing</a>
+                    <a class="btn btn-link" href="solar-cable-sizing-guide.html">Cable Sizing</a>
+                    <a class="btn btn-link" href="battery-bank-sizing-guide.html">Battery Bank Sizing</a>
+                    <a class="btn btn-link" href="solar-site-survey-checklist.html">Site Survey Checklist</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Structures &amp; More</h5>
+                    <a class="btn btn-link" href="solar-mounting-structures-guide.html">Solar Mounting Structures</a>
+                    <a class="btn btn-link" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                    <a class="btn btn-link" href="design-guides.html">All Guides</a>
+                    <h5 class="mb-4 mt-4">Legal</h5>
+                    <a class="btn btn-link" href="privacy-policy.html">Privacy Policy</a>
+                    <a class="btn btn-link" href="terms.html">Terms of Use</a>
+                    <a class="btn btn-link" href="disclaimer.html">Engineering Disclaimer</a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <span id="footer-year">2026</span> <a href="index.html">PVDesk</a>. All Rights Reserved.
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        Template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <div class="mobile-action-bar">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="calculators.html"><i class="fas fa-calculator"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="design-guides.html"><i class="fas fa-book-open"></i><span>Guides</span></a>
+    </div>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm rounded-0 px-3 py-2" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/enquiry-form.js"></script>
+</body>
+
+</html>

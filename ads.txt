@@ -1,0 +1,12 @@
+# PVDesk ads.txt
+#
+# This file is intentionally empty of publisher records until Google AdSense
+# approves pvdesk.website.
+#
+# After approval, replace the line below with the exact line shown in your
+# AdSense account (Ads > By website > ads.txt), for example:
+#
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+#
+# Do not invent a publisher ID or copy another site's line — an incorrect
+# ads.txt can disable demand on the domain.

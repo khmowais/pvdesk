@@ -1,0 +1,531 @@
+<!--HEAD-->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Solar Load Calculator",
+      "url": "https://pvdesk.website/load-calculator.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (browser-based)",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Estimate connected load, daily and monthly energy consumption, solar system size, panel count and optional battery storage from a list of appliances."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between connected load and energy consumption?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Connected load is the total power drawn if everything runs at once, measured in watts or kilowatts. Energy consumption is how much electricity is actually used over time, measured in kilowatt-hours. Solar array size follows energy consumption; connected load informs supply phase and cable/inverter power ratings." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I find my daily energy consumption if I only have a monthly bill?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Take the monthly kWh figure from your bill and divide by 30.4 to get an average daily value. If the bill is in local currency only, use the tariff and any fixed charges to estimate the billed units, or read the meter over a few days." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my recommended solar system different from my connected load?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A solar array does not need to match connected load; it needs to match daily energy consumption divided by peak sun hours and system losses. A home can have 8 kW of connected load but only need a 3 kW array if usage is spread across the day." }
+        },
+        {
+          "@type": "Question",
+          "name": "How much battery backup should I include?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Decide which loads must stay running during an outage and for how many hours. The calculator's battery estimate covers your daily energy for a chosen autonomy window; for a smaller essential-load backup, enter only the backup appliances in a second calculation." }
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pvdesk.website/" },
+        { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://pvdesk.website/calculators.html" },
+        { "@type": "ListItem", "position": 3, "name": "Solar Load Calculator", "item": "https://pvdesk.website/load-calculator.html" }
+      ]
+    }
+    </script>
+<!--/HEAD-->
+
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="img/carousel-2.jpg" class="page-header-bg" alt="">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="calculators.html" class="text-white-50">Calculators</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Solar Load Calculator</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">Solar Load Calculator</h1>
+                <p class="text-white-50 mb-0" style="max-width: 760px;">Add your appliances to see connected load,
+                    daily and monthly consumption, the solar system size you need and an optional battery
+                    recommendation &mdash; then copy or share the summary.</p>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Calculator Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-8">
+                    <span class="section-eyebrow">Free Tool</span>
+                    <h2 class="mt-3 mb-3">Work Out Your Solar Requirement In About A Minute</h2>
+                    <p class="text-muted-2 mb-0">Add each appliance with its power rating, quantity and how many
+                        hours a day you use it. The calculator keeps connected load (the power your equipment
+                        draws) separate from energy consumption (the electricity you actually use over time),
+                        because those are two different things and solar sizing depends on the second one.</p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="d-flex flex-wrap gap-2 justify-content-lg-end mt-4 mt-lg-0">
+                        <button type="button" class="btn btn-primary rounded-0 px-3" data-preset="household">
+                            <i class="fas fa-home me-2"></i>Typical Home
+                        </button>
+                        <button type="button" class="btn btn-outline-primary rounded-0 px-3" data-preset="office">
+                            <i class="fas fa-building me-2"></i>Small Office
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calc-panel p-3 p-lg-4 mb-4">
+                <div class="row g-3 align-items-end mb-4">
+                    <div class="col-lg-3 col-sm-6">
+                        <label class="form-label" for="calc-peak-sun-hours">Peak Sun Hours (Site)</label>
+                        <select class="form-select" id="calc-peak-sun-hours" data-calc-setting>
+                            <option value="3.5">3.5 hours &mdash; low / cloudy</option>
+                            <option value="4">4.0 hours &mdash; conservative</option>
+                            <option value="4.5" selected>4.5 hours &mdash; typical</option>
+                            <option value="5">5.0 hours &mdash; bright</option>
+                            <option value="5.5">5.5 hours &mdash; very bright</option>
+                            <option value="6">6.0 hours &mdash; high irradiance</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <label class="form-label" for="calc-panel-watts">Panel Rating (W)</label>
+                        <select class="form-select" id="calc-panel-watts" data-calc-setting>
+                            <option value="400">400 W</option>
+                            <option value="450">450 W</option>
+                            <option value="500">500 W</option>
+                            <option value="550" selected>550 W</option>
+                            <option value="600">600 W</option>
+                            <option value="700">700 W</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-6 col-sm-12">
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" id="calc-battery-enabled" data-calc-setting>
+                            <label class="form-check-label" for="calc-battery-enabled">Include a battery
+                                (hybrid / off-grid backup)</label>
+                        </div>
+                        <div class="row g-2" id="calc-battery-options">
+                            <div class="col-6">
+                                <label class="form-label" for="calc-backup-days">Backup Days</label>
+                                <select class="form-select" id="calc-backup-days" data-calc-setting>
+                                    <option value="0.5">Half a day</option>
+                                    <option value="1" selected>One full day</option>
+                                    <option value="2">Two days</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label" for="calc-backup-hours">Backup Hours</label>
+                                <select class="form-select" id="calc-backup-hours" data-calc-setting>
+                                    <option value="2">2 hours</option>
+                                    <option value="4" selected>4 hours</option>
+                                    <option value="6">6 hours</option>
+                                    <option value="8">8 hours</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table calc-table mb-3">
+                        <thead>
+                            <tr>
+                                <th scope="col">Appliance / Equipment</th>
+                                <th scope="col" style="width: 130px;">Power (W)</th>
+                                <th scope="col" style="width: 110px;">Qty</th>
+                                <th scope="col" style="width: 150px;">Hours / Day</th>
+                                <th scope="col" class="text-end" style="width: 130px;">Energy / Day</th>
+                                <th scope="col" style="width: 60px;"><span class="sr-only">Remove</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="calc-rows"></tbody>
+                    </table>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-accent rounded-0 px-3" id="calc-add-row">
+                        <i class="fas fa-plus me-2"></i>Add Appliance
+                    </button>
+                    <button type="button" class="btn btn-outline-primary rounded-0 px-3" id="calc-reset">
+                        <i class="fas fa-redo me-2"></i>Start Again
+                    </button>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="row g-3">
+                        <div class="col-6 col-md-3">
+                            <div class="calc-result">
+                                <div class="calc-result-label">Connected Load</div>
+                                <div class="calc-result-value"><span id="res-total-watts">0</span> <em>W</em></div>
+                                <div class="calc-result-sub">Power drawn by all equipment</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="calc-result">
+                                <div class="calc-result-label">Connected Load</div>
+                                <div class="calc-result-value"><span id="res-total-kw">0</span> <em>kW</em></div>
+                                <div class="calc-result-sub">Same load in kilowatts</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="calc-result">
+                                <div class="calc-result-label">Daily Consumption</div>
+                                <div class="calc-result-value"><span id="res-daily-kwh">0</span> <em>kWh</em></div>
+                                <div class="calc-result-sub">Energy used in 24 hours</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="calc-result">
+                                <div class="calc-result-label">Monthly Consumption</div>
+                                <div class="calc-result-value"><span id="res-monthly-kwh">0</span> <em>kWh</em></div>
+                                <div class="calc-result-sub">Estimated 30.4-day average</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="calc-result is-primary">
+                                <div class="calc-result-label">Estimated System Size</div>
+                                <div class="calc-result-value"><span id="res-system-kw">0</span> <em>kWp</em></div>
+                                <div class="calc-result-sub">Solar capacity required</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="calc-result is-primary">
+                                <div class="calc-result-label">Panels Needed</div>
+                                <div class="calc-result-value"><span id="res-panel-count">0</span></div>
+                                <div class="calc-result-sub"><span id="res-panel-watts">550 W</span> modules</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="calc-result">
+                                <div class="calc-result-label">Annual Estimate</div>
+                                <div class="calc-result-value"><span id="res-annual-kwh">0</span> <em>kWh</em></div>
+                                <div class="calc-result-sub">Based on current usage</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="calc-result">
+                                <div class="calc-result-label">Recommended Supply</div>
+                                <div class="calc-result-value" id="res-phase">Single-phase</div>
+                                <div class="calc-result-sub">Based on connected load</div>
+                            </div>
+                        </div>
+                        <div class="col-12" id="res-battery-block" style="display: none;">
+                            <div class="calc-result is-accent">
+                                <div class="row g-3 align-items-center">
+                                    <div class="col-md-7">
+                                        <div class="calc-result-label">Suggested Battery Storage</div>
+                                        <div class="calc-result-value">
+                                            <span id="res-battery-kwh">0</span> <em>kWh</em>
+                                            <span class="fs-6 fw-bold">/</span>
+                                            <span id="res-battery-kw">0</span> <em>kW</em>
+                                        </div>
+                                        <div class="calc-result-sub" id="res-battery-detail">For about 4 hours of backup</div>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <a href="battery-calculator.html" class="btn btn-primary rounded-0 px-3">
+                                            Refine In Battery Calculator<i class="fas fa-arrow-right ms-2"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="bg-light p-4 h-100">
+                        <h4 class="mb-3">How To Read These Numbers</h4>
+                        <table class="table calc-breakdown bg-transparent mb-3">
+                            <tbody>
+                                <tr><td>Connected load</td><td>Running power, in watts</td></tr>
+                                <tr><td>Daily / monthly use</td><td>Energy consumed, in kWh</td></tr>
+                                <tr><td>System size</td><td>Generation capacity, in kWp</td></tr>
+                                <tr><td>Panels needed</td><td>Modules at the rating you chose</td></tr>
+                                <tr><td>Battery storage</td><td>Capacity for your backup window</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="text-muted-2 mb-0 small">Connected load tells you whether your supply is likely
+                            single-phase or three-phase. Consumption tells you how much energy solar has to
+                            replace. Solar sizing follows consumption, not connected load.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="calc-placeholder" class="calc-note mt-4">
+                Add an appliance above to see your estimate. Results update instantly as you change any rating,
+                quantity or usage hour.
+            </div>
+
+            <div class="calc-note mt-4">
+                <strong class="text-primary">Disclaimer:</strong> these results are automated estimates for
+                guidance, not a final engineering design. They depend on the ratings and usage hours you enter
+                and on the assumptions you select above. Final sizing, protection, cable selection and battery
+                specification must be confirmed by a qualified engineer after a proper site assessment.
+            </div>
+        </div>
+    </div>
+    <!-- Calculator End -->
+
+    <!-- Lead Capture Start -->
+    <div class="container-fluid bg-light overflow-hidden my-5 px-lg-0" id="calc-cta">
+        <div class="container py-5">
+            <div class="row g-5 align-items-start">
+                <div class="col-lg-5">
+                    <span class="section-eyebrow">Next Step</span>
+                    <h2 class="mt-3 mb-3">Want a second opinion on your numbers?</h2>
+                    <p class="text-muted-2 mb-4">A calculator is a good starting point, but it cannot see your
+                        roof, your shading, your structure or your electricity tariff. Send us your summary and we
+                        can help turn it into a proper design or review.</p>
+                    <ul class="check-list mb-4">
+                        <li>Your full appliance list with calculated results attached</li>
+                        <li>Advice on system architecture: on-grid, hybrid or off-grid</li>
+                        <li>Assumptions and outputs you can share with your installer</li>
+                        <li>No obligation &mdash; you decide after seeing the numbers</li>
+                    </ul>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20used%20your%20load%20calculator%20and%20would%20like%20help%20with%20a%20solar%20design." target="_blank" rel="noopener" class="btn btn-whatsapp rounded-0 px-3">
+                            <i class="fab fa-whatsapp me-3"></i>WhatsApp PVDesk
+                        </a>
+                        <a href="mailto:hello@pvdesk.website?subject=Solar%20Design%20Enquiry" class="btn btn-primary rounded-0 px-3">
+                            <i class="fas fa-envelope me-3"></i>Email PVDesk
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="calc-panel p-4 p-lg-5">
+                        <h3 class="mb-2">Send Your Summary</h3>
+                        <p class="text-muted-2">Fill in your details and we will prepare your full summary so you
+                            can send it to PVDesk in one click.</p>
+
+                        <div id="calc-load-options" style="display: none;">
+                            <h5 class="mt-4 mb-2">Your Calculated Summary</h5>
+                            <pre id="calc-summary" class="bg-light border-line p-3 small mb-2" style="white-space: pre-wrap;"></pre>
+                            <div class="d-flex flex-wrap gap-2 mb-4">
+                                <a href="#" id="calc-whatsapp" class="btn btn-whatsapp rounded-0 px-3" target="_blank" rel="noopener">
+                                    <i class="fab fa-whatsapp me-2"></i>Send Summary On WhatsApp
+                                </a>
+                                <a href="#" id="calc-email" class="btn btn-primary rounded-0 px-3">
+                                    <i class="fas fa-envelope me-2"></i>Email Summary
+                                </a>
+                                <button type="button" class="btn btn-outline-primary rounded-0 px-3" id="calc-copy">
+                                    <i class="fas fa-copy me-2"></i>Copy Summary
+                                </button>
+                            </div>
+                        </div>
+
+                        <form id="calc-lead-form" novalidate>
+                            <div class="row g-3">
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label" for="lead-name">Your Name <span class="required-mark">*</span></label>
+                                    <input type="text" class="form-control" id="lead-name" placeholder="Full name">
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label" for="lead-phone">Mobile Number <span class="required-mark">*</span></label>
+                                    <input type="tel" class="form-control" id="lead-phone" placeholder="Include country code">
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label" for="lead-city">City / Country</label>
+                                    <input type="text" class="form-control" id="lead-city" placeholder="e.g. Lahore, Pakistan">
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label" for="lead-solution">What Do You Need?</label>
+                                    <select class="form-select" id="lead-solution">
+                                        <option>Home rooftop solar</option>
+                                        <option>Commercial / industrial solar</option>
+                                        <option>Battery / backup sizing</option>
+                                        <option>Design review or consultation</option>
+                                        <option>Not sure yet</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label" for="lead-notes">Anything Else We Should Know?</label>
+                                    <textarea class="form-control" id="lead-notes" rows="3" placeholder="Roof type, monthly bill, backup needs, or a question for the team."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button class="btn btn-accent rounded-0 py-3 px-4" type="submit">
+                                        Prepare My Summary<i class="fas fa-arrow-right ms-3"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div id="calc-lead-result" class="alert alert-light border-line mt-4 d-none" role="alert">
+                            <strong>Thank you &mdash; your summary is ready.</strong> Send it to PVDesk using the
+                            buttons above, or message us on WhatsApp at <a href="tel:+923171084016">0317 1084016</a>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Lead Capture End -->
+
+    <!-- Explainer Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <span class="section-eyebrow">How This Calculator Works</span>
+                    <h2 class="mt-3 mb-3">What is happening behind the results</h2>
+                    <p class="text-muted-2">The calculator follows three straightforward steps that any solar
+                        designer would repeat on paper.</p>
+
+                    <h3 class="h4 mt-4">1. Energy per appliance</h3>
+                    <p class="text-muted-2">For each appliance, daily energy is its rated power multiplied by
+                        quantity and hours of use, divided by 1000 to convert watt-hours into kilowatt-hours:</p>
+                    <div class="formula-box">E<sub>day</sub> = &Sigma; (W &times; qty &times; hours) &divide; 1000</div>
+
+                    <h3 class="h4">2. Array size from daily energy</h3>
+                    <p class="text-muted-2">The array has to replace the daily energy you use. Dividing by peak
+                        sun hours and a performance ratio (which bundles temperature, soiling, wiring and
+                        inverter losses) gives the required capacity. The tool uses a performance ratio of 0.80.</p>
+                    <div class="formula-box">P<sub>array</sub> (kWp) = E<sub>day</sub> &divide; (PSH &times; 0.80)</div>
+                    <p class="text-muted-2">Panel count is then the array capacity in watts divided by the module
+                        rating, rounded up to a whole panel.</p>
+
+                    <h3 class="h4">3. Optional battery storage</h3>
+                    <p class="text-muted-2">When you switch on the battery option, the tool estimates nominal
+                        battery capacity from daily energy, days of autonomy and a 90% depth of discharge, plus a
+                        power rating for the backup window using a 1.25 oversizing factor. For a proper battery
+                        design &mdash; including efficiency, C-rate and battery count &mdash; use the dedicated
+                        <a href="battery-calculator.html">Battery Bank Sizing Calculator</a>.</p>
+
+                    <div class="callout callout-tip">
+                        <strong class="callout-title">Tip: use real bill data</strong>
+                        <p>If you have a recent electricity bill, divide the monthly kWh by 30.4 and adjust the
+                            appliance hours until the calculator's monthly consumption matches your bill. The
+                            resulting system size will be far more realistic than a guess.</p>
+                    </div>
+
+                    <h3 class="h4">Related tools and guides</h3>
+                    <ul class="check-list">
+                        <li><a href="pv-sizing-calculator.html">PV Array Sizing Calculator</a> &mdash; turn your daily kWh into array kWp and panel count.</li>
+                        <li><a href="battery-calculator.html">Battery Bank Sizing Calculator</a> &mdash; size storage properly with DoD and efficiency.</li>
+                        <li><a href="solar-design-basics.html">How to design a grid-tied PV system</a> &mdash; the full step-by-step method.</li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <div class="sidebar-box">
+                        <h4>Other Free Tools</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="calculators.html">All Calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Recommended Reading</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="solar-string-sizing-guide.html">Solar String Sizing</a></li>
+                            <li><a href="solar-cable-sizing-guide.html">Solar Cable Sizing</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Explainer End -->
+
+    <!-- FAQ Start -->
+    <div class="container-xxl pb-5">
+        <div class="container">
+            <span class="section-eyebrow">FAQ</span>
+            <h2 class="mt-3 mb-4">Solar load calculator questions</h2>
+            <div class="row">
+                <div class="col-lg-10">
+                    <div class="accordion" id="calcFaq">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#c1">
+                                    What is the difference between connected load and energy consumption?
+                                </button>
+                            </h2>
+                            <div id="c1" class="accordion-collapse collapse show" data-bs-parent="#calcFaq">
+                                <div class="accordion-body">
+                                    Connected load is the total power drawn if everything runs at once, measured in
+                                    watts or kilowatts. Energy consumption is how much electricity is actually used
+                                    over time, measured in kilowatt-hours. Solar array size follows energy
+                                    consumption; connected load informs supply phase and cable or inverter ratings.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c2">
+                                    How do I find my daily energy consumption if I only have a monthly bill?
+                                </button>
+                            </h2>
+                            <div id="c2" class="accordion-collapse collapse" data-bs-parent="#calcFaq">
+                                <div class="accordion-body">
+                                    Take the monthly kWh figure from your bill and divide by 30.4 to get an average
+                                    daily value. If the bill is in local currency only, use the tariff and any
+                                    fixed charges to estimate the billed units, or read your meter over a few days.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c3">
+                                    Why is my recommended solar system different from my connected load?
+                                </button>
+                            </h2>
+                            <div id="c3" class="accordion-collapse collapse" data-bs-parent="#calcFaq">
+                                <div class="accordion-body">
+                                    A solar array does not need to match connected load; it needs to match daily
+                                    energy consumption divided by peak sun hours and system losses. A home can have
+                                    8 kW of connected load but only need a 3 kW array if usage is spread across the day.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c4">
+                                    How much battery backup should I include?
+                                </button>
+                            </h2>
+                            <div id="c4" class="accordion-collapse collapse" data-bs-parent="#calcFaq">
+                                <div class="accordion-body">
+                                    Decide which loads must stay running during an outage and for how many hours.
+                                    The calculator's battery estimate covers your daily energy for a chosen autonomy
+                                    window; for a smaller essential-load backup, enter only the backup appliances
+                                    in a second calculation.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- FAQ End -->
+
+<!--SCRIPTS-->
+    <script src="js/calculator.js"></script>
+<!--/SCRIPTS-->
