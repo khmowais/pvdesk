@@ -556,13 +556,6 @@ def build_page(page: dict) -> str:
     html_out = (
         head(page, extra_head)
         + f"<body>\n"
-        + "    <!-- Spinner Start -->\n"
-        + '    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">\n'
-        + '        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">\n'
-        + '            <span class="sr-only">Loading...</span>\n'
-        + '        </div>\n'
-        + '    </div>\n'
-        + "    <!-- Spinner End -->\n\n"
         + topbar()
         + "\n"
         + navbar(active)

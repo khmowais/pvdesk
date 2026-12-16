@@ -113,14 +113,6 @@
     </script>
 </head>
 <body>
-    <!-- Spinner Start -->
-    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
-            <span class="sr-only">Loading...</span>
-        </div>
-    </div>
-    <!-- Spinner End -->
-
     <!-- Topbar Start -->
     <div class="topbar d-none d-xl-block">
         <div class="container">
@@ -206,47 +198,123 @@
 
     <!-- Hero Start -->
     <section class="hero">
-        <img src="img/carousel-2.jpg" class="hero-image" alt="Solar photovoltaic panels generating clean electricity">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <div class="container py-5">
-                <div class="row align-items-center hero-min-height py-lg-5">
-                    <div class="col-lg-9 py-5">
-                        <span class="hero-eyebrow mb-4">Solar Design &middot; Structures &middot; Calculators</span>
-                        <h1 class="display-3 text-white mb-4 text-balance">Solar design, structures and calculators for real PV projects</h1>
-                        <p class="fs-5 text-white-50 mb-4 pb-2" style="max-width: 680px;">
-                            PVDesk turns solar engineering into practical tools and clear guides. Size a system,
-                            check a battery bank, understand mounting structures and learn the design steps &mdash;
-                            whether you are a homeowner, engineer, installer, student or EPC team.
-                        </p>
-                        <div class="d-flex flex-wrap gap-3 mt-4">
-                            <a href="calculators.html" class="btn btn-accent rounded-0 py-3 px-4">
-                                Open Free Calculators<i class="fas fa-arrow-right ms-3"></i>
-                            </a>
-                            <a href="design-guides.html" class="btn btn-outline-accent rounded-0 py-3 px-4">
-                                Read Design Guides
-                            </a>
-                        </div>
-                        <div class="hero-tools">
-                            <a class="hero-tool-chip" href="load-calculator.html"><i class="fas fa-plug"></i>Load Calculator</a>
-                            <a class="hero-tool-chip" href="pv-sizing-calculator.html"><i class="fas fa-solar-panel"></i>PV Array Sizing</a>
-                            <a class="hero-tool-chip" href="battery-calculator.html"><i class="fas fa-car-battery"></i>Battery Bank Sizing</a>
-                        </div>
-                        <div class="d-flex flex-wrap gap-4 mt-5 pt-4 border-top border-secondary">
-                            <div>
-                                <h3 class="text-white mb-0"><span class="text-accent">3</span></h3>
-                                <small class="text-white-50">Free Calculators</small>
-                            </div>
-                            <div>
-                                <h3 class="text-white mb-0"><span class="text-accent">8</span></h3>
-                                <small class="text-white-50">Engineering Guides</small>
-                            </div>
-                            <div>
-                                <h3 class="text-white mb-0"><span class="text-accent">100%</span></h3>
-                                <small class="text-white-50">Free, No Sign-up</small>
-                            </div>
-                        </div>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container hero-inner">
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-lg-7">
+                    <p class="hero-kicker hero-rise" style="--d: .05s">PVDesk <span>/</span> Solar design &middot; Structures &middot; Calculators</p>
+                    <h1 class="hero-title">
+                        <span class="hero-line" style="--d: .14s">Do the <em>math</em></span>
+                        <span class="hero-line" style="--d: .26s">before the panels</span>
+                        <span class="hero-line" style="--d: .38s">go up<span class="hero-period">.</span></span>
+                    </h1>
+                    <p class="hero-lead hero-rise" style="--d: .54s">
+                        Free browser-based calculators and practical design guides for PV arrays,
+                        battery banks, cables and mounting structures. Built for real rooftops,
+                        from the first estimate to the final check.
+                    </p>
+                    <div class="hero-actions hero-rise" style="--d: .66s">
+                        <a href="calculators.html" class="btn btn-accent hero-btn">
+                            Open the calculators<i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="design-guides.html" class="btn hero-btn hero-btn-ghost">
+                            Read the design guides
+                        </a>
                     </div>
+                    <ul class="hero-facts hero-rise" style="--d: .78s">
+                        <li><strong>3</strong> free calculators</li>
+                        <li><strong>8</strong> design guides</li>
+                        <li>No sign-up &middot; nothing uploaded</li>
+                    </ul>
+                </div>
+                <div class="col-lg-5">
+                    <figure class="hero-schematic hero-rise" style="--d: .3s">
+                        <a class="hero-schematic-link" href="pv-sizing-calculator.html" aria-label="Open the PV Array Sizing Calculator with this worked example">
+                            <svg class="sch" viewBox="0 0 520 470" role="img" aria-labelledby="schTitle schDesc">
+                                <title id="schTitle">PV array roof plan — worked sizing example</title>
+                                <desc id="schDesc">Roof plan with 11 solar modules in two rows and one spare slot, a sun path arc, and readouts for 6.05 kilowatts peak installed, 11 by 550 watt modules, 28.8 square metres of array area and 21.2 kilowatt hours per day estimated output.</desc>
+                                <defs>
+                                    <radialGradient id="schSunGlow" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#F5C400" stop-opacity=".42"/>
+                                        <stop offset="100%" stop-color="#F5C400" stop-opacity="0"/>
+                                    </radialGradient>
+                                </defs>
+
+                                <!-- Sheet frame -->
+                                <rect x="8" y="8" width="504" height="454" class="sch-frame"/>
+                                <path d="M8 30V8h22M490 8h22v22M512 440v22h-22M30 462H8v-22" class="sch-corner"/>
+
+                                <!-- Sun path -->
+                                <path class="sch-sunpath" d="M30 386 C 10 280, 12 170, 40 120 C 80 40, 210 42, 408 92"/>
+                                <g transform="translate(408 92)">
+                                    <g class="sch-sun">
+                                        <circle r="46" fill="url(#schSunGlow)"/>
+                                        <g class="sch-rays">
+                                            <path d="M0-22V-29M0 22V29M-22 0h-7M22 0h7M-15.6-15.6l-5-5M15.6 15.6l5 5M-15.6 15.6l-5 5M15.6-15.6l5-5"/>
+                                        </g>
+                                        <circle r="12.5" class="sch-sun-disc"/>
+                                    </g>
+                                </g>
+
+                                <!-- North arrow -->
+                                <g class="sch-north" transform="translate(38 50)">
+                                    <path d="M0 11V-13M-5 -6L0 -13L5 -6"/>
+                                    <text x="0" y="-21" text-anchor="middle">N</text>
+                                </g>
+
+                                <!-- Roof plan -->
+                                <rect x="44" y="150" width="318" height="172" class="sch-roof"/>
+
+                                <!-- Module array: 11 x 550 W modules, 1 spare slot -->
+                                <g class="sch-mod" style="--d: .62s"><rect x="68" y="176" width="40" height="56"/><path d="M81.3 176v56M94.7 176v56M68 194.7h40M68 213.3h40"/></g>
+                                <g class="sch-mod" style="--d: .68s"><rect x="114" y="176" width="40" height="56"/><path d="M127.3 176v56M140.7 176v56M114 194.7h40M114 213.3h40"/></g>
+                                <g class="sch-mod" style="--d: .74s"><rect x="160" y="176" width="40" height="56"/><path d="M173.3 176v56M186.7 176v56M160 194.7h40M160 213.3h40"/></g>
+                                <g class="sch-mod" style="--d: .80s"><rect x="206" y="176" width="40" height="56"/><path d="M219.3 176v56M232.7 176v56M206 194.7h40M206 213.3h40"/></g>
+                                <g class="sch-mod" style="--d: .86s"><rect x="252" y="176" width="40" height="56"/><path d="M265.3 176v56M278.7 176v56M252 194.7h40M252 213.3h40"/></g>
+                                <g class="sch-mod" style="--d: .92s"><rect x="298" y="176" width="40" height="56"/><path d="M311.3 176v56M324.7 176v56M298 194.7h40M298 213.3h40"/></g>
+                                <g class="sch-mod" style="--d: .98s"><rect x="68" y="240" width="40" height="56"/><path d="M81.3 240v56M94.7 240v56M68 258.7h40M68 277.3h40"/></g>
+                                <g class="sch-mod" style="--d: 1.04s"><rect x="114" y="240" width="40" height="56"/><path d="M127.3 240v56M140.7 240v56M114 258.7h40M114 277.3h40"/></g>
+                                <g class="sch-mod" style="--d: 1.10s"><rect x="160" y="240" width="40" height="56"/><path d="M173.3 240v56M186.7 240v56M160 258.7h40M160 277.3h40"/></g>
+                                <g class="sch-mod" style="--d: 1.16s"><rect x="206" y="240" width="40" height="56"/><path d="M219.3 240v56M232.7 240v56M206 258.7h40M206 277.3h40"/></g>
+                                <g class="sch-mod" style="--d: 1.22s"><rect x="252" y="240" width="40" height="56"/><path d="M265.3 240v56M278.7 240v56M252 258.7h40M252 277.3h40"/></g>
+                                <g class="sch-slot">
+                                    <rect x="298" y="240" width="40" height="56"/>
+                                    <path d="M312 268h12M318 262v12"/>
+                                </g>
+
+                                <!-- Readouts -->
+                                <g class="sch-callout" style="--d: 1.25s">
+                                    <path class="sch-leader sch-draw" pathLength="1" d="M362 203H380"/>
+                                    <text x="388" y="198" class="sch-value">6.05 kWp</text>
+                                    <text x="388" y="213" class="sch-label">INSTALLED ARRAY</text>
+                                </g>
+                                <g class="sch-callout" style="--d: 1.38s">
+                                    <path class="sch-leader sch-draw" pathLength="1" d="M362 260H380"/>
+                                    <text x="388" y="255" class="sch-value">11 &times; 550 W</text>
+                                    <text x="388" y="270" class="sch-label">28.8 M&sup2; ARRAY AREA</text>
+                                </g>
+                                <g class="sch-callout" style="--d: 1.48s">
+                                    <path class="sch-leader sch-draw" pathLength="1" d="M44 361H64"/>
+                                    <text x="72" y="358" class="sch-value sch-value-sm">21.2 kWh/day</text>
+                                    <text x="72" y="373" class="sch-label">ESTIMATED OUTPUT</text>
+                                </g>
+
+                                <!-- Title block -->
+                                <g class="sch-titleblock">
+                                    <path d="M8 402H512M330 402V462" class="sch-tb-rule"/>
+                                    <text x="24" y="424" class="sch-tb-title">PV-01 / ARRAY PLAN</text>
+                                    <text x="24" y="445" class="sch-tb-sub">20 kWh/day &middot; 4.5 PSH &middot; 78% PR</text>
+                                    <text x="346" y="424" class="sch-tb-brand">PVDESK</text>
+                                    <text x="346" y="445" class="sch-tb-sub sch-tb-link">OPEN CALCULATOR &rarr;</text>
+                                </g>
+                            </svg>
+                        </a>
+                        <figcaption class="hero-schematic-caption">
+                            <span>Worked example &middot; 20 kWh/day, 4.5 peak sun hours, 550 W modules.</span>
+                            <a href="pv-sizing-calculator.html">Run your numbers<i class="fas fa-arrow-right ms-1"></i></a>
+                        </figcaption>
+                    </figure>
                 </div>
             </div>
         </div>
