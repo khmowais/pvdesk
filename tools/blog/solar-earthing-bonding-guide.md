@@ -1,7 +1,7 @@
 ---
 order: 32
 title: "Earthing and Bonding of Solar Mounting Structures"
-description: "How protective earthing and equipotential bonding work on solar mounting structures: hardware, conductor sizing, earth resistance, lightning separation and testing."
+description: "How protective earthing and equipotential bonding work on solar structures: hardware, conductor sizing, earth resistance, lightning separation and testing."
 keywords: "solar earthing, solar bonding, equipotential bonding pv, solar mounting earthing, pv grounding, bonding jumper solar"
 category: Cables & Protection
 image: img/img-600x400-2.jpg

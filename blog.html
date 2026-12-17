@@ -5,44 +5,47 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PVDesk Blog – Practical Solar Engineering Articles &amp; Explainers</title>
-    <meta name="description" content="Focused, practical articles on solar PV design, mounting structures, batteries, cable protection and system troubleshooting, with formulas, tables and worked examples.">
+    <meta name="description" content="Practical solar engineering articles on PV design, mounting structures, batteries, protection, planning and troubleshooting, with formulas and worked examples.">
     <meta name="keywords" content="solar blog, solar engineering articles, pv design blog, solar mounting structures, solar battery guide, solar troubleshooting">
     <meta name="author" content="PVDesk">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#061A33">
+    <meta name="color-scheme" content="light">
     <link rel="canonical" href="https://pvdesk.website/blog.html">
 
     <!-- Open Graph / social -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="PVDesk">
     <meta property="og:title" content="PVDesk Blog – Practical Solar Engineering Articles &amp; Explainers">
-    <meta property="og:description" content="Focused, practical articles on solar PV design, mounting structures, batteries, cable protection and system troubleshooting, with formulas, tables and worked examples.">
+    <meta property="og:description" content="Practical solar engineering articles on PV design, mounting structures, batteries, protection, planning and troubleshooting, with formulas and worked examples.">
     <meta property="og:url" content="https://pvdesk.website/blog.html">
-    <meta property="og:image" content="https://pvdesk.website/img/carousel-2.jpg">
+    <meta property="og:image" content="https://pvdesk.website/img/og/default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PVDesk — solar design, structures and calculators">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="PVDesk Blog – Practical Solar Engineering Articles &amp; Explainers">
-    <meta name="twitter:description" content="Focused, practical articles on solar PV design, mounting structures, batteries, cable protection and system troubleshooting, with formulas, tables and worked examples.">
-    <meta name="twitter:image" content="https://pvdesk.website/img/carousel-2.jpg">
+    <meta name="twitter:description" content="Practical solar engineering articles on PV design, mounting structures, batteries, protection, planning and troubleshooting, with formulas and worked examples.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/og/default.png">
+    <meta name="twitter:image:alt" content="PVDesk — solar design, structures and calculators">
 
     <!-- Favicon -->
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="img/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="img/logo-192.png">
 
-    <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&amp;family=Roboto:wght@500;700;900&amp;display=swap" rel="stylesheet">
+    <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
+    <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-    <!-- Icon Font Stylesheet -->
+    <!-- Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-
-    <!-- Libraries Stylesheet -->
-    <link href="lib/animate/animate.min.css" rel="stylesheet">
 
     <!-- Bootstrap + PVDesk stylesheet -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="https://pvdesk.website/feed.xml">
 
     <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
 
@@ -54,17 +57,34 @@
           "@type": "Organization",
           "@id": "https://pvdesk.website/#organization",
           "name": "PVDesk",
+          "alternateName": "PVDesk Solar Engineering",
           "url": "https://pvdesk.website/",
-          "logo": "https://pvdesk.website/img/logo-512.png",
-          "description": "Solar design, structures and calculators for engineers, installers, students and homeowners.",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pvdesk.website/img/logo-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Independent solar engineering desk publishing practical PV design guides, mounting structure explainers and free browser-based calculators.",
+          "slogan": "Solar design, structures and calculators",
           "email": "hello@pvdesk.website",
           "telephone": "+923171084016",
           "contactPoint": {
             "@type": "ContactPoint",
             "telephone": "+923171084016",
+            "email": "hello@pvdesk.website",
             "contactType": "customer support",
             "availableLanguage": "English"
-          }
+          },
+          "areaServed": "Worldwide",
+          "knowsAbout": [
+            "Solar photovoltaic system design",
+            "PV array sizing",
+            "Solar mounting structures",
+            "Wind loading on solar arrays",
+            "Solar battery bank sizing",
+            "Solar cable sizing and protection"
+          ]
         },
         {
           "@type": "WebSite",
@@ -72,7 +92,9 @@
           "url": "https://pvdesk.website/",
           "name": "PVDesk",
           "description": "Solar design, structures and calculators",
-          "publisher": { "@id": "https://pvdesk.website/#organization" },
+          "publisher": {
+            "@id": "https://pvdesk.website/#organization"
+          },
           "inLanguage": "en"
         }
       ]
@@ -82,11 +104,12 @@
     {
       "@context": "https://schema.org",
       "@type": "Blog",
+      "@id": "https://pvdesk.website/blog.html#blog",
       "name": "PVDesk Blog",
       "url": "https://pvdesk.website/blog.html",
       "description": "Practical solar engineering articles on PV design, mounting structures, batteries, cable protection, system planning and troubleshooting.",
       "inLanguage": "en",
-      "publisher": { "@type": "Organization", "name": "PVDesk", "url": "https://pvdesk.website/" },
+      "publisher": { "@id": "https://pvdesk.website/#organization" },
       "isPartOf": { "@type": "WebSite", "url": "https://pvdesk.website/", "name": "PVDesk" }
     }
     </script>
@@ -102,6 +125,7 @@
     </script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- Topbar Start -->
     <div class="topbar d-none d-xl-block">
         <div class="container">
@@ -151,6 +175,7 @@
                             <a class="dropdown-item" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
                             <a class="dropdown-item" href="solar-string-sizing-guide.html">String Sizing</a>
                             <a class="dropdown-item" href="solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="solar-glossary.html">Solar Glossary</a>
                         </div>
                     </li>
                     <li class="nav-item dropdown">
@@ -163,7 +188,7 @@
                     <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
                     <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
                 </ul>
-                <a href="contact.html#get-quote" class="btn btn-accent rounded-0 px-4 navbar-cta">Get a Design Quote<i class="fas fa-arrow-right ms-3"></i></a>
+                <a href="contact.html#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Design Quote<i class="fas fa-arrow-right ms-3"></i></a>
                 <div class="navbar-extra">
                     <p class="section-eyebrow mb-2">Talk To PVDesk</p>
                     <a class="navbar-mobile-contact" href="tel:+923171084016">
@@ -184,11 +209,12 @@
     </nav>
     <!-- Navbar End -->
 
+    <main id="main-content" tabindex="-1">
 
 
     <!-- Page Header Start -->
     <div class="page-header">
-        <img src="img/carousel-2.jpg" class="page-header-bg" alt="">
+        <img width="800" height="520" src="img/header-array.svg" class="page-header-bg" alt="">
         <div class="container py-5">
             <div class="py-lg-4 py-xl-5">
                 <nav aria-label="breadcrumb">
@@ -229,19 +255,21 @@
                         <button type="button" class="blog-filter-btn" data-filter="planning" aria-pressed="false">System Planning <span>7</span></button>
                         <button type="button" class="blog-filter-btn" data-filter="maintenance" aria-pressed="false">Maintenance & Troubleshooting <span>7</span></button>
                 </div>
-                <div class="blog-search">
-                    <label for="blog-search-input" class="visually-hidden">Search articles</label>
-                    <i class="fas fa-search" aria-hidden="true"></i>
-                    <input type="search" id="blog-search-input" class="form-control" placeholder="Search articles&hellip;" autocomplete="off">
+                <div class="blog-search-row">
+                    <div class="blog-search">
+                        <label for="blog-search-input" class="visually-hidden">Search articles</label>
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                        <input type="search" id="blog-search-input" class="form-control" placeholder="Search articles&hellip;" autocomplete="off">
+                    </div>
+                    <p class="blog-result-count" id="blog-result-count" aria-live="polite"></p>
                 </div>
             </div>
-            <p class="blog-result-count mb-4" id="blog-result-count" aria-live="polite"></p>
 
             <div class="row g-4" id="blog-grid">
                 <div class="col-lg-4 col-md-6 blog-item" data-category="design" data-search="solar panel degradation rate: what 0.5% per year means how solar panel degradation works, typical annual rates, linear vs compounded loss, and how to model 25 years of output in your design and payback calculations. design &amp; sizing solar panel degradation rate, solar panel degradation per year, pv degradation, solar panel lifespan output, 25 year solar output">
                     <article class="guide-card">
                         <a href="solar-panel-degradation-rate-guide.html" class="guide-card-media">
-                            <img src="img/img-600x400-1.jpg" alt="Rooftop solar array showing the long-term output of modules over 25 years" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-1.jpg" alt="Rooftop solar array showing the long-term output of modules over 25 years" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Design &amp; Sizing</span>
@@ -257,7 +285,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="design" data-search="dc/ac ratio in solar design: clipping and the right number how the dc/ac ratio works in pv design, why inverters clip, typical overload factors by system type, and a worked hourly example at a ratio of 1.33. design &amp; sizing dc ac ratio solar, inverter clipping, solar overload factor, pv array oversizing, dc to ac ratio, inverter undersizing solar">
                     <article class="guide-card">
                         <a href="dc-ac-ratio-solar-design.html" class="guide-card-media">
-                            <img src="img/img-600x400-2.jpg" alt="Ground-mounted solar array with a compact inverter cabinet, showing the DC to AC sizing relationship" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-2.jpg" alt="Ground-mounted solar array with a compact inverter cabinet, showing the DC to AC sizing relationship" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Design &amp; Sizing</span>
@@ -273,7 +301,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="design" data-search="how to size a solar inverter for a pv array match a pv array to an inverter using ac power, dc voltage limits, mppt window and per-mppt current, with a worked 11 kwp example and topology comparison. design &amp; sizing solar inverter sizing, inverter dc ac ratio, mppt voltage window, string inverter sizing, max dc input voltage, solar inverter selection">
                     <article class="guide-card">
                         <a href="solar-inverter-sizing-guide.html" class="guide-card-media">
-                            <img src="img/img-600x400-3.jpg" alt="Wall-mounted string inverter with DC isolator and cable entries below a residential solar array" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-3.jpg" alt="Wall-mounted string inverter with DC isolator and cable entries below a residential solar array" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Design &amp; Sizing</span>
@@ -286,15 +314,15 @@
                         </div>
                     </article>
                 </div>
-                <div class="col-lg-4 col-md-6 blog-item" data-category="design" data-search="solar irradiance vs peak sun hours: what the numbers mean irradiance in w/m², irradiation in kwh/m² and peak sun hours are three different things. learn the conversions, global ranges and why 4.5 psh is not 4.5 hours of sun. design &amp; sizing peak sun hours, solar irradiance, solar insolation, kwh m2 per day solar, peak sun hours vs hours of sunlight, plane of array irradiance">
+                <div class="col-lg-4 col-md-6 blog-item" data-category="design" data-search="solar irradiance vs peak sun hours: what the numbers mean irradiance, irradiation and peak sun hours are three different things. learn the conversions, typical ranges and why 4.5 psh is not 4.5 hours of sun. design &amp; sizing peak sun hours, solar irradiance, solar insolation, kwh m2 per day solar, peak sun hours vs hours of sunlight, plane of array irradiance">
                     <article class="guide-card">
                         <a href="solar-irradiance-vs-peak-sun-hours.html" class="guide-card-media">
-                            <img src="img/img-600x400-4.jpg" alt="Pyrheliometer and irradiance sensors mounted beside a solar array on a clear day" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-4.jpg" alt="Pyrheliometer and irradiance sensors mounted beside a solar array on a clear day" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Design &amp; Sizing</span>
                             <h3><a href="solar-irradiance-vs-peak-sun-hours.html">Solar Irradiance vs Peak Sun Hours: What the Numbers Mean</a></h3>
-                            <p>Irradiance in W/m², irradiation in kWh/m² and peak sun hours are three different things. Learn the conversions, global ranges and why 4.5 PSH is not 4.5 hours of sun.</p>
+                            <p>Irradiance, irradiation and peak sun hours are three different things. Learn the conversions, typical ranges and why 4.5 PSH is not 4.5 hours of sun.</p>
                             <div class="blog-card-foot">
                                 <span class="blog-read-time"><i class="far fa-clock me-1"></i>7 min read</span>
                                 <a class="guide-more" href="solar-irradiance-vs-peak-sun-hours.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
@@ -305,7 +333,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="design" data-search="solar performance ratio: calculating and improving pr calculate the performance ratio of a pv system from yield and plane-of-array irradiation, break down the loss stack, and use pr to find real system problems. design &amp; sizing solar performance ratio, pr calculation pv, performance ratio formula, solar system efficiency, pv yield calculation, performance ratio typical values">
                     <article class="guide-card">
                         <a href="solar-performance-ratio-guide.html" class="guide-card-media">
-                            <img src="img/img-600x400-5.jpg" alt="Monitoring dashboard showing solar array energy yield against irradiance over a full day" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-5.jpg" alt="Monitoring dashboard showing solar array energy yield against irradiance over a full day" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Design &amp; Sizing</span>
@@ -321,7 +349,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="design" data-search="bifacial solar panels: rear yield, height and albedo how bifacial modules collect reflected light, what albedo, mounting height and tilt do to rear yield, and when the extra cost does not pay back. design &amp; sizing bifacial solar panels, bifacial gain, bifaciality factor, albedo solar, bifacial module height, bifacial vs monofacial">
                     <article class="guide-card">
                         <a href="bifacial-solar-panels-design.html" class="guide-card-media">
-                            <img src="img/img-600x400-6.jpg" alt="Elevated bifacial solar modules on a light gravel surface showing the reflective ground beneath the array" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-6.jpg" alt="Elevated bifacial solar modules on a light gravel surface showing the reflective ground beneath the array" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Design &amp; Sizing</span>
@@ -337,7 +365,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="design" data-search="solar shading analysis: shadows, strings and yield loss how shading really affects a pv array: bypass diodes, substring mismatch, a worked pole-shadow calculation, survey methods and layout fixes that work. design &amp; sizing solar shading analysis, pv shading loss, bypass diode shading, solar shadow calculation, string shading mismatch, solar site shading survey">
                     <article class="guide-card">
                         <a href="solar-shading-analysis-guide.html" class="guide-card-media">
-                            <img src="img/img-600x400-1.jpg" alt="Afternoon shadow of a pole falling across a row of roof-mounted solar modules" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-1.jpg" alt="Afternoon shadow of a pole falling across a row of roof-mounted solar modules" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Design &amp; Sizing</span>
@@ -353,7 +381,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="design" data-search="solar panel temperature coefficient: how heat cuts output read pmax, voc and isc temperature coefficients correctly, estimate cell temperature on a roof, and calculate the output lost between 25 °c and 60 °c. design &amp; sizing solar panel temperature coefficient, pmax temperature coefficient, solar cell temperature, solar panel heat loss, voc temperature coefficient, noct solar panel">
                     <article class="guide-card">
                         <a href="solar-panel-temperature-coefficient.html" class="guide-card-media">
-                            <img src="img/img-600x400-2.jpg" alt="Thermal camera view of a rooftop solar array with modules running hotter than the surrounding roof" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-2.jpg" alt="Thermal camera view of a rooftop solar array with modules running hotter than the surrounding roof" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Design &amp; Sizing</span>
@@ -369,7 +397,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="design" data-search="east-west solar arrays vs south-facing: yield, layout compare east-west opposed solar rows with a south-facing array: annual yield per kwp, kwp per roof area, inverter ratio, tariff timing and where each wins. design &amp; sizing east west solar array, east west vs south facing solar, solar array orientation, opposed tilt rows, solar roof layout, east west solar yield">
                     <article class="guide-card">
                         <a href="east-west-solar-array-layout.html" class="guide-card-media">
-                            <img src="img/img-600x400-3.jpg" alt="Flat roof with two rows of solar modules tilted toward opposite directions forming a shallow ridge" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-3.jpg" alt="Flat roof with two rows of solar modules tilted toward opposite directions forming a shallow ridge" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Design &amp; Sizing</span>
@@ -385,7 +413,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="design" data-search="ground-mount solar row spacing and gcr calculation calculate inter-row spacing for ground-mounted solar from module length, tilt and winter solstice sun altitude, then convert the result into gcr and land use. design &amp; sizing solar row spacing, ground mount solar spacing, gcr solar, ground coverage ratio, solar array pitch calculation, inter row shading solar">
                     <article class="guide-card">
                         <a href="solar-ground-mount-spacing.html" class="guide-card-media">
-                            <img src="img/img-600x400-4.jpg" alt="Ground-mounted solar rows on open land viewed from the side, showing clear gaps between tilted module rows" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-4.jpg" alt="Ground-mounted solar rows on open land viewed from the side, showing clear gaps between tilted module rows" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Design &amp; Sizing</span>
@@ -401,7 +429,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="structures" data-search="rooftop solar rail sizing: span, loads and deflection size rooftop mounting rails properly: load path, wind and snow combinations, span limits, a worked bending and deflection check, and clamp placement rules. structures &amp; mounting solar rail sizing, rooftop solar mounting rail, rail span solar, solar rail deflection, pv mounting rail load, solar roof attachment uplift">
                     <article class="guide-card">
                         <a href="rooftop-solar-rail-sizing.html" class="guide-card-media">
-                            <img src="img/img-600x400-5.jpg" alt="Aluminium mounting rails and mid-clamps fixed to a pitched roof with solar modules partly installed" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-5.jpg" alt="Aluminium mounting rails and mid-clamps fixed to a pitched roof with solar modules partly installed" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Structures &amp; Mounting</span>
@@ -417,7 +445,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="structures" data-search="solar roof hook installation on tile roofs: a practical guide how roof hooks fix solar rails to tiled roofs: hook anatomy, tile cutting, flashing, rafter or batten fixing, pull-out testing and leak prevention. structures &amp; mounting roof hook installation, solar roof hooks, tile roof solar mounting, roof hook flashing, roof hook pull test, tiled roof pv mounting">
                     <article class="guide-card">
                         <a href="solar-roof-hook-installation.html" class="guide-card-media">
-                            <img src="img/img-600x400-6.jpg" alt="Stainless steel solar roof hook fitted over a tiled roof batten ready for a mounting rail" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-6.jpg" alt="Stainless steel solar roof hook fitted over a tiled roof batten ready for a mounting rail" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Structures &amp; Mounting</span>
@@ -433,7 +461,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="structures" data-search="solar mounting on standing-seam metal roofs how non-penetrating seam clamps work on standing-seam metal roofs: profile compatibility, thermal movement, purlin load paths and uplift checks. structures &amp; mounting standing seam solar mounting, metal roof solar clamps, non-penetrating solar mount, standing seam clamp compatibility, metal roof pv wind uplift, solar rail thermal expansion">
                     <article class="guide-card">
                         <a href="standing-seam-metal-roof-solar.html" class="guide-card-media">
-                            <img src="img/img-600x400-1.jpg" alt="Solar modules mounted with clamps on the raised seams of a standing-seam metal roof" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-1.jpg" alt="Solar modules mounted with clamps on the raised seams of a standing-seam metal roof" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Structures &amp; Mounting</span>
@@ -449,7 +477,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="structures" data-search="ballasted flat-roof solar systems: weight, membrane and wind how ballasted flat-roof solar arrays stay put: roof load limits, protective pads, wind uplift ballast calculations, parapets, drainage and inspection. structures &amp; mounting ballasted flat roof solar, flat roof solar ballast, solar ballast weight calculation, flat roof membrane protection, commercial rooftop solar mounting, wind uplift ballast">
                     <article class="guide-card">
                         <a href="flat-roof-solar-ballast-design.html" class="guide-card-media">
-                            <img src="img/img-600x400-2.jpg" alt="Ballasted solar array on a flat membrane roof with concrete block trays" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-2.jpg" alt="Ballasted solar array on a flat membrane roof with concrete block trays" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Structures &amp; Mounting</span>
@@ -465,7 +493,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="structures" data-search="ground screw piles vs concrete foundations for solar comparing ground screws, driven piles and concrete footings for solar: soil testing, pull-out capacity, frost depth, corrosion and site restoration. structures &amp; mounting ground screw piles solar, solar ground mount foundation, concrete foundation solar, helical pile solar, solar pile pull-out test, solar foundation frost depth">
                     <article class="guide-card">
                         <a href="solar-ground-screw-pile-design.html" class="guide-card-media">
-                            <img src="img/img-600x400-3.jpg" alt="Galvanized ground screws installed in a row for a solar ground-mount array" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-3.jpg" alt="Galvanized ground screws installed in a row for a solar ground-mount array" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Structures &amp; Mounting</span>
@@ -481,7 +509,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="structures" data-search="galvanizing and corrosion protection for solar structures zinc coating thickness, cut-edge protection, galvanic corrosion and inspection for galvanized solar mounting in coastal, industrial and inland sites. structures &amp; mounting hot dip galvanized solar, solar structure corrosion, zinc coating thickness, galvanic corrosion solar, solar mounting corrosion protection, coastal solar mounting">
                     <article class="guide-card">
                         <a href="solar-structure-corrosion-galvanizing.html" class="guide-card-media">
-                            <img src="img/img-600x400-4.jpg" alt="Hot-dip galvanized steel solar mounting brackets with a bright zinc finish" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-4.jpg" alt="Hot-dip galvanized steel solar mounting brackets with a bright zinc finish" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Structures &amp; Mounting</span>
@@ -497,7 +525,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="structures" data-search="solar carport structures: columns, drainage and clearance planning solar carports: bay geometry, column grid, foundation types, cantilever frames, roof drainage, wind and snow loads, permits and cost drivers. structures &amp; mounting solar carport design, solar carport structure, carport column spacing, solar canopy drainage, carport foundation, solar parking canopy">
                     <article class="guide-card">
                         <a href="solar-carport-structure-design.html" class="guide-card-media">
-                            <img src="img/img-600x400-5.jpg" alt="Solar carport with steel columns and a pitched module roof over parking bays" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-5.jpg" alt="Solar carport with steel columns and a pitched module roof over parking bays" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Structures &amp; Mounting</span>
@@ -513,7 +541,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="structures" data-search="wind uplift on rooftop solar: roof zones and edge setbacks why rooftop solar corners and edges see higher wind uplift, how roof zones are set, and how edge setbacks trade mounting cost against energy yield. structures &amp; mounting roof zone solar wind uplift, solar roof edge setback, wind uplift rooftop pv, roof corner wind pressure, solar ballast wind zones, rooftop solar wind load">
                     <article class="guide-card">
                         <a href="solar-panel-wind-uplift-roof-zones.html" class="guide-card-media">
-                            <img src="img/img-600x400-6.jpg" alt="Rooftop solar array showing modules set back from the roof edge and corner" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-6.jpg" alt="Rooftop solar array showing modules set back from the roof edge and corner" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Structures &amp; Mounting</span>
@@ -529,7 +557,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="structures" data-search="solar module clamp placement and mechanical load limits how clamp position, torque and rail layout affect module mechanical loads: reading clamp zones, test versus design load, portrait and landscape layouts. structures &amp; mounting solar module clamp placement, mid clamp end clamp solar, solar module mechanical load, clamp torque solar, module clamp zones, solar rail clamp spacing">
                     <article class="guide-card">
                         <a href="solar-mounting-clamp-placement.html" class="guide-card-media">
-                            <img src="img/img-600x400-1.jpg" alt="Aluminium mid clamps and end clamps fixing solar modules to a mounting rail" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-1.jpg" alt="Aluminium mid clamps and end clamps fixing solar modules to a mounting rail" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Structures &amp; Mounting</span>
@@ -545,7 +573,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="structures" data-search="solar foundations in expansive or weak soils foundation design for solar on expansive clay, loose fill, high water table and frost: geotechnical testing, pile embedment, drainage and verification. structures &amp; mounting solar foundation expansive soil, solar ground mount clay soil, frost heave solar foundation, weak soil solar pile, geotechnical solar foundation, solar foundation drainage">
                     <article class="guide-card">
                         <a href="solar-structure-foundation-expansive-soil.html" class="guide-card-media">
-                            <img src="img/img-600x400-2.jpg" alt="Solar ground-mount piles beside an exposed soil profile showing clay and loose layers" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-2.jpg" alt="Solar ground-mount piles beside an exposed soil profile showing clay and loose layers" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Structures &amp; Mounting</span>
@@ -561,7 +589,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="batteries" data-search="battery depth of discharge: cycle life and usable capacity depth of discharge explained: usable capacity, cycle life for lfp, nmc and lead-acid, worked 10 kwh sizing example and the economics of cycling depth. batteries &amp; storage battery depth of discharge, dod solar battery, usable battery capacity, lfp cycle life dod, lead acid depth of discharge, solar battery sizing dod">
                     <article class="guide-card">
                         <a href="solar-battery-depth-of-discharge.html" class="guide-card-media">
-                            <img src="img/img-600x400-3.jpg" alt="Lithium battery bank and monitoring display showing state of charge for a solar storage system" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-3.jpg" alt="Lithium battery bank and monitoring display showing state of charge for a solar storage system" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Batteries &amp; Storage</span>
@@ -577,7 +605,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="batteries" data-search="lfp vs nmc solar batteries: safety, cost and cycle life compare lfp and nmc lithium batteries for solar storage: energy density, thermal stability, cycle life, cold weather, bms needs and cost per kwh. batteries &amp; storage lfp vs nmc, lifepo4 solar battery, nmc solar battery, lithium battery cycle life, solar battery safety, solar battery energy density">
                     <article class="guide-card">
                         <a href="lfp-vs-nmc-solar-battery.html" class="guide-card-media">
-                            <img src="img/img-600x400-4.jpg" alt="Lithium iron phosphate and nickel manganese cobalt battery modules used for solar storage" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-4.jpg" alt="Lithium iron phosphate and nickel manganese cobalt battery modules used for solar storage" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Batteries &amp; Storage</span>
@@ -593,7 +621,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="batteries" data-search="hybrid inverter battery sizing: backup loads and surge size a hybrid inverter battery from backup loads, motor surge, battery voltage and bms limits, with a worked essential-loads example and expansion advice. batteries &amp; storage hybrid inverter battery sizing, backup battery sizing, inverter surge power, hybrid inverter backup loads, battery bms communication, battery backup capacity">
                     <article class="guide-card">
                         <a href="hybrid-inverter-battery-sizing.html" class="guide-card-media">
-                            <img src="img/img-600x400-5.jpg" alt="Hybrid solar inverter with a battery connected on the DC side and backup loads on the AC side" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-5.jpg" alt="Hybrid solar inverter with a battery connected on the DC side and backup loads on the AC side" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Batteries &amp; Storage</span>
@@ -606,15 +634,15 @@
                         </div>
                     </article>
                 </div>
-                <div class="col-lg-4 col-md-6 blog-item" data-category="batteries" data-search="battery c-rate in solar storage: charge and discharge limits c-rate sets how fast a solar battery can charge and discharge. learn the maths, typical limits for lead-acid and lithium, and how to match battery power to loads. batteries &amp; storage battery c-rate, solar battery charge rate, battery discharge rate, lfp c-rate, lead-acid charge current, battery power rating">
+                <div class="col-lg-4 col-md-6 blog-item" data-category="batteries" data-search="battery c-rate in solar storage: charge and discharge limits c-rate sets how fast a battery charges and discharges. learn the maths, typical limits for lead-acid and lithium, and how to match battery power to loads. batteries &amp; storage battery c-rate, solar battery charge rate, battery discharge rate, lfp c-rate, lead-acid charge current, battery power rating">
                     <article class="guide-card">
                         <a href="solar-battery-c-rate-explained.html" class="guide-card-media">
-                            <img src="img/img-600x400-6.jpg" alt="Battery monitor showing charge and discharge current for a solar storage bank" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-6.jpg" alt="Battery monitor showing charge and discharge current for a solar storage bank" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Batteries &amp; Storage</span>
                             <h3><a href="solar-battery-c-rate-explained.html">Battery C-Rate in Solar Storage: Charge and Discharge Limits</a></h3>
-                            <p>C-rate sets how fast a solar battery can charge and discharge. Learn the maths, typical limits for lead-acid and lithium, and how to match battery power to loads.</p>
+                            <p>C-rate sets how fast a battery charges and discharges. Learn the maths, typical limits for lead-acid and lithium, and how to match battery power to loads.</p>
                             <div class="blog-card-foot">
                                 <span class="blog-read-time"><i class="far fa-clock me-1"></i>7 min read</span>
                                 <a class="guide-more" href="solar-battery-c-rate-explained.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
@@ -625,7 +653,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="batteries" data-search="wiring a battery bank: series, parallel and busbar practice wire a solar battery bank correctly: series and parallel maths, 4s2p layouts, equal-length cables, busbars, per-string fusing, torque and commissioning checks. batteries &amp; storage battery bank wiring, series parallel batteries, 48v battery bank, battery busbar, battery fuse sizing, off-grid battery wiring">
                     <article class="guide-card">
                         <a href="off-grid-battery-bank-wiring.html" class="guide-card-media">
-                            <img src="img/img-600x400-1.jpg" alt="Off-grid battery bank with busbars, equal-length cables and per-string fuses" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-1.jpg" alt="Off-grid battery bank with busbars, equal-length cables and per-string fuses" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Batteries &amp; Storage</span>
@@ -638,15 +666,15 @@
                         </div>
                     </article>
                 </div>
-                <div class="col-lg-4 col-md-6 blog-item" data-category="batteries" data-search="temperature effects on solar batteries and derating how temperature changes solar battery capacity, power and service life, with indicative derating figures for lead-acid, lfp and nmc and a worked cold-weather example. batteries &amp; storage battery temperature derating, solar battery cold weather, battery capacity temperature, lead-acid life temperature, lfp cold charging, battery thermal management">
+                <div class="col-lg-4 col-md-6 blog-item" data-category="batteries" data-search="temperature effects on solar batteries and derating how temperature changes solar battery capacity, power and life, with indicative derating figures for lead-acid, lfp and nmc and a worked cold-weather example. batteries &amp; storage battery temperature derating, solar battery cold weather, battery capacity temperature, lead-acid life temperature, lfp cold charging, battery thermal management">
                     <article class="guide-card">
                         <a href="battery-temperature-derating-solar.html" class="guide-card-media">
-                            <img src="img/img-600x400-2.jpg" alt="Insulated battery enclosure protecting a solar battery bank from heat and cold" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-2.jpg" alt="Insulated battery enclosure protecting a solar battery bank from heat and cold" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Batteries &amp; Storage</span>
                             <h3><a href="battery-temperature-derating-solar.html">Temperature Effects on Solar Batteries and Derating</a></h3>
-                            <p>How temperature changes solar battery capacity, power and service life, with indicative derating figures for lead-acid, LFP and NMC and a worked cold-weather example.</p>
+                            <p>How temperature changes solar battery capacity, power and life, with indicative derating figures for lead-acid, LFP and NMC and a worked cold-weather example.</p>
                             <div class="blog-card-foot">
                                 <span class="blog-read-time"><i class="far fa-clock me-1"></i>7 min read</span>
                                 <a class="guide-more" href="battery-temperature-derating-solar.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
@@ -657,7 +685,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="batteries" data-search="backup battery sizing for outages: critical loads and days size a backup battery for grid outages: build a critical load list, add standby draw, apply days of autonomy and efficiency, with a worked example. batteries &amp; storage backup battery sizing, solar backup battery, critical load list, days of autonomy, power outage battery, hybrid backup battery">
                     <article class="guide-card">
                         <a href="solar-battery-backup-sizing.html" class="guide-card-media">
-                            <img src="img/img-600x400-3.jpg" alt="Home backup battery powering essential loads during a grid outage" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-3.jpg" alt="Home backup battery powering essential loads during a grid outage" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Batteries &amp; Storage</span>
@@ -670,15 +698,15 @@
                         </div>
                     </article>
                 </div>
-                <div class="col-lg-4 col-md-6 blog-item" data-category="batteries" data-search="lead-acid vs lithium solar batteries: real lifecycle cost compare lead-acid and lithium solar batteries on usable depth of discharge, cycle life, efficiency and lifetime cost, with a worked example and when lead-acid wins. batteries &amp; storage lead-acid vs lithium solar battery, solar battery lifecycle cost, agm vs lithium, flooded lead-acid solar, battery cost per kwh, solar battery replacement">
+                <div class="col-lg-4 col-md-6 blog-item" data-category="batteries" data-search="lead-acid vs lithium solar batteries: real lifecycle cost compare lead-acid and lithium solar batteries on usable depth of discharge, cycle life, efficiency and lifetime cost, with a worked example. batteries &amp; storage lead-acid vs lithium solar battery, solar battery lifecycle cost, agm vs lithium, flooded lead-acid solar, battery cost per kwh, solar battery replacement">
                     <article class="guide-card">
                         <a href="lead-acid-vs-lithium-solar-storage.html" class="guide-card-media">
-                            <img src="img/img-600x400-4.jpg" alt="Flooded lead-acid battery bank beside a lithium iron phosphate solar battery" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-4.jpg" alt="Flooded lead-acid battery bank beside a lithium iron phosphate solar battery" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Batteries &amp; Storage</span>
                             <h3><a href="lead-acid-vs-lithium-solar-storage.html">Lead-Acid vs Lithium Solar Batteries: Real Lifecycle Cost</a></h3>
-                            <p>Compare lead-acid and lithium solar batteries on usable depth of discharge, cycle life, efficiency and lifetime cost, with a worked example and when lead-acid wins.</p>
+                            <p>Compare lead-acid and lithium solar batteries on usable depth of discharge, cycle life, efficiency and lifetime cost, with a worked example.</p>
                             <div class="blog-card-foot">
                                 <span class="blog-read-time"><i class="far fa-clock me-1"></i>8 min read</span>
                                 <a class="guide-more" href="lead-acid-vs-lithium-solar-storage.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
@@ -689,7 +717,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="cables" data-search="dc cable voltage drop in solar systems: calculation and limits calculate dc voltage drop in solar cables with the two-wire formula, a worked 10 a example, copper resistance table and practical 1–2% design limits. cables &amp; protection solar cable voltage drop, dc voltage drop calculation, solar cable sizing, voltage drop formula, copper resistance, pv string cable">
                     <article class="guide-card">
                         <a href="solar-dc-cable-voltage-drop.html" class="guide-card-media">
-                            <img src="img/img-600x400-5.jpg" alt="Solar DC cables running from a rooftop array to a string combiner box" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-5.jpg" alt="Solar DC cables running from a rooftop array to a string combiner box" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Cables &amp; Protection</span>
@@ -705,7 +733,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="cables" data-search="solar string fuses: sizing, placement and fault protection when parallel pv strings need fuses, how to size them against module isc and maximum series fuse rating, and how to place and inspect string protection. cables &amp; protection solar string fuse, pv string fusing, string fuse sizing, solar fuse rating, reverse current solar panel, string combiner box fuse">
                     <article class="guide-card">
                         <a href="solar-string-fusing-guide.html" class="guide-card-media">
-                            <img src="img/img-600x400-6.jpg" alt="String combiner box with DIN-rail mounted fuses and surge protection on a commercial rooftop" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-6.jpg" alt="String combiner box with DIN-rail mounted fuses and surge protection on a commercial rooftop" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Cables &amp; Protection</span>
@@ -721,7 +749,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="cables" data-search="surge protection for solar pv: dc spd, ac spd and earthing how to choose and place dc and ac surge protective devices for a solar pv system, including type 1 and type 2 spds, voltage protection levels and bonding. cables &amp; protection solar surge protection, dc spd, ac spd, pv spd selection, type 1 type 2 spd, solar lightning protection, surge protective device">
                     <article class="guide-card">
                         <a href="solar-surge-protection-guide.html" class="guide-card-media">
-                            <img src="img/img-600x400-1.jpg" alt="DIN-rail surge protective devices and earthing bar inside a PV combiner and distribution enclosure" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-1.jpg" alt="DIN-rail surge protective devices and earthing bar inside a PV combiner and distribution enclosure" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Cables &amp; Protection</span>
@@ -734,15 +762,15 @@
                         </div>
                     </article>
                 </div>
-                <div class="col-lg-4 col-md-6 blog-item" data-category="cables" data-search="earthing and bonding of solar mounting structures how protective earthing and equipotential bonding work on solar mounting structures: hardware, conductor sizing, earth resistance, lightning separation and testing. cables &amp; protection solar earthing, solar bonding, equipotential bonding pv, solar mounting earthing, pv grounding, bonding jumper solar">
+                <div class="col-lg-4 col-md-6 blog-item" data-category="cables" data-search="earthing and bonding of solar mounting structures how protective earthing and equipotential bonding work on solar structures: hardware, conductor sizing, earth resistance, lightning separation and testing. cables &amp; protection solar earthing, solar bonding, equipotential bonding pv, solar mounting earthing, pv grounding, bonding jumper solar">
                     <article class="guide-card">
                         <a href="solar-earthing-bonding-guide.html" class="guide-card-media">
-                            <img src="img/img-600x400-2.jpg" alt="Galvanised solar mounting rails with a copper bonding conductor and earthing lugs" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-2.jpg" alt="Galvanised solar mounting rails with a copper bonding conductor and earthing lugs" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Cables &amp; Protection</span>
                             <h3><a href="solar-earthing-bonding-guide.html">Earthing and Bonding of Solar Mounting Structures</a></h3>
-                            <p>How protective earthing and equipotential bonding work on solar mounting structures: hardware, conductor sizing, earth resistance, lightning separation and testing.</p>
+                            <p>How protective earthing and equipotential bonding work on solar structures: hardware, conductor sizing, earth resistance, lightning separation and testing.</p>
                             <div class="blog-card-foot">
                                 <span class="blog-read-time"><i class="far fa-clock me-1"></i>7 min read</span>
                                 <a class="guide-more" href="solar-earthing-bonding-guide.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
@@ -750,15 +778,15 @@
                         </div>
                     </article>
                 </div>
-                <div class="col-lg-4 col-md-6 blog-item" data-category="cables" data-search="mc4 connectors: matching, crimping and common failures why mc4 connector matching matters, how to crimp and seal them correctly, and how to spot the series arcs, heat damage and water ingress behind most dc failures. cables &amp; protection mc4 connector, mc4 crimping, mc4 connector failure, solar connector types, dc series arc, pv connector safety, mc4 compatibility">
+                <div class="col-lg-4 col-md-6 blog-item" data-category="cables" data-search="mc4 connectors: matching, crimping and common failures why mc4 connector matching matters, how to crimp and seal them correctly, and how to spot the arcs, heat damage and water ingress behind most dc failures. cables &amp; protection mc4 connector, mc4 crimping, mc4 connector failure, solar connector types, dc series arc, pv connector safety, mc4 compatibility">
                     <article class="guide-card">
                         <a href="solar-mc4-connector-safety.html" class="guide-card-media">
-                            <img src="img/img-600x400-3.jpg" alt="Pair of MC4 solar connectors with crimped cables ready for mating" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-3.jpg" alt="Pair of MC4 solar connectors with crimped cables ready for mating" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Cables &amp; Protection</span>
                             <h3><a href="solar-mc4-connector-safety.html">MC4 Connectors: Matching, Crimping and Common Failures</a></h3>
-                            <p>Why MC4 connector matching matters, how to crimp and seal them correctly, and how to spot the series arcs, heat damage and water ingress behind most DC failures.</p>
+                            <p>Why MC4 connector matching matters, how to crimp and seal them correctly, and how to spot the arcs, heat damage and water ingress behind most DC failures.</p>
                             <div class="blog-card-foot">
                                 <span class="blog-read-time"><i class="far fa-clock me-1"></i>7 min read</span>
                                 <a class="guide-more" href="solar-mc4-connector-safety.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
@@ -766,15 +794,15 @@
                         </div>
                     </article>
                 </div>
-                <div class="col-lg-4 col-md-6 blog-item" data-category="cables" data-search="ac cable sizing between inverter and consumer unit how to size the ac cable from a solar inverter to the consumer unit: output current, derating factors, voltage drop limits, protection and a 5 kw worked example. cables &amp; protection inverter ac cable sizing, solar ac cable size, voltage drop solar inverter, ac cable derating, 5kw inverter cable, solar consumer unit">
+                <div class="col-lg-4 col-md-6 blog-item" data-category="cables" data-search="ac cable sizing between inverter and consumer unit how to size ac cable from a solar inverter to the consumer unit: output current, derating, voltage drop limits, protection and a 5 kw worked example. cables &amp; protection inverter ac cable sizing, solar ac cable size, voltage drop solar inverter, ac cable derating, 5kw inverter cable, solar consumer unit">
                     <article class="guide-card">
                         <a href="solar-ac-cable-sizing-inverter.html" class="guide-card-media">
-                            <img src="img/img-600x400-4.jpg" alt="Single-phase inverter AC output cable terminated in a consumer unit" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-4.jpg" alt="Single-phase inverter AC output cable terminated in a consumer unit" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Cables &amp; Protection</span>
                             <h3><a href="solar-ac-cable-sizing-inverter.html">AC Cable Sizing Between Inverter and Consumer Unit</a></h3>
-                            <p>How to size the AC cable from a solar inverter to the consumer unit: output current, derating factors, voltage drop limits, protection and a 5 kW worked example.</p>
+                            <p>How to size AC cable from a solar inverter to the consumer unit: output current, derating, voltage drop limits, protection and a 5 kW worked example.</p>
                             <div class="blog-card-foot">
                                 <span class="blog-read-time"><i class="far fa-clock me-1"></i>7 min read</span>
                                 <a class="guide-more" href="solar-ac-cable-sizing-inverter.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
@@ -782,15 +810,15 @@
                         </div>
                     </article>
                 </div>
-                <div class="col-lg-4 col-md-6 blog-item" data-category="cables" data-search="rcd and rcbo selection for solar inverters and circuits choosing residual current protection for a solar inverter: type a versus type b, dc residual current, ratings, selectivity, nuisance tripping and rcbo trade-offs. cables &amp; protection solar rcd, type b rcd solar, rcbo solar inverter, rcd nuisance tripping solar, dc residual current, inverter rcd selection">
+                <div class="col-lg-4 col-md-6 blog-item" data-category="cables" data-search="rcd and rcbo selection for solar inverters and circuits residual current protection for solar inverters: type a versus type b, dc residual current, ratings, selectivity, nuisance tripping and rcbo trade-offs. cables &amp; protection solar rcd, type b rcd solar, rcbo solar inverter, rcd nuisance tripping solar, dc residual current, inverter rcd selection">
                     <article class="guide-card">
                         <a href="solar-rcd-rcbo-selection.html" class="guide-card-media">
-                            <img src="img/img-600x400-5.jpg" alt="Consumer unit with RCBO protective devices and a labelled solar inverter circuit" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-5.jpg" alt="Consumer unit with RCBO protective devices and a labelled solar inverter circuit" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Cables &amp; Protection</span>
                             <h3><a href="solar-rcd-rcbo-selection.html">RCD and RCBO Selection for Solar Inverters and Circuits</a></h3>
-                            <p>Choosing residual current protection for a solar inverter: Type A versus Type B, DC residual current, ratings, selectivity, nuisance tripping and RCBO trade-offs.</p>
+                            <p>Residual current protection for solar inverters: Type A versus Type B, DC residual current, ratings, selectivity, nuisance tripping and RCBO trade-offs.</p>
                             <div class="blog-card-foot">
                                 <span class="blog-read-time"><i class="far fa-clock me-1"></i>7 min read</span>
                                 <a class="guide-more" href="solar-rcd-rcbo-selection.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
@@ -801,7 +829,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="cables" data-search="dc isolators and rapid shutdown for rooftop solar how dc isolators protect rooftop solar: placement, voltage and current ratings, load-break, polarity, arc risk, lockable isolation and rapid shutdown basics. cables &amp; protection dc isolator solar, solar rapid shutdown, pv dc switch, dc isolator rating, string combiner box, solar isolation procedure, dc-pv2">
                     <article class="guide-card">
                         <a href="solar-dc-isolator-switch-guide.html" class="guide-card-media">
-                            <img src="img/img-600x400-6.jpg" alt="Lockable rooftop DC isolator switch mounted beside a solar inverter" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-6.jpg" alt="Lockable rooftop DC isolator switch mounted beside a solar inverter" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Cables &amp; Protection</span>
@@ -814,15 +842,15 @@
                         </div>
                     </article>
                 </div>
-                <div class="col-lg-4 col-md-6 blog-item" data-category="planning" data-search="solar load audit: building a daily kwh worksheet build an appliance-level solar load audit: watts, hours, duty cycles, standby loads, seasonal variation and diversity, with a worked daily kwh table for a small home. system planning solar load audit, daily kwh calculation, solar load worksheet, appliance energy audit, off-grid load calculation, solar load calculator">
+                <div class="col-lg-4 col-md-6 blog-item" data-category="planning" data-search="solar load audit: building a daily kwh worksheet build an appliance-level solar load audit: watts, hours, duty cycles, standby loads, seasonal variation and diversity, with a worked daily kwh table. system planning solar load audit, daily kwh calculation, solar load worksheet, appliance energy audit, off-grid load calculation, solar load calculator">
                     <article class="guide-card">
                         <a href="solar-load-audit-worksheet.html" class="guide-card-media">
-                            <img src="img/img-600x400-1.jpg" alt="Notebook and calculator on a table beside a home appliance energy worksheet" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-1.jpg" alt="Notebook and calculator on a table beside a home appliance energy worksheet" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">System Planning</span>
                             <h3><a href="solar-load-audit-worksheet.html">Solar Load Audit: Building a Daily kWh Worksheet</a></h3>
-                            <p>Build an appliance-level solar load audit: watts, hours, duty cycles, standby loads, seasonal variation and diversity, with a worked daily kWh table for a small home.</p>
+                            <p>Build an appliance-level solar load audit: watts, hours, duty cycles, standby loads, seasonal variation and diversity, with a worked daily kWh table.</p>
                             <div class="blog-card-foot">
                                 <span class="blog-read-time"><i class="far fa-clock me-1"></i>7 min read</span>
                                 <a class="guide-more" href="solar-load-audit-worksheet.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
@@ -830,15 +858,15 @@
                         </div>
                     </article>
                 </div>
-                <div class="col-lg-4 col-md-6 blog-item" data-category="planning" data-search="how to convert daily kwh needs into a solar system size turn a daily kwh figure into a solar array size in kwp: the formula, performance ratio, worked example, module count, roof area, dc/ac ratio and seasonal checks. system planning kwh to kwp, solar system size calculator, kwp calculation, daily kwh solar array, performance ratio, solar dc ac ratio, panels needed">
+                <div class="col-lg-4 col-md-6 blog-item" data-category="planning" data-search="how to convert daily kwh needs into a solar system size turn daily kwh into a solar array size in kwp: the formula, performance ratio, worked example, module count, roof area, dc/ac ratio and seasonal checks. system planning kwh to kwp, solar system size calculator, kwp calculation, daily kwh solar array, performance ratio, solar dc ac ratio, panels needed">
                     <article class="guide-card">
                         <a href="solar-system-size-kwh-to-kwp.html" class="guide-card-media">
-                            <img src="img/img-600x400-2.jpg" alt="Rooftop solar array sized from a daily household electricity consumption figure" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-2.jpg" alt="Rooftop solar array sized from a daily household electricity consumption figure" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">System Planning</span>
                             <h3><a href="solar-system-size-kwh-to-kwp.html">How to Convert Daily kWh Needs into a Solar System Size</a></h3>
-                            <p>Turn a daily kWh figure into a solar array size in kWp: the formula, performance ratio, worked example, module count, roof area, DC/AC ratio and seasonal checks.</p>
+                            <p>Turn daily kWh into a solar array size in kWp: the formula, performance ratio, worked example, module count, roof area, DC/AC ratio and seasonal checks.</p>
                             <div class="blog-card-foot">
                                 <span class="blog-read-time"><i class="far fa-clock me-1"></i>7 min read</span>
                                 <a class="guide-more" href="solar-system-size-kwh-to-kwp.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
@@ -846,15 +874,15 @@
                         </div>
                     </article>
                 </div>
-                <div class="col-lg-4 col-md-6 blog-item" data-category="planning" data-search="off-grid solar system sizing: generation, storage and backup size an off-grid solar system step by step: daily load, autonomy, lfp battery bank, worst-month array, inverter surge, charge controller limits and generator backup. system planning off grid solar system sizing, off grid battery bank sizing, off grid solar array size, lfp battery 48v, off grid inverter sizing, generator charging solar">
+                <div class="col-lg-4 col-md-6 blog-item" data-category="planning" data-search="off-grid solar system sizing: generation, storage and backup size an off-grid solar system: daily load, autonomy, lfp battery bank, worst-month array, inverter surge, charge controller limits and generator backup. system planning off grid solar system sizing, off grid battery bank sizing, off grid solar array size, lfp battery 48v, off grid inverter sizing, generator charging solar">
                     <article class="guide-card">
                         <a href="off-grid-solar-system-sizing.html" class="guide-card-media">
-                            <img src="img/img-600x400-3.jpg" alt="Off-grid solar power installation with battery bank, charge controller and inverter" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-3.jpg" alt="Off-grid solar power installation with battery bank, charge controller and inverter" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">System Planning</span>
                             <h3><a href="off-grid-solar-system-sizing.html">Off-Grid Solar System Sizing: Generation, Storage and Backup</a></h3>
-                            <p>Size an off-grid solar system step by step: daily load, autonomy, LFP battery bank, worst-month array, inverter surge, charge controller limits and generator backup.</p>
+                            <p>Size an off-grid solar system: daily load, autonomy, LFP battery bank, worst-month array, inverter surge, charge controller limits and generator backup.</p>
                             <div class="blog-card-foot">
                                 <span class="blog-read-time"><i class="far fa-clock me-1"></i>8 min read</span>
                                 <a class="guide-more" href="off-grid-solar-system-sizing.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
@@ -862,15 +890,15 @@
                         </div>
                     </article>
                 </div>
-                <div class="col-lg-4 col-md-6 blog-item" data-category="planning" data-search="solar payback period calculation with tariffs and degradation calculate solar payback with self-consumption, export tariffs, degradation, o&amp;m and inverter replacement: a clearly labelled worked example, cash-flow table and sensitivity. system planning solar payback period, solar payback calculation, solar panel payback, solar lcoe, solar cash flow, solar self consumption, solar roi">
+                <div class="col-lg-4 col-md-6 blog-item" data-category="planning" data-search="solar payback period calculation with tariffs and degradation calculate solar payback with self-consumption, export tariffs, degradation and inverter replacement, using a clear worked example and cash-flow table. system planning solar payback period, solar payback calculation, solar panel payback, solar lcoe, solar cash flow, solar self consumption, solar roi">
                     <article class="guide-card">
                         <a href="solar-payback-period-calculation.html" class="guide-card-media">
-                            <img src="img/img-600x400-4.jpg" alt="Household electricity meter and a spreadsheet showing solar payback cash flows" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-4.jpg" alt="Household electricity meter and a spreadsheet showing solar payback cash flows" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">System Planning</span>
                             <h3><a href="solar-payback-period-calculation.html">Solar Payback Period Calculation with Tariffs and Degradation</a></h3>
-                            <p>Calculate solar payback with self-consumption, export tariffs, degradation, O&amp;M and inverter replacement: a clearly labelled worked example, cash-flow table and sensitivity.</p>
+                            <p>Calculate solar payback with self-consumption, export tariffs, degradation and inverter replacement, using a clear worked example and cash-flow table.</p>
                             <div class="blog-card-foot">
                                 <span class="blog-read-time"><i class="far fa-clock me-1"></i>8 min read</span>
                                 <a class="guide-more" href="solar-payback-period-calculation.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
@@ -881,7 +909,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="planning" data-search="how many solar panels fit your roof? area, layout and wattage estimate how many solar panels fit a roof: module dimensions, watts per square metre, usable area versus gross area, orientation, and a worked 6 m × 4 m layout. system planning how many solar panels fit, solar panel roof area, panel count calculation, watts per square metre solar, solar panel dimensions, solar layout">
                     <article class="guide-card">
                         <a href="solar-panel-count-roof-area.html" class="guide-card-media">
-                            <img src="img/img-600x400-5.jpg" alt="Solar panels laid out on a pitched roof between set-backs and roof obstructions" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-5.jpg" alt="Solar panels laid out on a pitched roof between set-backs and roof obstructions" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">System Planning</span>
@@ -897,7 +925,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="planning" data-search="grid-tied vs hybrid vs off-grid solar: which fits your site? grid-tied, hybrid and off-grid solar differ in components, battery needs, backup capability and grid rules. compare them before you commit. system planning grid-tied vs hybrid solar, off-grid solar system, hybrid inverter battery, solar backup power, net metering rules, solar system comparison">
                     <article class="guide-card">
                         <a href="grid-tied-vs-hybrid-vs-off-grid.html" class="guide-card-media">
-                            <img src="img/img-600x400-6.jpg" alt="Three solar installations showing grid-tied, hybrid and off-grid system layouts" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-6.jpg" alt="Three solar installations showing grid-tied, hybrid and off-grid system layouts" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">System Planning</span>
@@ -913,7 +941,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="planning" data-search="what to track in solar monitoring: yield, pr and alarms track yield, specific yield, performance ratio, self-consumption and battery health so you can spot real faults instead of chasing weather. system planning solar monitoring metrics, specific yield kwh kwp, solar performance ratio, self-consumption solar, inverter fault codes, solar monitoring alarms">
                     <article class="guide-card">
                         <a href="solar-system-monitoring-metrics.html" class="guide-card-media">
-                            <img src="img/img-600x400-1.jpg" alt="Solar monitoring dashboard showing daily yield, performance ratio and inverter status" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-1.jpg" alt="Solar monitoring dashboard showing daily yield, performance ratio and inverter status" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">System Planning</span>
@@ -929,7 +957,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="maintenance" data-search="solar hot spots: causes, thermal imaging and prevention hot spots form from shading, cracked cells and failed bypass diodes. learn how thermal imaging and i-v tracing separate a fault from normal warmth. maintenance &amp; troubleshooting solar hot spot, thermal imaging solar panels, bypass diode failure, iv curve tracing, solar panel overheating, cracked solar cell">
                     <article class="guide-card">
                         <a href="solar-hot-spot-diagnosis.html" class="guide-card-media">
-                            <img src="img/img-600x400-2.jpg" alt="Thermal camera image of a solar module showing a hot cell and bypassed substring" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-2.jpg" alt="Thermal camera image of a solar module showing a hot cell and bypassed substring" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Maintenance &amp; Troubleshooting</span>
@@ -945,7 +973,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="maintenance" data-search="potential induced degradation (pid) in solar modules pid quietly cuts solar output through voltage-driven leakage in the modules. learn the conditions, detection methods, prevention and realistic recovery. maintenance &amp; troubleshooting potential induced degradation, solar pid recovery, pid resistant solar panels, pv insulation resistance, negative pole grounding solar, solar module leakage current">
                     <article class="guide-card">
                         <a href="solar-pid-degradation-fix.html" class="guide-card-media">
-                            <img src="img/img-600x400-3.jpg" alt="Solar technician measuring string I-V curve to check for potential induced degradation" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-3.jpg" alt="Solar technician measuring string I-V curve to check for potential induced degradation" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Maintenance &amp; Troubleshooting</span>
@@ -961,7 +989,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="maintenance" data-search="solar panel cleaning: soiling losses and frequency soiling losses vary from 1% to 20% depending on where you live. work out a cleaning interval that pays for itself, and clean without damaging glass. maintenance &amp; troubleshooting solar panel cleaning frequency, soiling losses solar, solar panel cleaning cost, bird droppings solar panels, solar glass cleaning, dust on solar panels">
                     <article class="guide-card">
                         <a href="solar-soiling-cleaning-frequency.html" class="guide-card-media">
-                            <img src="img/img-600x400-4.jpg" alt="Solar array being cleaned with a soft brush and low-pressure water on a rooftop" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-4.jpg" alt="Solar array being cleaned with a soft brush and low-pressure water on a rooftop" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Maintenance &amp; Troubleshooting</span>
@@ -977,7 +1005,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="maintenance" data-search="solar inverter derating and overheating troubleshooting derating is the inverter protecting itself. separate heat, blocked airflow, grid voltage limits and dc clipping before replacing hardware. maintenance &amp; troubleshooting solar inverter derating, inverter overheating, solar inverter troubleshooting, inverter clipping, inverter temperature derating, grid overvoltage solar">
                     <article class="guide-card">
                         <a href="solar-inverter-derating-troubleshooting.html" class="guide-card-media">
-                            <img src="img/img-600x400-5.jpg" alt="Wall-mounted solar inverter with clearances and a dusty heatsink on a hot afternoon" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-5.jpg" alt="Wall-mounted solar inverter with clearances and a dusty heatsink on a hot afternoon" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Maintenance &amp; Troubleshooting</span>
@@ -993,7 +1021,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="maintenance" data-search="solar array ground fault and insulation fault finding insulation faults trip solar inverters and are easy to misdiagnose. find the damaged string safely with isolation, riso testing and a logical split. maintenance &amp; troubleshooting solar ground fault, pv insulation resistance, riso fault inverter, solar dc earth fault, megger test solar, solar cable damage">
                     <article class="guide-card">
                         <a href="solar-ground-fault-troubleshooting.html" class="guide-card-media">
-                            <img src="img/img-600x400-6.jpg" alt="Technician testing solar string insulation resistance with the inverter isolated" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-6.jpg" alt="Technician testing solar string insulation resistance with the inverter isolated" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Maintenance &amp; Troubleshooting</span>
@@ -1009,7 +1037,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="maintenance" data-search="microcracks in solar panels: causes, handling and inspection microcracks are invisible cell fractures that can cut output and create hot spots. see how they happen, when el imaging is worth it, and how to avoid them. maintenance &amp; troubleshooting solar microcracks, electroluminescence solar testing, cracked solar cells, solar panel handling damage, el imaging pv, solar module warranty claim">
                     <article class="guide-card">
                         <a href="solar-microcrack-causes-inspection.html" class="guide-card-media">
-                            <img src="img/img-600x400-1.jpg" alt="Electroluminescence image of a solar module showing dark lines from cell microcracks" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-1.jpg" alt="Electroluminescence image of a solar module showing dark lines from cell microcracks" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Maintenance &amp; Troubleshooting</span>
@@ -1025,7 +1053,7 @@
                 <div class="col-lg-4 col-md-6 blog-item" data-category="maintenance" data-search="solar output dropped: a step-by-step diagnosis checklist output down? work from monitoring data to weather, soiling, shading and string faults before calling anyone, with a decision table for each symptom. maintenance &amp; troubleshooting solar output dropped, solar system underperformance, solar troubleshooting checklist, string current mismatch, solar performance diagnosis, inverter fault finding">
                     <article class="guide-card">
                         <a href="solar-system-underperformance-diagnosis.html" class="guide-card-media">
-                            <img src="img/img-600x400-2.jpg" alt="Solar monitoring graph showing a sudden drop in daily yield against the previous week" loading="lazy" width="600" height="400">
+                            <img src="img/img-600x400-2.jpg" alt="Solar monitoring graph showing a sudden drop in daily yield against the previous week" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">Maintenance &amp; Troubleshooting</span>
@@ -1058,10 +1086,10 @@
                             PVDesk calculators, then use the articles here to sanity-check every assumption.</p>
                     </div>
                     <div class="col-lg-4 d-flex flex-column flex-sm-row flex-lg-column gap-2 justify-content-lg-end">
-                        <a href="calculators.html" class="btn btn-accent rounded-0 py-3 px-4 text-nowrap">
+                        <a href="calculators.html" class="btn btn-accent py-3 px-4 text-nowrap">
                             Open Calculators<i class="fas fa-arrow-right ms-2"></i>
                         </a>
-                        <a href="design-guides.html" class="btn btn-outline-accent rounded-0 py-3 px-4 text-nowrap">
+                        <a href="design-guides.html" class="btn btn-outline-accent py-3 px-4 text-nowrap">
                             In-Depth Guides
                         </a>
                     </div>
@@ -1070,86 +1098,101 @@
         </div>
     </div>
     <!-- Tools CTA End -->
+    </main>
 
     <!-- Footer Start -->
-    <div class="footer mt-5 pt-5">
-        <div class="container py-4">
+    <footer class="footer">
+        <div class="container footer-main">
             <div class="row g-5">
-                <div class="col-lg-3 col-md-6">
+                <div class="col-lg-4">
                     <a href="index.html" class="footer-brand" aria-label="PVDesk home">
-                        <img src="img/logo-mark.svg" alt="" width="40" height="40">
+                        <img src="img/logo-mark.svg" alt="" width="44" height="44">
                         <span>PV<em>Desk</em></span>
                     </a>
-                    <p class="mb-3">Solar design, structures and calculators. Practical engineering resources for
-                        homeowners, solar engineers, installers, students and EPC teams &mdash; worldwide.</p>
-                    <p class="mb-2"><i class="fas fa-phone-alt text-accent me-3"></i><a href="tel:+923171084016">0317 1084016</a></p>
-                    <p class="mb-2"><i class="fab fa-whatsapp text-accent me-3"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></p>
-                    <p class="mb-2"><i class="fas fa-envelope text-accent me-3"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></p>
-                    <p class="mb-0"><i class="fas fa-globe text-accent me-3"></i>Online, serving a worldwide audience</p>
+                    <p class="footer-statement">Solar design, structures and calculators.</p>
+                    <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
+                        installers, students and EPC teams &mdash; worldwide.</p>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></li>
+                    </ul>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="mb-4">Free Calculators</h5>
-                    <a class="btn btn-link" href="load-calculator.html">Solar Load Calculator</a>
-                    <a class="btn btn-link" href="pv-sizing-calculator.html">PV Array Sizing Calculator</a>
-                    <a class="btn btn-link" href="battery-calculator.html">Battery Bank Sizing</a>
-                    <a class="btn btn-link" href="calculators.html">All Calculators</a>
-                    <h5 class="mb-4 mt-4">Company</h5>
-                    <a class="btn btn-link" href="about.html">About PVDesk</a>
-                    <a class="btn btn-link" href="blog.html">PVDesk Blog</a>
-                    <a class="btn btn-link" href="contact.html">Contact</a>
-                    <a class="btn btn-link" href="work-with-us.html">Work With Us</a>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="mb-4">Solar Design Guides</h5>
-                    <a class="btn btn-link" href="solar-design-basics.html">How to Design a PV System</a>
-                    <a class="btn btn-link" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
-                    <a class="btn btn-link" href="solar-string-sizing-guide.html">String Sizing</a>
-                    <a class="btn btn-link" href="solar-cable-sizing-guide.html">Cable Sizing</a>
-                    <a class="btn btn-link" href="battery-bank-sizing-guide.html">Battery Bank Sizing</a>
-                    <a class="btn btn-link" href="solar-site-survey-checklist.html">Site Survey Checklist</a>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="mb-4">Structures &amp; More</h5>
-                    <a class="btn btn-link" href="solar-mounting-structures-guide.html">Solar Mounting Structures</a>
-                    <a class="btn btn-link" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
-                    <a class="btn btn-link" href="design-guides.html">All Guides</a>
-                    <h5 class="mb-4 mt-4">Legal</h5>
-                    <a class="btn btn-link" href="privacy-policy.html">Privacy Policy</a>
-                    <a class="btn btn-link" href="terms.html">Terms of Use</a>
-                    <a class="btn btn-link" href="disclaimer.html">Engineering Disclaimer</a>
+                <div class="col-lg-8">
+                    <div class="row g-4">
+                        <div class="col-6 col-md-3">
+                            <h5>Calculators</h5>
+                            <ul class="footer-links">
+                                <li><a href="load-calculator.html">Solar Load Calculator</a></li>
+                                <li><a href="pv-sizing-calculator.html">PV Array Sizing</a></li>
+                                <li><a href="battery-calculator.html">Battery Bank Sizing</a></li>
+                                <li><a href="calculators.html">All calculators</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <h5>Design guides</h5>
+                            <ul class="footer-links">
+                                <li><a href="solar-design-basics.html">PV System Design</a></li>
+                                <li><a href="solar-tilt-angle-guide.html">Tilt &amp; Azimuth</a></li>
+                                <li><a href="solar-string-sizing-guide.html">String Sizing</a></li>
+                                <li><a href="solar-cable-sizing-guide.html">Cable Sizing</a></li>
+                                <li><a href="solar-mounting-structures-guide.html">Mounting Structures</a></li>
+                                <li><a href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <h5>Learn</h5>
+                            <ul class="footer-links">
+                                <li><a href="blog.html">PVDesk Blog</a></li>
+                                <li><a href="solar-glossary.html">Solar Glossary</a></li>
+                                <li><a href="design-guides.html">All design guides</a></li>
+                                <li><a href="battery-bank-sizing-guide.html">Battery Bank Sizing</a></li>
+                                <li><a href="solar-site-survey-checklist.html">Site Survey Checklist</a></li>
+                                <li><a href="feed.xml">Blog RSS feed</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <h5>Company</h5>
+                            <ul class="footer-links">
+                                <li><a href="about.html">About PVDesk</a></li>
+                                <li><a href="contact.html">Contact</a></li>
+                                <li><a href="work-with-us.html">Work With Us</a></li>
+                                <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                                <li><a href="terms.html">Terms of Use</a></li>
+                                <li><a href="disclaimer.html">Engineering Disclaimer</a></li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="container">
-            <div class="copyright">
-                <div class="row">
-                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                        &copy; <span id="footer-year">2026</span> <a href="index.html">PVDesk</a>. All Rights Reserved.
-                    </div>
-                    <div class="col-md-6 text-center text-md-end">
-                        Template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a>
-                    </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
+                    <p class="mb-0 footer-note">Independent solar engineering resource &middot; English &middot; Worldwide</p>
+                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
                 </div>
             </div>
         </div>
-    </div>
+    </footer>
     <!-- Footer End -->
 
     <!-- Floating WhatsApp (desktop and tablet) -->
     <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
-        <i class="fab fa-whatsapp"></i>
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
     </a>
 
     <!-- Back to Top -->
-    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
 
     <!-- Mobile Action Bar -->
-    <div class="mobile-action-bar">
-        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt"></i><span>Call</span></a>
-        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
-        <a class="mob-action" href="calculators.html"><i class="fas fa-calculator"></i><span>Calculators</span></a>
-        <a class="mob-action mob-action-accent" href="design-guides.html"><i class="fas fa-book-open"></i><span>Guides</span></a>
-    </div>
+    <nav class="mobile-action-bar" aria-label="Quick actions">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="calculators.html"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="design-guides.html"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+    </nav>
 
     <!-- Cookie notice -->
     <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
@@ -1157,19 +1200,15 @@
             <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
                 (including Google AdSense) to keep the tools free. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
             <div class="cookie-actions">
-                <button id="cookie-accept" class="btn btn-accent btn-sm rounded-0 px-3 py-2" type="button">Got it</button>
+                <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
             </div>
         </div>
     </div>
 
 
     <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/wow/wow.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/counterup/counterup.min.js"></script>
 
     <!-- PVDesk scripts -->
     <script src="js/main.js"></script>

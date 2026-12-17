@@ -3,11 +3,12 @@
     {
       "@context": "https://schema.org",
       "@type": "Blog",
+      "@id": "https://pvdesk.website/blog.html#blog",
       "name": "PVDesk Blog",
       "url": "https://pvdesk.website/blog.html",
       "description": "Practical solar engineering articles on PV design, mounting structures, batteries, cable protection, system planning and troubleshooting.",
       "inLanguage": "en",
-      "publisher": { "@type": "Organization", "name": "PVDesk", "url": "https://pvdesk.website/" },
+      "publisher": { "@id": "https://pvdesk.website/#organization" },
       "isPartOf": { "@type": "WebSite", "url": "https://pvdesk.website/", "name": "PVDesk" }
     }
     </script>
@@ -25,7 +26,7 @@
 
     <!-- Page Header Start -->
     <div class="page-header">
-        <img src="img/carousel-2.jpg" class="page-header-bg" alt="">
+        <img width="800" height="520" src="img/header-array.svg" class="page-header-bg" alt="">
         <div class="container py-5">
             <div class="py-lg-4 py-xl-5">
                 <nav aria-label="breadcrumb">
@@ -60,13 +61,15 @@
                 <div class="blog-filters" role="group" aria-label="Filter articles by category">
                         <!--BLOG_FILTERS-->
                 </div>
-                <div class="blog-search">
-                    <label for="blog-search-input" class="visually-hidden">Search articles</label>
-                    <i class="fas fa-search" aria-hidden="true"></i>
-                    <input type="search" id="blog-search-input" class="form-control" placeholder="Search articles&hellip;" autocomplete="off">
+                <div class="blog-search-row">
+                    <div class="blog-search">
+                        <label for="blog-search-input" class="visually-hidden">Search articles</label>
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                        <input type="search" id="blog-search-input" class="form-control" placeholder="Search articles&hellip;" autocomplete="off">
+                    </div>
+                    <p class="blog-result-count" id="blog-result-count" aria-live="polite"></p>
                 </div>
             </div>
-            <p class="blog-result-count mb-4" id="blog-result-count" aria-live="polite"></p>
 
             <div class="row g-4" id="blog-grid">
 <!--BLOG_CARDS-->
@@ -90,10 +93,10 @@
                             PVDesk calculators, then use the articles here to sanity-check every assumption.</p>
                     </div>
                     <div class="col-lg-4 d-flex flex-column flex-sm-row flex-lg-column gap-2 justify-content-lg-end">
-                        <a href="calculators.html" class="btn btn-accent rounded-0 py-3 px-4 text-nowrap">
+                        <a href="calculators.html" class="btn btn-accent py-3 px-4 text-nowrap">
                             Open Calculators<i class="fas fa-arrow-right ms-2"></i>
                         </a>
-                        <a href="design-guides.html" class="btn btn-outline-accent rounded-0 py-3 px-4 text-nowrap">
+                        <a href="design-guides.html" class="btn btn-outline-accent py-3 px-4 text-nowrap">
                             In-Depth Guides
                         </a>
                     </div>

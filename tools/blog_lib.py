@@ -79,7 +79,7 @@ def parse_front_matter(path: Path) -> tuple[dict, str]:
             raise ValueError(f"{path.name}: bad front matter line: {line!r}")
         key, value = line.split(":", 1)
         value = value.strip()
-        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        if len(value)>= 2 and value[0] == value[-1] and value[0] in "\"'":
             value = value[1:-1]
         meta[key.strip()] = value
     return meta, body
@@ -198,7 +198,7 @@ def parse_blocks(markdown: str) -> list[dict]:
             while index < count and lines[index].strip() != ":::":
                 inner.append(lines[index])
                 index += 1
-            if index >= count:
+            if index>= count:
                 raise ValueError(f"unterminated ::: {kind} block")
             index += 1
             blocks.append({"type": kind, "title": title, "inner": inner})
@@ -361,7 +361,7 @@ def card_html(post: dict) -> str:
     return f"""                <div class="col-lg-4 col-md-6 blog-item" data-category="{post['category_slug']}" data-search="{html.escape(search_text, quote=True)}">
                     <article class="guide-card">
                         <a href="{post['slug']}.html" class="guide-card-media">
-                            <img src="{post['image']}" alt="{html.escape(post['image_alt'], quote=True)}" loading="lazy" width="600" height="400">
+                            <img src="{post['image']}" alt="{html.escape(post['image_alt'], quote=True)}" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
                             <span class="guide-tag">{html.escape(post['category_label'])}</span>
@@ -407,6 +407,16 @@ HOME_FEATURED = (
 )
 
 
+def note_html(post: dict) -> str:
+    """Compact editorial teaser used on the homepage and related-reading bands."""
+    return f"""                <a class="home-note" href="{post['slug']}.html">
+                    <span class="home-note-meta"><span class="home-note-cat">{html.escape(post['category_label'])}</span><span>{post['read_time']} min read</span></span>
+                    <h3>{html.escape(post['title'])}</h3>
+                    <p>{html.escape(post['description'])}</p>
+                    <span class="home-note-more">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </a>"""
+
+
 def expand_home_fragment(fragment: str, posts: list[dict]) -> str:
     """Fill the homepage blog teaser with three cross-category articles."""
     by_slug = {post["slug"]: post for post in posts}
@@ -414,8 +424,8 @@ def expand_home_fragment(fragment: str, posts: list[dict]) -> str:
     if len(selected) < 3:
         extras = [post for post in posts if post not in selected]
         selected = (selected + extras)[:3]
-    cards = "\n".join(card_html(post) for post in selected)
+    notes = "\n".join(note_html(post) for post in selected)
     return (
-        fragment.replace("<!--HOME_BLOG_CARDS-->", cards)
+        fragment.replace("<!--HOME_BLOG_NOTES-->", notes)
         .replace("<!--BLOG_COUNT-->", str(len(posts)))
     )

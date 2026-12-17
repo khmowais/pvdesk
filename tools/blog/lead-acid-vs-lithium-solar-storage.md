@@ -1,7 +1,7 @@
 ---
 order: 28
 title: "Lead-Acid vs Lithium Solar Batteries: Real Lifecycle Cost"
-description: "Compare lead-acid and lithium solar batteries on usable depth of discharge, cycle life, efficiency and lifetime cost, with a worked example and when lead-acid wins."
+description: "Compare lead-acid and lithium solar batteries on usable depth of discharge, cycle life, efficiency and lifetime cost, with a worked example."
 keywords: "lead-acid vs lithium solar battery, solar battery lifecycle cost, AGM vs lithium, flooded lead-acid solar, battery cost per kWh, solar battery replacement"
 category: Batteries & Storage
 image: img/img-600x400-4.jpg

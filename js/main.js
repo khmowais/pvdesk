@@ -1,16 +1,12 @@
 (function ($) {
     "use strict";
 
-    // Initiate the wowjs animations
-    if (typeof WOW !== "undefined") {
-        new WOW().init();
-    }
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 
-    // Sticky Navbar
-    // On small screens the header must stay pinned: it holds the only menu
-    // toggle, so hiding it on scroll-down would trap the visitor.
+    // Sticky header: compact on scroll, hide on scroll-down on wide screens only.
     var lastScrollTop = 0;
+    var navTicking = false;
 
     function updateNavbar() {
         var $navbar = $('.sticky-top');
@@ -19,25 +15,35 @@
         }
 
         var scrollTop = $(window).scrollTop();
+        $navbar.toggleClass('is-scrolled', scrollTop > 8);
 
-        if (window.matchMedia("(max-width: 991.98px)").matches) {
-            $navbar.addClass('shadow-sm').css('top', '0px');
-        } else if (scrollTop > 200 && scrollTop > lastScrollTop) {
-            $navbar.removeClass('shadow-sm').css('top', '-100px');
+        if (window.matchMedia("(min-width: 1200px)").matches) {
+            if (scrollTop > 240 && scrollTop > lastScrollTop) {
+                $navbar.addClass('nav-hidden');
+            } else {
+                $navbar.removeClass('nav-hidden');
+            }
         } else {
-            $navbar.addClass('shadow-sm').css('top', '0px');
+            $navbar.removeClass('nav-hidden');
         }
 
         lastScrollTop = scrollTop;
+        navTicking = false;
     }
 
-    $(window).scroll(updateNavbar);
-    $(window).resize(updateNavbar);
+    function requestNavUpdate() {
+        if (!navTicking) {
+            window.requestAnimationFrame(updateNavbar);
+            navTicking = true;
+        }
+    }
+
+    $(window).on('scroll', requestNavUpdate);
+    $(window).on('resize', requestNavUpdate);
     updateNavbar();
 
 
-    // Collapse the mobile menu after a link is followed, otherwise the panel
-    // stays open over the page the visitor just navigated to.
+    // Collapse the mobile menu after a link is followed.
     $('.navbar-collapse a[href]').on('click', function () {
         var $collapse = $('#navbarCollapse');
         if ($collapse.length === 0 || !$collapse.hasClass('show')) {
@@ -54,45 +60,57 @@
     });
 
 
-    // Back to top button
-    $(window).scroll(function () {
-        if ($(this).scrollTop() > 300) {
-            $('.back-to-top').fadeIn('slow');
-        } else {
-            $('.back-to-top').fadeOut('slow');
-        }
-    });
-    $('.back-to-top').click(function () {
-        $('html, body').animate({ scrollTop: 0 }, 1500, 'easeInOutExpo');
-        return false;
-    });
-
-
-    // Statistics counters (optional, only where a counter exists)
-    if ($('[data-toggle="counter-up"]').length > 0 && typeof counterUp !== "undefined") {
-        $('[data-toggle="counter-up"]').counterUp({
-            delay: 10,
-            time: 2000
+    // Back to top
+    var $backToTop = $('.back-to-top');
+    if ($backToTop.length > 0) {
+        $(window).on('scroll', function () {
+            if ($(window).scrollTop() > 420) {
+                $backToTop.addClass('is-visible');
+            } else {
+                $backToTop.removeClass('is-visible');
+            }
+        });
+        $backToTop.on('click', function (event) {
+            event.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: reduceMotion.matches ? 'auto' : 'smooth'
+            });
         });
     }
 
 
-    // Portfolio filtering (optional, only used where portfolio markup exists)
-    var $portfolio = $('.portfolio-container');
-    if ($portfolio.length > 0 && typeof $.fn.isotope !== "undefined") {
-        var portfolioIsotope = $portfolio.isotope({
-            itemSelector: '.portfolio-item',
-            layoutMode: 'fitRows'
+    // Reading progress bar on long-form article pages.
+    var article = document.querySelector('.article-body');
+    if (article) {
+        var progress = document.createElement('div');
+        progress.className = 'reading-progress';
+        progress.setAttribute('aria-hidden', 'true');
+        var progressBar = document.createElement('span');
+        progress.appendChild(progressBar);
+        document.body.appendChild(progress);
+
+        var progressTicking = false;
+        var updateProgress = function () {
+            var rect = article.getBoundingClientRect();
+            var viewport = window.innerHeight || document.documentElement.clientHeight;
+            var total = rect.height - viewport;
+            var ratio = total > 0 ? Math.min(1, Math.max(0, (-rect.top) / total)) : 0;
+            progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+            progressTicking = false;
+        };
+        $(window).on('scroll', function () {
+            if (!progressTicking) {
+                window.requestAnimationFrame(updateProgress);
+                progressTicking = true;
+            }
         });
-        $('#portfolio-flters li').on('click', function () {
-            $('#portfolio-flters li').removeClass('active');
-            $(this).addClass('active');
-            portfolioIsotope.isotope({ filter: $(this).data('filter') });
-        });
+        $(window).on('resize', updateProgress);
+        updateProgress();
     }
 
 
-    // Blog index: category filter and text search
+    // Blog index: category filter and live text search.
     var $blogGrid = $('#blog-grid');
     if ($blogGrid.length > 0) {
         var $blogItems = $blogGrid.find('.blog-item');
@@ -147,7 +165,7 @@
     }
 
 
-    // Pre-fill a contact form from the last saved Load Calculator summary (shared session)
+    // Pre-fill a contact form from the last saved Load Calculator summary (same browser session).
     var storedSummary = null;
     try {
         storedSummary = window.sessionStorage.getItem('pvdeskLoadSummary');
@@ -166,7 +184,7 @@
 })(jQuery);
 
 
-// Cookie notice (kept outside jQuery so it works even if jQuery fails to load)
+// Cookie notice (outside jQuery so it still works if jQuery fails to load).
 (function () {
     "use strict";
 

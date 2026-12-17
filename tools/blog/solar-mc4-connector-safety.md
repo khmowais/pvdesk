@@ -1,7 +1,7 @@
 ---
 order: 33
 title: "MC4 Connectors: Matching, Crimping and Common Failures"
-description: "Why MC4 connector matching matters, how to crimp and seal them correctly, and how to spot the series arcs, heat damage and water ingress behind most DC failures."
+description: "Why MC4 connector matching matters, how to crimp and seal them correctly, and how to spot the arcs, heat damage and water ingress behind most DC failures."
 keywords: "mc4 connector, mc4 crimping, mc4 connector failure, solar connector types, dc series arc, pv connector safety, mc4 compatibility"
 category: Cables & Protection
 image: img/img-600x400-3.jpg

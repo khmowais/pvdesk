@@ -1,7 +1,7 @@
 ---
 order: 24
 title: "Battery C-Rate in Solar Storage: Charge and Discharge Limits"
-description: "C-rate sets how fast a solar battery can charge and discharge. Learn the maths, typical limits for lead-acid and lithium, and how to match battery power to loads."
+description: "C-rate sets how fast a battery charges and discharges. Learn the maths, typical limits for lead-acid and lithium, and how to match battery power to loads."
 keywords: "battery C-rate, solar battery charge rate, battery discharge rate, LFP C-rate, lead-acid charge current, battery power rating"
 category: Batteries & Storage
 image: img/img-600x400-6.jpg

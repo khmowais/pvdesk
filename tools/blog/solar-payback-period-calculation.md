@@ -1,7 +1,7 @@
 ---
 order: 40
 title: "Solar Payback Period Calculation with Tariffs and Degradation"
-description: "Calculate solar payback with self-consumption, export tariffs, degradation, O&M and inverter replacement: a clearly labelled worked example, cash-flow table and sensitivity."
+description: "Calculate solar payback with self-consumption, export tariffs, degradation and inverter replacement, using a clear worked example and cash-flow table."
 keywords: "solar payback period, solar payback calculation, solar panel payback, solar lcoe, solar cash flow, solar self consumption, solar roi"
 category: System Planning
 image: img/img-600x400-4.jpg

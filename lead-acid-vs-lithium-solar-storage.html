@@ -5,44 +5,50 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lead-Acid vs Lithium Solar Batteries: Real Lifecycle Cost | PVDesk</title>
-    <meta name="description" content="Compare lead-acid and lithium solar batteries on usable depth of discharge, cycle life, efficiency and lifetime cost, with a worked example and when lead-acid wins.">
+    <meta name="description" content="Compare lead-acid and lithium solar batteries on usable depth of discharge, cycle life, efficiency and lifetime cost, with a worked example.">
     <meta name="keywords" content="lead-acid vs lithium solar battery, solar battery lifecycle cost, AGM vs lithium, flooded lead-acid solar, battery cost per kWh, solar battery replacement">
     <meta name="author" content="PVDesk Engineering">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#061A33">
+    <meta name="color-scheme" content="light">
     <link rel="canonical" href="https://pvdesk.website/lead-acid-vs-lithium-solar-storage.html">
 
     <!-- Open Graph / social -->
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="PVDesk">
     <meta property="og:title" content="Lead-Acid vs Lithium Solar Batteries: Real Lifecycle Cost | PVDesk">
-    <meta property="og:description" content="Compare lead-acid and lithium solar batteries on usable depth of discharge, cycle life, efficiency and lifetime cost, with a worked example and when lead-acid wins.">
+    <meta property="og:description" content="Compare lead-acid and lithium solar batteries on usable depth of discharge, cycle life, efficiency and lifetime cost, with a worked example.">
     <meta property="og:url" content="https://pvdesk.website/lead-acid-vs-lithium-solar-storage.html">
-    <meta property="og:image" content="https://pvdesk.website/img/img-600x400-4.jpg">
+    <meta property="og:image" content="https://pvdesk.website/img/og/batteries.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PVDesk blog — Batteries &amp; Storage: Lead-Acid vs Lithium Solar Batteries: Real Lifecycle Cost">
     <meta property="og:locale" content="en_US">
+    <meta property="article:published_time" content="2026-12-16">
+    <meta property="article:modified_time" content="2026-12-16">
+    <meta property="article:section" content="Batteries &amp; Storage">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Lead-Acid vs Lithium Solar Batteries: Real Lifecycle Cost | PVDesk">
-    <meta name="twitter:description" content="Compare lead-acid and lithium solar batteries on usable depth of discharge, cycle life, efficiency and lifetime cost, with a worked example and when lead-acid wins.">
-    <meta name="twitter:image" content="https://pvdesk.website/img/img-600x400-4.jpg">
+    <meta name="twitter:description" content="Compare lead-acid and lithium solar batteries on usable depth of discharge, cycle life, efficiency and lifetime cost, with a worked example.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/og/batteries.png">
+    <meta name="twitter:image:alt" content="PVDesk blog — Batteries &amp; Storage: Lead-Acid vs Lithium Solar Batteries: Real Lifecycle Cost">
 
     <!-- Favicon -->
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="img/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="img/logo-192.png">
 
-    <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&amp;family=Roboto:wght@500;700;900&amp;display=swap" rel="stylesheet">
+    <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
+    <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-    <!-- Icon Font Stylesheet -->
+    <!-- Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-
-    <!-- Libraries Stylesheet -->
-    <link href="lib/animate/animate.min.css" rel="stylesheet">
 
     <!-- Bootstrap + PVDesk stylesheet -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="https://pvdesk.website/feed.xml">
 
     <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
 
@@ -54,17 +60,34 @@
           "@type": "Organization",
           "@id": "https://pvdesk.website/#organization",
           "name": "PVDesk",
+          "alternateName": "PVDesk Solar Engineering",
           "url": "https://pvdesk.website/",
-          "logo": "https://pvdesk.website/img/logo-512.png",
-          "description": "Solar design, structures and calculators for engineers, installers, students and homeowners.",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pvdesk.website/img/logo-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Independent solar engineering desk publishing practical PV design guides, mounting structure explainers and free browser-based calculators.",
+          "slogan": "Solar design, structures and calculators",
           "email": "hello@pvdesk.website",
           "telephone": "+923171084016",
           "contactPoint": {
             "@type": "ContactPoint",
             "telephone": "+923171084016",
+            "email": "hello@pvdesk.website",
             "contactType": "customer support",
             "availableLanguage": "English"
-          }
+          },
+          "areaServed": "Worldwide",
+          "knowsAbout": [
+            "Solar photovoltaic system design",
+            "PV array sizing",
+            "Solar mounting structures",
+            "Wind loading on solar arrays",
+            "Solar battery bank sizing",
+            "Solar cable sizing and protection"
+          ]
         },
         {
           "@type": "WebSite",
@@ -72,7 +95,9 @@
           "url": "https://pvdesk.website/",
           "name": "PVDesk",
           "description": "Solar design, structures and calculators",
-          "publisher": { "@id": "https://pvdesk.website/#organization" },
+          "publisher": {
+            "@id": "https://pvdesk.website/#organization"
+          },
           "inLanguage": "en"
         }
       ]
@@ -81,32 +106,41 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Article",
+      "@type": "BlogPosting",
+      "@id": "https://pvdesk.website/lead-acid-vs-lithium-solar-storage.html#article",
       "headline": "Lead-Acid vs Lithium Solar Batteries: Real Lifecycle Cost",
-      "description": "Compare lead-acid and lithium solar batteries on usable depth of discharge, cycle life, efficiency and lifetime cost, with a worked example and when lead-acid wins.",
+      "description": "Compare lead-acid and lithium solar batteries on usable depth of discharge, cycle life, efficiency and lifetime cost, with a worked example.",
       "datePublished": "2026-12-16",
       "dateModified": "2026-12-16",
       "inLanguage": "en",
       "articleSection": "Batteries & Storage",
       "keywords": "lead-acid vs lithium solar battery, solar battery lifecycle cost, AGM vs lithium, flooded lead-acid solar, battery cost per kWh, solar battery replacement",
+      "wordCount": 1179,
+      "timeRequired": "PT8M",
       "author": {
         "@type": "Organization",
         "name": "PVDesk Engineering",
-        "url": "https://pvdesk.website/about.html"
+        "url": "https://pvdesk.website/about.html#editorial-standards"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "PVDesk",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://pvdesk.website/img/logo-512.png"
-        }
+        "@id": "https://pvdesk.website/#organization"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://pvdesk.website/blog.html#blog",
+        "name": "PVDesk Blog",
+        "url": "https://pvdesk.website/blog.html"
       },
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://pvdesk.website/lead-acid-vs-lithium-solar-storage.html"
       },
-      "image": "https://pvdesk.website/img/img-600x400-4.jpg"
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://pvdesk.website/img/og/batteries.png",
+        "width": 1200,
+        "height": 630
+      }
     }
     </script>
     <script type="application/ld+json">
@@ -177,6 +211,7 @@
     </script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- Topbar Start -->
     <div class="topbar d-none d-xl-block">
         <div class="container">
@@ -226,6 +261,7 @@
                             <a class="dropdown-item" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
                             <a class="dropdown-item" href="solar-string-sizing-guide.html">String Sizing</a>
                             <a class="dropdown-item" href="solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="solar-glossary.html">Solar Glossary</a>
                         </div>
                     </li>
                     <li class="nav-item dropdown">
@@ -238,7 +274,7 @@
                     <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
                     <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
                 </ul>
-                <a href="contact.html#get-quote" class="btn btn-accent rounded-0 px-4 navbar-cta">Get a Design Quote<i class="fas fa-arrow-right ms-3"></i></a>
+                <a href="contact.html#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Design Quote<i class="fas fa-arrow-right ms-3"></i></a>
                 <div class="navbar-extra">
                     <p class="section-eyebrow mb-2">Talk To PVDesk</p>
                     <a class="navbar-mobile-contact" href="tel:+923171084016">
@@ -259,9 +295,10 @@
     </nav>
     <!-- Navbar End -->
 
+    <main id="main-content" tabindex="-1">
     <!-- Page Header Start -->
     <div class="page-header">
-        <img src="img/img-600x400-4.jpg" class="page-header-bg" alt="">
+        <img src="img/header-electrical.svg" class="page-header-bg" alt="" width="800" height="520">
         <div class="container py-5">
             <div class="py-lg-4 py-xl-5">
                 <nav aria-label="breadcrumb">
@@ -275,8 +312,8 @@
                 <div class="article-meta mt-4">
                     <span><i class="fas fa-folder-open"></i><a href="blog.html?category=batteries" class="text-white-50">Batteries &amp; Storage</a></span>
                     <span><i class="fas fa-clock"></i>8 min read</span>
-                    <span><i class="fas fa-calendar-alt"></i>Published 2026-12-16</span>
-                    <span><i class="fas fa-drafting-compass"></i>PVDesk Engineering</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published 16 Dec 2026</span>
+                    <span><i class="fas fa-check-circle"></i>Reviewed by <a href="about.html#editorial-standards" class="text-white-50">PVDesk Engineering</a></span>
                 </div>
             </div>
         </div>
@@ -344,8 +381,9 @@
                         <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
                         <div>
                             <p class="blog-author-name mb-1">PVDesk Engineering</p>
-                            <p class="mb-0">PVDesk publishes practical solar design, mounting structure and battery
-                                engineering resources, plus free calculators. Questions or corrections? <a href="contact.html">Get in touch</a>.</p>
+                            <p class="mb-0">Practical solar design, mounting structure and battery engineering notes,
+                                checked against the formulas and assumptions in our <a href="about.html#editorial-standards">editorial standards</a>.
+                                Spotted an error or have a question? <a href="contact.html">Get in touch</a>.</p>
                         </div>
                     </div>
 
@@ -402,6 +440,7 @@
                 </div>
 
                 <aside class="col-lg-4">
+                    <div class="blog-sidebar">
                     <div class="sidebar-box">
                         <h4>Free Solar Calculators</h4>
                         <ul class="sidebar-links">
@@ -431,12 +470,14 @@
                             <li><a href="solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
                             <li><a href="solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
                             <li><a href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                            <li><a href="solar-glossary.html">Solar Glossary: 50 terms</a></li>
                         </ul>
                     </div>
                     <div class="sidebar-box sidebar-cta">
                         <h4>Need a design review?</h4>
                         <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
-                        <a href="work-with-us.html" class="btn btn-accent rounded-0 px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                        <a href="work-with-us.html" class="btn btn-accent px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
                     </div>
                 </aside>
             </div>
@@ -444,86 +485,101 @@
     </div>
     <!-- Article End -->
 
+    </main>
 
     <!-- Footer Start -->
-    <div class="footer mt-5 pt-5">
-        <div class="container py-4">
+    <footer class="footer">
+        <div class="container footer-main">
             <div class="row g-5">
-                <div class="col-lg-3 col-md-6">
+                <div class="col-lg-4">
                     <a href="index.html" class="footer-brand" aria-label="PVDesk home">
-                        <img src="img/logo-mark.svg" alt="" width="40" height="40">
+                        <img src="img/logo-mark.svg" alt="" width="44" height="44">
                         <span>PV<em>Desk</em></span>
                     </a>
-                    <p class="mb-3">Solar design, structures and calculators. Practical engineering resources for
-                        homeowners, solar engineers, installers, students and EPC teams &mdash; worldwide.</p>
-                    <p class="mb-2"><i class="fas fa-phone-alt text-accent me-3"></i><a href="tel:+923171084016">0317 1084016</a></p>
-                    <p class="mb-2"><i class="fab fa-whatsapp text-accent me-3"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></p>
-                    <p class="mb-2"><i class="fas fa-envelope text-accent me-3"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></p>
-                    <p class="mb-0"><i class="fas fa-globe text-accent me-3"></i>Online, serving a worldwide audience</p>
+                    <p class="footer-statement">Solar design, structures and calculators.</p>
+                    <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
+                        installers, students and EPC teams &mdash; worldwide.</p>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></li>
+                    </ul>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="mb-4">Free Calculators</h5>
-                    <a class="btn btn-link" href="load-calculator.html">Solar Load Calculator</a>
-                    <a class="btn btn-link" href="pv-sizing-calculator.html">PV Array Sizing Calculator</a>
-                    <a class="btn btn-link" href="battery-calculator.html">Battery Bank Sizing</a>
-                    <a class="btn btn-link" href="calculators.html">All Calculators</a>
-                    <h5 class="mb-4 mt-4">Company</h5>
-                    <a class="btn btn-link" href="about.html">About PVDesk</a>
-                    <a class="btn btn-link" href="blog.html">PVDesk Blog</a>
-                    <a class="btn btn-link" href="contact.html">Contact</a>
-                    <a class="btn btn-link" href="work-with-us.html">Work With Us</a>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="mb-4">Solar Design Guides</h5>
-                    <a class="btn btn-link" href="solar-design-basics.html">How to Design a PV System</a>
-                    <a class="btn btn-link" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
-                    <a class="btn btn-link" href="solar-string-sizing-guide.html">String Sizing</a>
-                    <a class="btn btn-link" href="solar-cable-sizing-guide.html">Cable Sizing</a>
-                    <a class="btn btn-link" href="battery-bank-sizing-guide.html">Battery Bank Sizing</a>
-                    <a class="btn btn-link" href="solar-site-survey-checklist.html">Site Survey Checklist</a>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="mb-4">Structures &amp; More</h5>
-                    <a class="btn btn-link" href="solar-mounting-structures-guide.html">Solar Mounting Structures</a>
-                    <a class="btn btn-link" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
-                    <a class="btn btn-link" href="design-guides.html">All Guides</a>
-                    <h5 class="mb-4 mt-4">Legal</h5>
-                    <a class="btn btn-link" href="privacy-policy.html">Privacy Policy</a>
-                    <a class="btn btn-link" href="terms.html">Terms of Use</a>
-                    <a class="btn btn-link" href="disclaimer.html">Engineering Disclaimer</a>
+                <div class="col-lg-8">
+                    <div class="row g-4">
+                        <div class="col-6 col-md-3">
+                            <h5>Calculators</h5>
+                            <ul class="footer-links">
+                                <li><a href="load-calculator.html">Solar Load Calculator</a></li>
+                                <li><a href="pv-sizing-calculator.html">PV Array Sizing</a></li>
+                                <li><a href="battery-calculator.html">Battery Bank Sizing</a></li>
+                                <li><a href="calculators.html">All calculators</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <h5>Design guides</h5>
+                            <ul class="footer-links">
+                                <li><a href="solar-design-basics.html">PV System Design</a></li>
+                                <li><a href="solar-tilt-angle-guide.html">Tilt &amp; Azimuth</a></li>
+                                <li><a href="solar-string-sizing-guide.html">String Sizing</a></li>
+                                <li><a href="solar-cable-sizing-guide.html">Cable Sizing</a></li>
+                                <li><a href="solar-mounting-structures-guide.html">Mounting Structures</a></li>
+                                <li><a href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <h5>Learn</h5>
+                            <ul class="footer-links">
+                                <li><a href="blog.html">PVDesk Blog</a></li>
+                                <li><a href="solar-glossary.html">Solar Glossary</a></li>
+                                <li><a href="design-guides.html">All design guides</a></li>
+                                <li><a href="battery-bank-sizing-guide.html">Battery Bank Sizing</a></li>
+                                <li><a href="solar-site-survey-checklist.html">Site Survey Checklist</a></li>
+                                <li><a href="feed.xml">Blog RSS feed</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <h5>Company</h5>
+                            <ul class="footer-links">
+                                <li><a href="about.html">About PVDesk</a></li>
+                                <li><a href="contact.html">Contact</a></li>
+                                <li><a href="work-with-us.html">Work With Us</a></li>
+                                <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                                <li><a href="terms.html">Terms of Use</a></li>
+                                <li><a href="disclaimer.html">Engineering Disclaimer</a></li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="container">
-            <div class="copyright">
-                <div class="row">
-                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                        &copy; <span id="footer-year">2026</span> <a href="index.html">PVDesk</a>. All Rights Reserved.
-                    </div>
-                    <div class="col-md-6 text-center text-md-end">
-                        Template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a>
-                    </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
+                    <p class="mb-0 footer-note">Independent solar engineering resource &middot; English &middot; Worldwide</p>
+                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
                 </div>
             </div>
         </div>
-    </div>
+    </footer>
     <!-- Footer End -->
 
     <!-- Floating WhatsApp (desktop and tablet) -->
     <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
-        <i class="fab fa-whatsapp"></i>
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
     </a>
 
     <!-- Back to Top -->
-    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
 
     <!-- Mobile Action Bar -->
-    <div class="mobile-action-bar">
-        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt"></i><span>Call</span></a>
-        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
-        <a class="mob-action" href="calculators.html"><i class="fas fa-calculator"></i><span>Calculators</span></a>
-        <a class="mob-action mob-action-accent" href="design-guides.html"><i class="fas fa-book-open"></i><span>Guides</span></a>
-    </div>
+    <nav class="mobile-action-bar" aria-label="Quick actions">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="calculators.html"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="design-guides.html"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+    </nav>
 
     <!-- Cookie notice -->
     <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
@@ -531,19 +587,15 @@
             <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
                 (including Google AdSense) to keep the tools free. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
             <div class="cookie-actions">
-                <button id="cookie-accept" class="btn btn-accent btn-sm rounded-0 px-3 py-2" type="button">Got it</button>
+                <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
             </div>
         </div>
     </div>
 
 
     <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/wow/wow.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/counterup/counterup.min.js"></script>
 
     <!-- PVDesk scripts -->
     <script src="js/main.js"></script>

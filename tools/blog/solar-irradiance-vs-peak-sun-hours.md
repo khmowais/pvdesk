@@ -1,7 +1,7 @@
 ---
 order: 4
 title: "Solar Irradiance vs Peak Sun Hours: What the Numbers Mean"
-description: "Irradiance in W/m², irradiation in kWh/m² and peak sun hours are three different things. Learn the conversions, global ranges and why 4.5 PSH is not 4.5 hours of sun."
+description: "Irradiance, irradiation and peak sun hours are three different things. Learn the conversions, typical ranges and why 4.5 PSH is not 4.5 hours of sun."
 keywords: "peak sun hours, solar irradiance, solar insolation, kwh m2 per day solar, peak sun hours vs hours of sunlight, plane of array irradiance"
 category: Design & Sizing
 image: img/img-600x400-4.jpg

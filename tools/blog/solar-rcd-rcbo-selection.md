@@ -1,7 +1,7 @@
 ---
 order: 35
 title: "RCD and RCBO Selection for Solar Inverters and Circuits"
-description: "Choosing residual current protection for a solar inverter: Type A versus Type B, DC residual current, ratings, selectivity, nuisance tripping and RCBO trade-offs."
+description: "Residual current protection for solar inverters: Type A versus Type B, DC residual current, ratings, selectivity, nuisance tripping and RCBO trade-offs."
 keywords: "solar rcd, type b rcd solar, rcbo solar inverter, rcd nuisance tripping solar, dc residual current, inverter rcd selection"
 category: Cables & Protection
 image: img/img-600x400-5.jpg

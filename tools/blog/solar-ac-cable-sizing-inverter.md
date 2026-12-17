@@ -1,7 +1,7 @@
 ---
 order: 34
 title: "AC Cable Sizing Between Inverter and Consumer Unit"
-description: "How to size the AC cable from a solar inverter to the consumer unit: output current, derating factors, voltage drop limits, protection and a 5 kW worked example."
+description: "How to size AC cable from a solar inverter to the consumer unit: output current, derating, voltage drop limits, protection and a 5 kW worked example."
 keywords: "inverter ac cable sizing, solar ac cable size, voltage drop solar inverter, ac cable derating, 5kw inverter cable, solar consumer unit"
 category: Cables & Protection
 image: img/img-600x400-4.jpg

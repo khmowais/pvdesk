@@ -1,7 +1,7 @@
 ---
 order: 26
 title: "Temperature Effects on Solar Batteries and Derating"
-description: "How temperature changes solar battery capacity, power and service life, with indicative derating figures for lead-acid, LFP and NMC and a worked cold-weather example."
+description: "How temperature changes solar battery capacity, power and life, with indicative derating figures for lead-acid, LFP and NMC and a worked cold-weather example."
 keywords: "battery temperature derating, solar battery cold weather, battery capacity temperature, lead-acid life temperature, LFP cold charging, battery thermal management"
 category: Batteries & Storage
 image: img/img-600x400-2.jpg

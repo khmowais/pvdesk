@@ -1,7 +1,7 @@
 ---
 order: 39
 title: "Off-Grid Solar System Sizing: Generation, Storage and Backup"
-description: "Size an off-grid solar system step by step: daily load, autonomy, LFP battery bank, worst-month array, inverter surge, charge controller limits and generator backup."
+description: "Size an off-grid solar system: daily load, autonomy, LFP battery bank, worst-month array, inverter surge, charge controller limits and generator backup."
 keywords: "off grid solar system sizing, off grid battery bank sizing, off grid solar array size, lfp battery 48v, off grid inverter sizing, generator charging solar"
 category: System Planning
 image: img/img-600x400-3.jpg

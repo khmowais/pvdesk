@@ -1,7 +1,7 @@
 ---
 order: 37
 title: "Solar Load Audit: Building a Daily kWh Worksheet"
-description: "Build an appliance-level solar load audit: watts, hours, duty cycles, standby loads, seasonal variation and diversity, with a worked daily kWh table for a small home."
+description: "Build an appliance-level solar load audit: watts, hours, duty cycles, standby loads, seasonal variation and diversity, with a worked daily kWh table."
 keywords: "solar load audit, daily kwh calculation, solar load worksheet, appliance energy audit, off-grid load calculation, solar load calculator"
 category: System Planning
 image: img/img-600x400-1.jpg

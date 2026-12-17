@@ -10,6 +10,7 @@ Usage:
 """
 from __future__ import annotations
 
+import datetime as dt
 import html
 import json
 from pathlib import Path
@@ -27,13 +28,31 @@ PHONE_TEL = "+923171084016"
 WHATSAPP = "923171084016"
 WHATSAPP_DISPLAY = "+92 317 1084016"
 EMAIL = "hello@pvdesk.website"
+LASTMOD = "2026-12-17"
+DEFAULT_OG = "img/og/default.png"
+CATEGORY_OG = {
+    "design": "img/og/design.png",
+    "structures": "img/og/structures.png",
+    "batteries": "img/og/batteries.png",
+    "cables": "img/og/cables.png",
+    "planning": "img/og/planning.png",
+    "maintenance": "img/og/maintenance.png",
+}
+CATEGORY_HEADER = {
+    "design": "img/header-array.svg",
+    "structures": "img/header-structures.svg",
+    "batteries": "img/header-electrical.svg",
+    "cables": "img/header-electrical.svg",
+    "planning": "img/header-calculator.svg",
+    "maintenance": "img/header-electrical.svg",
+}
 
 # slug (file name), title, description, keywords, priority, changefreq, active nav id
 PAGES = [
     dict(
         slug="index.html",
         title="PVDesk – Solar Design, Structure & Calculators",
-        description="PVDesk is a free solar engineering resource for homeowners, engineers, installers, students and EPC teams: practical design guides, mounting structure knowledge and working calculators for PV systems.",
+        description="PVDesk is a free solar engineering desk: practical PV design guides, mounting structure explainers and browser-based calculators for solar projects worldwide.",
         keywords="solar design, solar calculators, pv sizing calculator, solar mounting structures, solar engineering, solar load calculator, battery sizing, solar tilt angle, string sizing",
         priority="1.0",
         changefreq="weekly",
@@ -42,16 +61,18 @@ PAGES = [
     dict(
         slug="calculators.html",
         title="Solar Calculators – Load, PV Array & Battery Sizing | PVDesk",
-        description="Free solar engineering calculators: appliance load and consumption, PV array sizing with peak sun hours, and battery bank sizing with depth of discharge and autonomy.",
+        description="Free solar calculators for appliance load, PV array sizing with peak sun hours, and battery bank sizing with depth of discharge, autonomy and efficiency.",
         keywords="solar calculator, solar load calculator, pv array sizing calculator, battery bank calculator, solar system sizing",
         priority="0.9",
         changefreq="monthly",
         active="calculators",
+        crumb="Calculators",
+        og_image="img/og/calculators.png",
     ),
     dict(
         slug="load-calculator.html",
         title="Solar Load Calculator – Appliance Load & System Size | PVDesk",
-        description="Add your appliances to estimate connected load, daily and monthly energy use, the solar system size you need and optional battery storage. Free, instant and no sign-up.",
+        description="Add appliances to estimate connected load, daily and monthly kWh, solar system size, panel count and optional battery storage. Free, instant, no sign-up.",
         keywords="solar load calculator, appliance load calculator, solar system size calculator, kwh calculator, solar panel calculator",
         priority="0.9",
         changefreq="monthly",
@@ -60,7 +81,7 @@ PAGES = [
     dict(
         slug="pv-sizing-calculator.html",
         title="PV Array Sizing Calculator – Panel Count & Output | PVDesk",
-        description="Calculate the solar array capacity, number of panels, approximate module area and expected daily, monthly and annual generation from your energy use and peak sun hours.",
+        description="Calculate solar array capacity, panel count, module area and expected daily, monthly and annual generation from your energy use and peak sun hours.",
         keywords="pv sizing calculator, solar array sizing, solar panel calculator, kwp calculator, solar generation calculator",
         priority="0.9",
         changefreq="monthly",
@@ -78,7 +99,7 @@ PAGES = [
     dict(
         slug="design-guides.html",
         title="Solar Design Guides – Engineering Articles | PVDesk",
-        description="Practical, original guides on solar PV design, string sizing, cable selection, tilt angles, mounting structures, wind loading and site surveys for engineers and installers.",
+        description="Practical solar design guides on system sizing, string and cable selection, tilt angles, mounting structures, wind loading and site surveys.",
         keywords="solar design guide, solar pv design, solar engineering articles, solar installation guide, pv system design",
         priority="0.8",
         changefreq="weekly",
@@ -87,7 +108,7 @@ PAGES = [
     dict(
         slug="solar-design-basics.html",
         title="How to Design a Grid-Tied Solar PV System: Step by Step | PVDesk",
-        description="A practical step-by-step guide to designing a grid-tied solar PV system: load assessment, array sizing, inverter selection, string design, DC/AC ratio and production estimates, with a worked example.",
+        description="Design a grid-tied solar PV system step by step: load assessment, array sizing, inverter and string selection, DC/AC ratio and yield, with a worked example.",
         keywords="how to design solar pv system, grid tied solar design, solar system design steps, pv system sizing, dc ac ratio",
         priority="0.8",
         changefreq="monthly",
@@ -105,7 +126,7 @@ PAGES = [
     dict(
         slug="solar-string-sizing-guide.html",
         title="Solar String Sizing: Voltage Window, Temperature & MPPT | PVDesk",
-        description="Learn how to size solar strings correctly: module Voc and temperature coefficients, cold-weather voltage checks, MPPT window, parallel strings and worked examples.",
+        description="Learn how to size solar strings: module Voc and temperature coefficients, cold-weather voltage checks, MPPT window, parallel strings and worked examples.",
         keywords="solar string sizing, string voltage calculator, voc temperature coefficient, mppt voltage window, solar panel string design",
         priority="0.8",
         changefreq="monthly",
@@ -113,8 +134,8 @@ PAGES = [
     ),
     dict(
         slug="solar-cable-sizing-guide.html",
-        title="Solar Cable Sizing Guide: Current, Voltage Drop & Protection | PVDesk",
-        description="How to size DC and AC solar cables: current-carrying capacity, 1.25 safety factor, voltage drop calculations, connector and protection basics with worked examples.",
+        title="Solar Cable Sizing: Current, Voltage Drop & Protection | PVDesk",
+        description="How to size DC and AC solar cables: current capacity, 1.25 safety factor, voltage drop calculations, connectors and protection, with worked examples.",
         keywords="solar cable sizing, dc cable size solar, voltage drop calculator solar, solar cable current capacity, pv wire sizing",
         priority="0.8",
         changefreq="monthly",
@@ -123,7 +144,7 @@ PAGES = [
     dict(
         slug="solar-mounting-structures-guide.html",
         title="Solar Mounting Structures: Types, Materials & Design | PVDesk",
-        description="A practical guide to solar mounting structures: roof rails, ballasted flat-roof, ground-mount and elevated systems, materials, corrosion, waterproofing and structural design checks.",
+        description="A practical guide to solar mounting structures: roof rails, ballasted flat roofs, ground mounts, materials, corrosion, waterproofing and structural checks.",
         keywords="solar mounting structures, solar mounting system types, ground mount solar structure, rooftop solar structure design, solar racking",
         priority="0.8",
         changefreq="monthly",
@@ -131,7 +152,7 @@ PAGES = [
     ),
     dict(
         slug="wind-load-solar-mounting.html",
-        title="Wind Load on Solar Mounting Structures: Uplift & Design Checks | PVDesk",
+        title="Wind Load on Solar Mounting: Uplift & Design Checks | PVDesk",
         description="Understand wind load on solar mounting structures: basic wind pressure, roof zones, uplift and ballast checks, worked example and common design mistakes.",
         keywords="wind load solar mounting, solar panel wind uplift, ballast calculation solar, roof wind zones solar, solar structure design",
         priority="0.8",
@@ -141,7 +162,7 @@ PAGES = [
     dict(
         slug="battery-bank-sizing-guide.html",
         title="How to Size a Solar Battery Bank: kWh, DoD & Autonomy | PVDesk",
-        description="A step-by-step guide to sizing a solar battery bank: daily energy, autonomy days, depth of discharge, efficiency, C-rate and a worked example with lithium and lead-acid comparisons.",
+        description="Size a solar battery bank step by step: daily energy, autonomy, depth of discharge, efficiency, C-rate and a worked example comparing lithium and lead-acid.",
         keywords="how to size battery bank, solar battery sizing, depth of discharge, battery autonomy, battery c rate solar",
         priority="0.8",
         changefreq="monthly",
@@ -150,7 +171,7 @@ PAGES = [
     dict(
         slug="solar-site-survey-checklist.html",
         title="Solar Site Survey Checklist for Installers & Engineers | PVDesk",
-        description="A practical solar site survey checklist covering roof condition, orientation, shading, structural checks, electrical access, metering and documentation before you design.",
+        description="A practical solar site survey checklist: roof condition, orientation, shading, structural and electrical checks, metering and documentation before you design.",
         keywords="solar site survey checklist, rooftop solar survey, solar site assessment, shading survey, solar installation checklist",
         priority="0.8",
         changefreq="monthly",
@@ -159,16 +180,26 @@ PAGES = [
     dict(
         slug="blog.html",
         title="PVDesk Blog – Practical Solar Engineering Articles & Explainers",
-        description="Focused, practical articles on solar PV design, mounting structures, batteries, cable protection and system troubleshooting, with formulas, tables and worked examples.",
+        description="Practical solar engineering articles on PV design, mounting structures, batteries, protection, planning and troubleshooting, with formulas and worked examples.",
         keywords="solar blog, solar engineering articles, pv design blog, solar mounting structures, solar battery guide, solar troubleshooting",
         priority="0.9",
         changefreq="weekly",
         active="blog",
     ),
     dict(
+        slug="solar-glossary.html",
+        title="Solar Glossary: 50 PV Design Terms Explained | PVDesk",
+        description="Plain-English definitions of solar PV terms: kWp, peak sun hours, MPPT, performance ratio, DoD, C-rate, albedo, PID and more, with links to the guides.",
+        keywords="solar glossary, solar pv terms, solar terminology, kwp meaning, peak sun hours, mppt meaning, solar battery terms",
+        priority="0.8",
+        changefreq="monthly",
+        active="guides",
+        crumb="Solar Glossary",
+    ),
+    dict(
         slug="about.html",
         title="About PVDesk – Solar Design, Structure & Calculators",
-        description="PVDesk is an independent solar engineering resource publishing original design guides, mounting structure explainers and free calculators for a worldwide audience.",
+        description="PVDesk is an independent solar engineering resource: original design guides, mounting structure explainers and free calculators for a worldwide audience.",
         keywords="about pvdesk, solar engineering website, solar design resources",
         priority="0.6",
         changefreq="yearly",
@@ -213,7 +244,7 @@ PAGES = [
     dict(
         slug="disclaimer.html",
         title="Engineering Disclaimer | PVDesk",
-        description="PVDesk's calculators and guides provide general educational estimates only and are not a substitute for professional engineering design or local code compliance.",
+        description="PVDesk's calculators and guides provide general educational estimates only, not professional engineering design or local code compliance.",
         keywords="pvdesk disclaimer, solar calculator disclaimer, engineering disclaimer",
         priority="0.3",
         changefreq="yearly",
@@ -222,7 +253,7 @@ PAGES = [
     dict(
         slug="404.html",
         title="Page Not Found | PVDesk",
-        description="The page you were looking for could not be found on PVDesk.",
+        description="The page you were looking for could not be found on PVDesk. Browse the calculators, design guides and blog to find what you need.",
         keywords="",
         priority="0.1",
         changefreq="yearly",
@@ -241,13 +272,79 @@ def esc(value: str) -> str:
 def head(page: dict, extra_head: str = "") -> str:
     slug = page["slug"]
     canonical = f"{SITE}/" + ("" if slug == "index.html" else slug)
-    og_image = f"{SITE}/{page.get('og_image', 'img/carousel-2.jpg').lstrip('/')}"
+    og_image_path = page.get("og_image", DEFAULT_OG).lstrip("/")
+    og_image = f"{SITE}/{og_image_path}"
+    og_image_alt = esc(
+        page.get(
+            "og_image_alt",
+            "PVDesk — solar design, structures and calculators",
+        )
+    )
     og_type = esc(page.get("og_type", "website"))
     title = esc(page["title"])
     description = esc(page["description"])
     keywords = esc(page.get("keywords", ""))
-    robots = esc(page.get("robots", "index, follow, max-image-preview:large"))
+    robots = esc(
+        page.get(
+            "robots",
+            "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        )
+    )
     base_tag = '\n    <base href="/">' if page.get("base") else ""
+    article_meta = ""
+    if page.get("published"):
+        article_meta = f"""
+    <meta property="article:published_time" content="{esc(page['published'])}">
+    <meta property="article:modified_time" content="{esc(page.get('modified', page['published']))}">
+    <meta property="article:section" content="{esc(page.get('section', ''))}">"""
+
+    site_schema = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": f"{SITE}/#organization",
+                "name": "PVDesk",
+                "alternateName": "PVDesk Solar Engineering",
+                "url": f"{SITE}/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": f"{SITE}/img/logo-512.png",
+                    "width": 512,
+                    "height": 512,
+                },
+                "description": "Independent solar engineering desk publishing practical PV design guides, mounting structure explainers and free browser-based calculators.",
+                "slogan": TAGLINE,
+                "email": EMAIL,
+                "telephone": PHONE_TEL,
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "telephone": PHONE_TEL,
+                    "email": EMAIL,
+                    "contactType": "customer support",
+                    "availableLanguage": "English",
+                },
+                "areaServed": "Worldwide",
+                "knowsAbout": [
+                    "Solar photovoltaic system design",
+                    "PV array sizing",
+                    "Solar mounting structures",
+                    "Wind loading on solar arrays",
+                    "Solar battery bank sizing",
+                    "Solar cable sizing and protection",
+                ],
+            },
+            {
+                "@type": "WebSite",
+                "@id": f"{SITE}/#website",
+                "url": f"{SITE}/",
+                "name": "PVDesk",
+                "description": TAGLINE,
+                "publisher": {"@id": f"{SITE}/#organization"},
+                "inLanguage": "en",
+            },
+        ],
+    }
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -260,6 +357,8 @@ def head(page: dict, extra_head: str = "") -> str:
     <meta name="keywords" content="{keywords}">
     <meta name="author" content="{esc(page.get('author', 'PVDesk'))}">
     <meta name="robots" content="{robots}">
+    <meta name="theme-color" content="#061A33">
+    <meta name="color-scheme" content="light">
     <link rel="canonical" href="{canonical}">
 
     <!-- Open Graph / social -->
@@ -269,65 +368,37 @@ def head(page: dict, extra_head: str = "") -> str:
     <meta property="og:description" content="{description}">
     <meta property="og:url" content="{canonical}">
     <meta property="og:image" content="{og_image}">
-    <meta property="og:locale" content="en_US">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{og_image_alt}">
+    <meta property="og:locale" content="en_US">{article_meta}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{title}">
     <meta name="twitter:description" content="{description}">
     <meta name="twitter:image" content="{og_image}">
+    <meta name="twitter:image:alt" content="{og_image_alt}">
 
     <!-- Favicon -->
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="img/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="img/logo-192.png">
 
-    <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&amp;family=Roboto:wght@500;700;900&amp;display=swap" rel="stylesheet">
+    <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
+    <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-    <!-- Icon Font Stylesheet -->
+    <!-- Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-
-    <!-- Libraries Stylesheet -->
-    <link href="lib/animate/animate.min.css" rel="stylesheet">
 
     <!-- Bootstrap + PVDesk stylesheet -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="{SITE}/feed.xml">
 
     <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
 
     <script type="application/ld+json">
-    {{
-      "@context": "https://schema.org",
-      "@graph": [
-        {{
-          "@type": "Organization",
-          "@id": "{SITE}/#organization",
-          "name": "PVDesk",
-          "url": "{SITE}/",
-          "logo": "{SITE}/img/logo-512.png",
-          "description": "Solar design, structures and calculators for engineers, installers, students and homeowners.",
-          "email": "{EMAIL}",
-          "telephone": "{PHONE_TEL}",
-          "contactPoint": {{
-            "@type": "ContactPoint",
-            "telephone": "{PHONE_TEL}",
-            "contactType": "customer support",
-            "availableLanguage": "English"
-          }}
-        }},
-        {{
-          "@type": "WebSite",
-          "@id": "{SITE}/#website",
-          "url": "{SITE}/",
-          "name": "PVDesk",
-          "description": "Solar design, structures and calculators",
-          "publisher": {{ "@id": "{SITE}/#organization" }},
-          "inLanguage": "en"
-        }}
-      ]
-    }}
+    {json.dumps(site_schema, ensure_ascii=False, indent=2).replace(chr(10), chr(10) + '    ')}
     </script>
 {extra_head}
 </head>
@@ -396,6 +467,7 @@ def navbar(active: str) -> str:
                             <a class="dropdown-item" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
                             <a class="dropdown-item" href="solar-string-sizing-guide.html">String Sizing</a>
                             <a class="dropdown-item" href="solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="solar-glossary.html">Solar Glossary</a>
                         </div>
                     </li>
                     <li class="nav-item dropdown">
@@ -408,7 +480,7 @@ def navbar(active: str) -> str:
                     <li class="nav-item"><a href="about.html" class="nav-link{act({'about'})}">About</a></li>
                     <li class="nav-item"><a href="contact.html" class="nav-link{act({'contact'})}">Contact</a></li>
                 </ul>
-                <a href="contact.html#get-quote" class="btn btn-accent rounded-0 px-4 navbar-cta">Get a Design Quote<i class="fas fa-arrow-right ms-3"></i></a>
+                <a href="contact.html#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Design Quote<i class="fas fa-arrow-right ms-3"></i></a>
                 <div class="navbar-extra">
                     <p class="section-eyebrow mb-2">Talk To PVDesk</p>
                     <a class="navbar-mobile-contact" href="tel:{PHONE_TEL}">
@@ -433,67 +505,81 @@ def navbar(active: str) -> str:
 
 def footer() -> str:
     return f"""    <!-- Footer Start -->
-    <div class="footer mt-5 pt-5">
-        <div class="container py-4">
+    <footer class="footer">
+        <div class="container footer-main">
             <div class="row g-5">
-                <div class="col-lg-3 col-md-6">
+                <div class="col-lg-4">
                     <a href="index.html" class="footer-brand" aria-label="PVDesk home">
-                        <img src="img/logo-mark.svg" alt="" width="40" height="40">
+                        <img src="img/logo-mark.svg" alt="" width="44" height="44">
                         <span>PV<em>Desk</em></span>
                     </a>
-                    <p class="mb-3">Solar design, structures and calculators. Practical engineering resources for
-                        homeowners, solar engineers, installers, students and EPC teams &mdash; worldwide.</p>
-                    <p class="mb-2"><i class="fas fa-phone-alt text-accent me-3"></i><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></p>
-                    <p class="mb-2"><i class="fab fa-whatsapp text-accent me-3"></i><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{WHATSAPP_DISPLAY}</a></p>
-                    <p class="mb-2"><i class="fas fa-envelope text-accent me-3"></i><a href="mailto:{EMAIL}">{EMAIL}</a></p>
-                    <p class="mb-0"><i class="fas fa-globe text-accent me-3"></i>Online, serving a worldwide audience</p>
+                    <p class="footer-statement">Solar design, structures and calculators.</p>
+                    <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
+                        installers, students and EPC teams &mdash; worldwide.</p>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{WHATSAPP_DISPLAY}</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+                    </ul>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="mb-4">Free Calculators</h5>
-                    <a class="btn btn-link" href="load-calculator.html">Solar Load Calculator</a>
-                    <a class="btn btn-link" href="pv-sizing-calculator.html">PV Array Sizing Calculator</a>
-                    <a class="btn btn-link" href="battery-calculator.html">Battery Bank Sizing</a>
-                    <a class="btn btn-link" href="calculators.html">All Calculators</a>
-                    <h5 class="mb-4 mt-4">Company</h5>
-                    <a class="btn btn-link" href="about.html">About PVDesk</a>
-                    <a class="btn btn-link" href="blog.html">PVDesk Blog</a>
-                    <a class="btn btn-link" href="contact.html">Contact</a>
-                    <a class="btn btn-link" href="work-with-us.html">Work With Us</a>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="mb-4">Solar Design Guides</h5>
-                    <a class="btn btn-link" href="solar-design-basics.html">How to Design a PV System</a>
-                    <a class="btn btn-link" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
-                    <a class="btn btn-link" href="solar-string-sizing-guide.html">String Sizing</a>
-                    <a class="btn btn-link" href="solar-cable-sizing-guide.html">Cable Sizing</a>
-                    <a class="btn btn-link" href="battery-bank-sizing-guide.html">Battery Bank Sizing</a>
-                    <a class="btn btn-link" href="solar-site-survey-checklist.html">Site Survey Checklist</a>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="mb-4">Structures &amp; More</h5>
-                    <a class="btn btn-link" href="solar-mounting-structures-guide.html">Solar Mounting Structures</a>
-                    <a class="btn btn-link" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
-                    <a class="btn btn-link" href="design-guides.html">All Guides</a>
-                    <h5 class="mb-4 mt-4">Legal</h5>
-                    <a class="btn btn-link" href="privacy-policy.html">Privacy Policy</a>
-                    <a class="btn btn-link" href="terms.html">Terms of Use</a>
-                    <a class="btn btn-link" href="disclaimer.html">Engineering Disclaimer</a>
+                <div class="col-lg-8">
+                    <div class="row g-4">
+                        <div class="col-6 col-md-3">
+                            <h5>Calculators</h5>
+                            <ul class="footer-links">
+                                <li><a href="load-calculator.html">Solar Load Calculator</a></li>
+                                <li><a href="pv-sizing-calculator.html">PV Array Sizing</a></li>
+                                <li><a href="battery-calculator.html">Battery Bank Sizing</a></li>
+                                <li><a href="calculators.html">All calculators</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <h5>Design guides</h5>
+                            <ul class="footer-links">
+                                <li><a href="solar-design-basics.html">PV System Design</a></li>
+                                <li><a href="solar-tilt-angle-guide.html">Tilt &amp; Azimuth</a></li>
+                                <li><a href="solar-string-sizing-guide.html">String Sizing</a></li>
+                                <li><a href="solar-cable-sizing-guide.html">Cable Sizing</a></li>
+                                <li><a href="solar-mounting-structures-guide.html">Mounting Structures</a></li>
+                                <li><a href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <h5>Learn</h5>
+                            <ul class="footer-links">
+                                <li><a href="blog.html">PVDesk Blog</a></li>
+                                <li><a href="solar-glossary.html">Solar Glossary</a></li>
+                                <li><a href="design-guides.html">All design guides</a></li>
+                                <li><a href="battery-bank-sizing-guide.html">Battery Bank Sizing</a></li>
+                                <li><a href="solar-site-survey-checklist.html">Site Survey Checklist</a></li>
+                                <li><a href="feed.xml">Blog RSS feed</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <h5>Company</h5>
+                            <ul class="footer-links">
+                                <li><a href="about.html">About PVDesk</a></li>
+                                <li><a href="contact.html">Contact</a></li>
+                                <li><a href="work-with-us.html">Work With Us</a></li>
+                                <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                                <li><a href="terms.html">Terms of Use</a></li>
+                                <li><a href="disclaimer.html">Engineering Disclaimer</a></li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="container">
-            <div class="copyright">
-                <div class="row">
-                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                        &copy; <span id="footer-year">2026</span> <a href="index.html">PVDesk</a>. All Rights Reserved.
-                    </div>
-                    <div class="col-md-6 text-center text-md-end">
-                        Template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a>
-                    </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
+                    <p class="mb-0 footer-note">Independent solar engineering resource &middot; English &middot; Worldwide</p>
+                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
                 </div>
             </div>
         </div>
-    </div>
+    </footer>
     <!-- Footer End -->
 """
 
@@ -502,19 +588,19 @@ def floating(active: str) -> str:
     calc_active = ' class="mob-action mob-action-active"' if active == "calculators" else ' class="mob-action"'
     return f"""    <!-- Floating WhatsApp (desktop and tablet) -->
     <a href="https://wa.me/{WHATSAPP}?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
-        <i class="fab fa-whatsapp"></i>
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
     </a>
 
     <!-- Back to Top -->
-    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
 
     <!-- Mobile Action Bar -->
-    <div class="mobile-action-bar">
-        <a class="mob-action" href="tel:{PHONE_TEL}"><i class="fas fa-phone-alt"></i><span>Call</span></a>
-        <a class="mob-action mob-action-wa" href="https://wa.me/{WHATSAPP}?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
-        <a{calc_active} href="calculators.html"><i class="fas fa-calculator"></i><span>Calculators</span></a>
-        <a class="mob-action mob-action-accent" href="design-guides.html"><i class="fas fa-book-open"></i><span>Guides</span></a>
-    </div>
+    <nav class="mobile-action-bar" aria-label="Quick actions">
+        <a class="mob-action" href="tel:{PHONE_TEL}"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/{WHATSAPP}?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a{calc_active} href="calculators.html"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="design-guides.html"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+    </nav>
 
     <!-- Cookie notice -->
     <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
@@ -522,7 +608,7 @@ def floating(active: str) -> str:
             <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
                 (including Google AdSense) to keep the tools free. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
             <div class="cookie-actions">
-                <button id="cookie-accept" class="btn btn-accent btn-sm rounded-0 px-3 py-2" type="button">Got it</button>
+                <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
             </div>
         </div>
     </div>
@@ -531,12 +617,8 @@ def floating(active: str) -> str:
 
 def scripts(extra_scripts: str = "") -> str:
     base = f"""    <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/wow/wow.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/counterup/counterup.min.js"></script>
 
     <!-- PVDesk scripts -->
     <script src="js/main.js"></script>
@@ -547,6 +629,101 @@ def scripts(extra_scripts: str = "") -> str:
     return base
 
 
+RELATED_READING = {
+    "solar-design-basics.html": [
+        "dc-ac-ratio-solar-design",
+        "solar-system-size-kwh-to-kwp",
+        "solar-performance-ratio-guide",
+    ],
+    "solar-tilt-angle-guide.html": [
+        "solar-irradiance-vs-peak-sun-hours",
+        "east-west-solar-array-layout",
+        "solar-ground-mount-spacing",
+    ],
+    "solar-string-sizing-guide.html": [
+        "solar-inverter-sizing-guide",
+        "solar-string-fusing-guide",
+        "solar-panel-temperature-coefficient",
+    ],
+    "solar-cable-sizing-guide.html": [
+        "solar-dc-cable-voltage-drop",
+        "solar-mc4-connector-safety",
+        "solar-surge-protection-guide",
+    ],
+    "solar-mounting-structures-guide.html": [
+        "rooftop-solar-rail-sizing",
+        "flat-roof-solar-ballast-design",
+        "solar-structure-corrosion-galvanizing",
+    ],
+    "wind-load-solar-mounting.html": [
+        "solar-panel-wind-uplift-roof-zones",
+        "rooftop-solar-rail-sizing",
+        "solar-carport-structure-design",
+    ],
+    "battery-bank-sizing-guide.html": [
+        "solar-battery-depth-of-discharge",
+        "lfp-vs-nmc-solar-battery",
+        "lead-acid-vs-lithium-solar-storage",
+    ],
+    "solar-site-survey-checklist.html": [
+        "solar-shading-analysis-guide",
+        "solar-roof-hook-installation",
+        "solar-panel-count-roof-area",
+    ],
+}
+
+
+def _auto_breadcrumb(page: dict) -> str:
+    """Generate BreadcrumbList JSON-LD for pages that do not define one."""
+    slug = page["slug"]
+    label = page.get("crumb") or page["title"].split(" | ")[0].split(" – ")[0]
+    items = [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": label,
+            "item": f"{SITE}/{slug}",
+        },
+    ]
+    return _json_ld(
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": items,
+        }
+    )
+
+
+def _related_reading_section(page: dict, posts: list[dict]) -> str:
+    slugs = RELATED_READING.get(page["slug"])
+    if not slugs:
+        return ""
+    by_slug = {post["slug"]: post for post in posts}
+    picked = [by_slug[slug] for slug in slugs if slug in by_slug]
+    if not picked:
+        return ""
+    notes = "\n".join(blog_lib.note_html(post) for post in picked)
+    return f"""
+    <!-- Related reading Start -->
+    <section class="section-pad related-reading" aria-labelledby="related-reading-heading">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="section-eyebrow">From the blog</span>
+                    <h2 id="related-reading-heading">Field notes on this topic</h2>
+                </div>
+                <a href="blog.html" class="text-link">Browse all {len(posts)} articles<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="home-notes">
+{notes}
+            </div>
+        </div>
+    </section>
+    <!-- Related reading End -->
+"""
+
+
 def build_page(page: dict, posts: list[dict] | None = None) -> str:
     fragment_path = PAGES_DIR / page["slug"]
     fragment = fragment_path.read_text().rstrip()
@@ -554,6 +731,8 @@ def build_page(page: dict, posts: list[dict] | None = None) -> str:
         fragment = blog_lib.expand_index_fragment(fragment, posts)
     elif page["slug"] == "index.html" and posts is not None:
         fragment = blog_lib.expand_home_fragment(fragment, posts)
+    if posts is not None:
+        fragment += _related_reading_section(page, posts)
 
     extra_head = ""
     extra_scripts = ""
@@ -570,16 +749,21 @@ def build_page(page: dict, posts: list[dict] | None = None) -> str:
         extra_scripts = fragment[start:end].strip("\n")
         fragment = fragment[:start - len("<!--SCRIPTS-->")] + fragment[end + len("<!--/SCRIPTS-->"):]
 
+    if page["slug"] != "index.html" and "BreadcrumbList" not in extra_head:
+        extra_head = (extra_head + "\n" + _auto_breadcrumb(page)).strip("\n")
+
     active = page.get("active", "none")
     html_out = (
         head(page, extra_head)
-        + f"<body>\n"
+        + "<body>\n"
+        + '    <a class="skip-link" href="#main-content">Skip to main content</a>\n'
         + topbar()
         + "\n"
         + navbar(active)
         + "\n"
+        + '    <main id="main-content" tabindex="-1">\n'
         + fragment
-        + "\n\n"
+        + "\n    </main>\n\n"
         + footer()
         + "\n"
         + floating(active)
@@ -591,7 +775,6 @@ def build_page(page: dict, posts: list[dict] | None = None) -> str:
 
 
 def build_sitemap(posts: list[dict]) -> str:
-    today = "2026-12-16"
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -603,7 +786,7 @@ def build_sitemap(posts: list[dict]) -> str:
         lines += [
             "  <url>",
             f"    <loc>{loc}</loc>",
-            f"    <lastmod>{today}</lastmod>",
+            f"    <lastmod>{page.get('lastmod', LASTMOD)}</lastmod>",
             f"    <changefreq>{page['changefreq']}</changefreq>",
             f"    <priority>{page['priority']}</priority>",
             "  </url>",
@@ -612,13 +795,18 @@ def build_sitemap(posts: list[dict]) -> str:
         lines += [
             "  <url>",
             f"    <loc>{SITE}/{post['slug']}.html</loc>",
-            f"    <lastmod>{post.get('published', today)}</lastmod>",
+            f"    <lastmod>{post.get('modified', post.get('published', LASTMOD))}</lastmod>",
             "    <changefreq>monthly</changefreq>",
             "    <priority>0.7</priority>",
             "  </url>",
         ]
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
+
+
+def _display_date(date_str: str) -> str:
+    d = dt.date.fromisoformat(date_str)
+    return f"{d.day} {d.strftime('%b %Y')}"
 
 
 def _json_ld(data: dict) -> str:
@@ -653,38 +841,53 @@ def build_post_page(post: dict, posts: list[dict]) -> str:
     body_html, toc, faq = blog_lib.render_post_body(post["body"])
     slug = f"{post['slug']}.html"
     canonical = f"{SITE}/{slug}"
+    reading_words = len(blog_lib.strip_tags(body_html).split())
     page = {
         "slug": slug,
         "title": post["title"] + " | PVDesk",
         "description": post["description"],
         "keywords": post["keywords"],
         "og_type": "article",
-        "og_image": post["image"],
+        "og_image": CATEGORY_OG.get(post["category_slug"], DEFAULT_OG),
+        "og_image_alt": f"PVDesk blog — {post['category_label']}: {post['title']}",
         "author": "PVDesk Engineering",
+        "published": post["published"],
+        "modified": post.get("modified", post["published"]),
+        "section": post["category_label"],
     }
     extra_head = _json_ld(
         {
             "@context": "https://schema.org",
-            "@type": "Article",
+            "@type": "BlogPosting",
+            "@id": canonical + "#article",
             "headline": post["title"],
             "description": post["description"],
             "datePublished": post["published"],
-            "dateModified": post["published"],
+            "dateModified": post.get("modified", post["published"]),
             "inLanguage": "en",
             "articleSection": post["category_label"],
             "keywords": post["keywords"],
+            "wordCount": reading_words,
+            "timeRequired": f"PT{post['read_time']}M",
             "author": {
                 "@type": "Organization",
                 "name": "PVDesk Engineering",
-                "url": f"{SITE}/about.html",
+                "url": f"{SITE}/about.html#editorial-standards",
             },
-            "publisher": {
-                "@type": "Organization",
-                "name": "PVDesk",
-                "logo": {"@type": "ImageObject", "url": f"{SITE}/img/logo-512.png"},
+            "publisher": {"@id": f"{SITE}/#organization"},
+            "isPartOf": {
+                "@type": "Blog",
+                "@id": f"{SITE}/blog.html#blog",
+                "name": "PVDesk Blog",
+                "url": f"{SITE}/blog.html",
             },
             "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
-            "image": f"{SITE}/{post['image']}",
+            "image": {
+                "@type": "ImageObject",
+                "url": f"{SITE}/{CATEGORY_OG.get(post['category_slug'], DEFAULT_OG)}",
+                "width": 1200,
+                "height": 630,
+            },
         }
     ) + "\n" + _json_ld(
         {
@@ -719,7 +922,7 @@ def build_post_page(post: dict, posts: list[dict]) -> str:
         )
 
     index = next((i for i, p in enumerate(posts) if p["slug"] == post["slug"]), 0)
-    prev_post = posts[index - 1] if index > 0 else None
+    prev_post = posts[index - 1] if index> 0 else None
     next_post = posts[index + 1] if index + 1 < len(posts) else None
 
     toc_html = ""
@@ -795,7 +998,7 @@ def build_post_page(post: dict, posts: list[dict]) -> str:
 
     fragment = f"""    <!-- Page Header Start -->
     <div class="page-header">
-        <img src="{post['image']}" class="page-header-bg" alt="">
+        <img src="{CATEGORY_HEADER.get(post['category_slug'], 'img/header-array.svg')}" class="page-header-bg" alt="" width="800" height="520">
         <div class="container py-5">
             <div class="py-lg-4 py-xl-5">
                 <nav aria-label="breadcrumb">
@@ -809,8 +1012,8 @@ def build_post_page(post: dict, posts: list[dict]) -> str:
                 <div class="article-meta mt-4">
                     <span><i class="fas fa-folder-open"></i><a href="blog.html?category={post['category_slug']}" class="text-white-50">{esc(post['category_label'])}</a></span>
                     <span><i class="fas fa-clock"></i>{post['read_time']} min read</span>
-                    <span><i class="fas fa-calendar-alt"></i>Published {esc(post['published'])}</span>
-                    <span><i class="fas fa-drafting-compass"></i>PVDesk Engineering</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published {_display_date(post['published'])}</span>
+                    <span><i class="fas fa-check-circle"></i>Reviewed by <a href="about.html#editorial-standards" class="text-white-50">PVDesk Engineering</a></span>
                 </div>
             </div>
         </div>
@@ -840,8 +1043,9 @@ def build_post_page(post: dict, posts: list[dict]) -> str:
                         <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
                         <div>
                             <p class="blog-author-name mb-1">PVDesk Engineering</p>
-                            <p class="mb-0">PVDesk publishes practical solar design, mounting structure and battery
-                                engineering resources, plus free calculators. Questions or corrections? <a href="contact.html">Get in touch</a>.</p>
+                            <p class="mb-0">Practical solar design, mounting structure and battery engineering notes,
+                                checked against the formulas and assumptions in our <a href="about.html#editorial-standards">editorial standards</a>.
+                                Spotted an error or have a question? <a href="contact.html">Get in touch</a>.</p>
                         </div>
                     </div>
 
@@ -856,6 +1060,7 @@ def build_post_page(post: dict, posts: list[dict]) -> str:
 {pager}                </div>
 
                 <aside class="col-lg-4">
+                    <div class="blog-sidebar">
                     <div class="sidebar-box">
                         <h4>Free Solar Calculators</h4>
                         <ul class="sidebar-links">
@@ -873,12 +1078,14 @@ def build_post_page(post: dict, posts: list[dict]) -> str:
                             <li><a href="solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
                             <li><a href="solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
                             <li><a href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                            <li><a href="solar-glossary.html">Solar Glossary: 50 terms</a></li>
                         </ul>
                     </div>
                     <div class="sidebar-box sidebar-cta">
                         <h4>Need a design review?</h4>
                         <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
-                        <a href="work-with-us.html" class="btn btn-accent rounded-0 px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                        <a href="work-with-us.html" class="btn btn-accent px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
                     </div>
                 </aside>
             </div>
@@ -889,12 +1096,14 @@ def build_post_page(post: dict, posts: list[dict]) -> str:
     return (
         head(page, extra_head)
         + "<body>\n"
+        + '    <a class="skip-link" href="#main-content">Skip to main content</a>\n'
         + topbar()
         + "\n"
         + navbar("blog")
         + "\n"
+        + '    <main id="main-content" tabindex="-1">\n'
         + fragment
-        + "\n\n"
+        + "\n    </main>\n\n"
         + footer()
         + "\n"
         + floating("blog")
@@ -902,6 +1111,106 @@ def build_post_page(post: dict, posts: list[dict]) -> str:
         + scripts("")
         + "</body>\n\n</html>\n"
     )
+
+
+def _rfc822(date_str: str) -> str:
+    d = dt.date.fromisoformat(date_str)
+    return dt.datetime(d.year, d.month, d.day, tzinfo=dt.timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+
+
+def build_feed(posts: list[dict]) -> str:
+    latest = max((post.get("modified", post["published"]) for post in posts), default=LASTMOD)
+    items = []
+    for post in posts:
+        link = f"{SITE}/{post['slug']}.html"
+        items.append(
+            "    <item>\n"
+            f"      <title>{html.escape(post['title'], quote=False)}</title>\n"
+            f"      <link>{link}</link>\n"
+            f'      <guid isPermaLink="true">{link}</guid>\n'
+            f"      <pubDate>{_rfc822(post['published'])}</pubDate>\n"
+            f"      <category>{html.escape(post['category_label'], quote=False)}</category>\n"
+            f"      <description>{html.escape(post['description'], quote=False)}</description>\n"
+            "    </item>"
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        "  <channel>\n"
+        "    <title>PVDesk Blog — Solar Design, Structures &amp; Calculators</title>\n"
+        f"    <link>{SITE}/blog.html</link>\n"
+        f'    <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml" />\n'
+        "    <description>Practical solar engineering articles on PV design, mounting structures, batteries, cable protection, system planning and troubleshooting.</description>\n"
+        "    <language>en</language>\n"
+        f"    <lastBuildDate>{_rfc822(latest)}</lastBuildDate>\n"
+        + "\n".join(items)
+        + "\n  </channel>\n</rss>\n"
+    )
+
+
+def build_llms_txt(posts: list[dict]) -> str:
+    """Curated Markdown map of PVDesk for AI agents and answer engines."""
+    lines = [
+        "# PVDesk",
+        "",
+        "> Solar design, structures and calculators. Free browser-based solar calculators and original engineering guides for homeowners, solar engineers, installers, students and EPC teams worldwide.",
+        "",
+        "PVDesk is an independent English-language solar engineering resource. Its calculators run entirely in the browser and show the formulas they use. Its guides and blog articles cover PV system sizing, tilt and shading, string and cable sizing, mounting structures, wind loading, battery banks, protection and maintenance.",
+        "",
+        "Key facts:",
+        "- Site: https://pvdesk.website",
+        "- Language: English",
+        "- Audience: homeowners, solar engineers, installers, students, EPC teams; worldwide",
+        "- Contact: hello@pvdesk.website | +92 317 1084016 (WhatsApp)",
+        "- Editorial standards and corrections: https://pvdesk.website/about.html#editorial-standards",
+        "- Calculators are planning and study tools, not a substitute for a site-specific design by a qualified engineer.",
+        "",
+        "## Core pages",
+        "- [Home](https://pvdesk.website/): overview and links to all tools and guides",
+        "- [Solar Calculators](https://pvdesk.website/calculators.html): the three free tools and formulas",
+        "- [Design Guides](https://pvdesk.website/design-guides.html): eight in-depth engineering guides",
+        "- [PVDesk Blog](https://pvdesk.website/blog.html): 50 focused articles across six categories",
+        "- [Solar Glossary](https://pvdesk.website/solar-glossary.html): plain-English definitions of 50 PV design terms",
+        "- [About PVDesk](https://pvdesk.website/about.html): purpose, editorial standards and who it serves",
+        "- [Contact](https://pvdesk.website/contact.html): questions, corrections and design enquiries",
+        "- [Work With Us](https://pvdesk.website/work-with-us.html): design reviews and engineering support",
+        "",
+        "## Free calculators",
+        "- [Solar Load Calculator](https://pvdesk.website/load-calculator.html): appliance load, daily/monthly kWh and system size",
+        "- [PV Array Sizing Calculator](https://pvdesk.website/pv-sizing-calculator.html): array kWp, panel count, area and generation from daily energy, peak sun hours and performance ratio",
+        "- [Battery Bank Sizing Calculator](https://pvdesk.website/battery-calculator.html): nominal kWh, Ah, battery count and backup hours from daily energy, autonomy, depth of discharge and efficiency",
+        "",
+        "## In-depth guides",
+    ]
+    guide_slugs = [
+        "solar-design-basics.html",
+        "solar-tilt-angle-guide.html",
+        "solar-string-sizing-guide.html",
+        "solar-cable-sizing-guide.html",
+        "solar-mounting-structures-guide.html",
+        "wind-load-solar-mounting.html",
+        "battery-bank-sizing-guide.html",
+        "solar-site-survey-checklist.html",
+    ]
+    by_slug = {page["slug"]: page for page in PAGES}
+    for slug in guide_slugs:
+        page = by_slug[slug]
+        lines.append(f"- [{page['title'].split(' | ')[0]}]({SITE}/{slug}): {page['description']}")
+    lines += ["", "## Blog articles"]
+    for category_slug, category_label in blog_lib.CATEGORIES:
+        cat_posts = [post for post in posts if post["category_slug"] == category_slug]
+        if not cat_posts:
+            continue
+        lines += ["", f"### {category_label}"]
+        for post in cat_posts:
+            lines.append(f"- [{post['title']}]({SITE}/{post['slug']}.html): {post['description']}")
+    lines += [
+        "",
+        "## RSS",
+        "- [PVDesk Blog feed](https://pvdesk.website/feed.xml)",
+        "",
+    ]
+    return "\n".join(lines)
 
 
 def main() -> None:
@@ -922,6 +1231,10 @@ def main() -> None:
 
     (ROOT / "sitemap.xml").write_text(build_sitemap(posts))
     print(f"built sitemap.xml with {len(posts)} blog posts")
+    (ROOT / "feed.xml").write_text(build_feed(posts))
+    print("built feed.xml")
+    (ROOT / "llms.txt").write_text(build_llms_txt(posts))
+    print("built llms.txt")
 
 
 if __name__ == "__main__":

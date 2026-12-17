@@ -1,7 +1,7 @@
 ---
 order: 38
 title: "How to Convert Daily kWh Needs into a Solar System Size"
-description: "Turn a daily kWh figure into a solar array size in kWp: the formula, performance ratio, worked example, module count, roof area, DC/AC ratio and seasonal checks."
+description: "Turn daily kWh into a solar array size in kWp: the formula, performance ratio, worked example, module count, roof area, DC/AC ratio and seasonal checks."
 keywords: "kwh to kwp, solar system size calculator, kwp calculation, daily kwh solar array, performance ratio, solar dc ac ratio, panels needed"
 category: System Planning
 image: img/img-600x400-2.jpg
