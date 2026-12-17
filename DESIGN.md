@@ -68,24 +68,31 @@ emphasis, eyebrow ticks, formula accents and one full yellow CTA band per home p
 
 ## Layout and rhythm
 
-Home page runs through five distinct structures so no two neighbours repeat:
+The homepage runs through eight distinct structures so no two neighbours repeat:
 
-1. **Hero** — asymmetric 7/5 split, dark blueprint grid, bespoke roof-plan SVG
-   that draws itself module by module.
-2. **Tools index** — sticky editorial lead on the left, three numbered step rows
-   on the right with formula chips. A sequence, so numbers are information.
-3. **Capabilities band** — full-width navy panel with a 4-cell hairline grid.
-4. **Featured guides** — white section: one large feature guide plus a five-row
-   compact thumbnail list.
-5. **Blog field notes** — soft paper band with three text-only article teasers
-   separated by hairlines (no repeated image-card grid).
-6. **Audience** — bordered split panel, photo left, four link rows right.
-7. **CTA band** — full yellow section with a technical sun-path line drawing and
-   ink buttons.
-8. **FAQ** — two columns: quiet intro left, hairline accordion right with custom
-   plus/minus controls.
-9. **Footer** — navy, yellow top rule, brand statement, contact list and four link
-   columns.
+1. **Hero** — asymmetric 7/5 split on a flat blueprint grid. A three-line display
+   headline sits beside a live, interactive roof-plan sizer: drag the daily energy
+   and peak sun hour controls and the SVG array fills module by module while kWp,
+   area, output and assumptions update. The worked example matches the PV sizing
+   calculator formula.
+2. **Sizing desk** — sticky editorial lead on the left, an accessible tabbed
+   workbench on the right (`Load`, `PV array`, `Battery bank`). Each panel has its
+   own illustration, formula and direct calculator link; only one panel is shown at
+   a time, so there is no repeated card row.
+3. **Cobalt statement band** — full-bleed blue poster block with a sun-path line
+   drawing and a single row of underlined text links to the four content pillars.
+4. **Featured guides** — white section: one large feature guide beside a distinct
+   secondary pick and an inline library sentence for the remaining six guides.
+5. **Field notes** — soft paper band with an asymmetric editorial grid: one large
+   leading article on the left, two stacked compact notes on the right separated by
+   a hairline.
+6. **Audience** — bordered split panel: rooftop photograph with an inset hairline
+   frame on the left, four audience rows on the right.
+7. **CTA band** — full yellow poster section with a sun-path drawing, oversized
+   heading, copy below and ink buttons.
+8. **FAQ + footer** — quiet two-column accordion, then a navy footer with a yellow
+   top rule, brand/contact block and a single multi-column site index (not
+   repeated link-card columns).
 
 Interior pages share a compact navy **page header** with a blueprint schematic
 (`img/header-*.svg`) anchored right, breadcrumbs in mono, a yellow baseline and a
@@ -95,37 +102,60 @@ blog pages use an 8/4 article + sticky sidebar layout.
 Spacing uses a 4/8/16/24/32/48/64/96 rhythm; section padding is
 `clamp(4rem, 6.5vw, 6.25rem)`.
 
+### Anti-template rules (enforced)
+
+These rules came from reviewing the site against the "Slop check" heuristics and
+current taste-library references:
+
+- No coloured single-side border stripes (top/left accent bars). Emphasis comes
+  from full borders, background tone, display type and inset shadow where needed.
+- No radial-gradient glow or halo blobs. Backgrounds are flat ink, cobalt, yellow
+  or chalk with linear drafting grids.
+- No grids of three or more identical cards. Every section uses a different
+  structure (tabs, asymmetric notes, split image panel, inline link sentence).
+- No tiny tracked eyebrow labels above headings and no numbered step markers.
+- Em dashes are removed from the homepage and template copy; use commas, colons
+  or full stops instead.
+- All text passes 4.5:1 contrast, including footer directory labels and metadata.
+
 ## Components
 
 - **Buttons:** `.btn` + `.btn-accent`, `.btn-primary`, `.btn-outline-ink`,
   `.btn-ink`, `.btn-outline-accent`, `.btn-whatsapp`. 2px radius, weight 600, arrow
   icon nudges 3px on hover.
-- **Cards:** `.guide-card` (blog/related), `.tool-card` (calculator hub/404),
-  `.feature-guide`, `.guide-list-row`, `.home-note`, `.home-notes`,
-  `.audience-row`, `.capability`. Cards use hairlines and tone shifts; no blurred
-  drop shadows or lift animations.
+- **Cards and lists:** `.guide-card` (blog/related), `.tool-card` (calculator
+  hub/404), `.feature-guide`, `.guide-pick`, `.home-note` inside `.field-notes-grid`
+  or `.home-notes`, `.audience-row`. Sections use hairlines and tone shifts; no
+  blurred drop shadows or lift animations, and no repeated three-card grid.
+- **Interactive pieces:** `.hero-sizer` with two range inputs (`#hero-energy`,
+  `#hero-psh`) drives the 16-slot SVG roof plan and five readouts; `.desk` is an
+  accessible tablist (`role="tablist"`, arrow/Home/End keys) switching `.desk-panel`
+  articles without duplicating card markup.
 - **Article:** `.answer-box` (quick answer), `.toc` (two-column list on desktop),
   `.article-body` (hairline section rules, formula blocks, callouts, zebra tables),
   `.blog-author-box` with editorial-standards link, `.blog-pager`, `.blog-sidebar`.
-- **Calculators:** `.calc-panel` with 3px ink top rule, `.calc-table`,
+- **Calculators:** `.calc-panel` with a 3px inset ink top rule, `.calc-table`,
   `.calc-result` tiles (navy / ink-blue / yellow for the primary result), forms
   with 2px radius and yellow focus ring.
 - **Glossary:** `.glossary-jump` mono letter buttons, `.glossary-group`,
   two-column `.glossary-grid`, `.glossary-term` with hairline rules and related
   reading link, `.glossary-cta` navy band.
-- **Footer & floating controls:** semantic `<footer>`, yellow top border, mobile
-  action bar, WhatsApp float, square back-to-top, dismissible cookie notice above
-  the mobile bar.
+- **Footer & floating controls:** semantic `<footer>`, yellow top rule drawn as a
+  pseudo-element, brand/contact block plus one multi-column `.footer-all-links`
+  directory (no repeated link-card columns), mobile action bar, WhatsApp float,
+  square back-to-top, dismissible cookie notice above the mobile bar.
 
 ## Motion
 
-- **Signature:** the hero landing sequence (text rises, schematic frame fades,
-  roof scales in, sun settles, 11 modules pop in stagger, leaders draw, title block
-  fades). All of it is CSS and has a `prefers-reduced-motion` override that renders
+- **Signature:** the hero landing sequence (headline rises, panel fades, sun
+  settles, module slots pop in stagger, leaders draw, title block fades), followed
+  by a live 16-slot roof plan whose sliders recalculate kWp, module count, area
+  and daily output. All motion has a `prefers-reduced-motion` override that renders
   final states immediately.
 - No scroll-reveal library, no fade-up on every section, no WOW.js/animate.css.
 - Micro-interactions: 180–250ms hover/focus feedback on buttons, rows and links;
-  arrow nudges; FAQ plus/minus swap; image scale on guide card hover.
+  arrow nudges; FAQ plus/minus swap; tab underline slide; image scale on guide
+  hover; sizer readouts update live with tabular numerals.
 - Reading progress: a 3px yellow bar on article pages, driven by
   `requestAnimationFrame` with `transform: scaleX()`.
 - `html { scroll-behavior: smooth }` is disabled for reduced-motion users.

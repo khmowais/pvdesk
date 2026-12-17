@@ -4903,3 +4903,13 @@ img { max-width: 100%; }
 @media (max-width: 575.98px) {
     .footer-all-links { columns: 1; }
 }
+
+/* Faster, staggered slot reveal for the interactive roof plan */
+.sch-slot {
+    animation: schModIn .4s var(--ease-out) both;
+    animation-delay: var(--d, .5s);
+}
+
+.sch-callout { animation-delay: var(--d, 1.02s); }
+.sch-leader.sch-draw { animation-delay: var(--d, 1.02s); }
+.sch-titleblock { animation-delay: 1.22s; }

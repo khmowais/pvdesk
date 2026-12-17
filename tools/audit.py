@@ -279,6 +279,17 @@ def audit() -> None:
 
     if css.count("{") != css.count("}"):
         error("css/style.css: unbalanced braces")
+    if "border-left" in css:
+        error("css/style.css: coloured left-border pattern found")
+    if "radial-gradient" in css:
+        error("css/style.css: radial-gradient glow pattern found")
+    if "section-eyebrow" in css:
+        error("css/style.css: obsolete eyebrow-label pattern found")
+    home_text = files_data.get("index.html", "")
+    if "\u2014" in home_text or "&mdash;" in home_text:
+        error("index.html: em dash found in homepage markup")
+    if "section-eyebrow" in home_text:
+        error("index.html: eyebrow label found on homepage")
 
     # Output
     print(f"Audited {len(expected_html)} pages, {len(posts)} blog posts")

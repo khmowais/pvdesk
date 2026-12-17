@@ -137,8 +137,8 @@ The build generates and keeps in sync:
   previous/next pager and breadcrumb navigation.
 - **Performance:** self-hosted fonts with preload, no animation libraries, no
   jQuery UI/WOW bloat, lightweight header SVGs, lazy-loaded content images with
-  dimensions set, and a CSS-only signature hero animation with reduced-motion
-  handling.
+  dimensions set, and a CSS hero animation plus small vanilla tab/slider logic with
+  reduced-motion handling.
 
 Run the audit after every content or template change:
 
