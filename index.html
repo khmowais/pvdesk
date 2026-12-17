@@ -378,69 +378,91 @@
                     </div>
                 </div>
                 <div class="col-lg-8">
-                    <div class="tool-shelf">
-                        <a class="shelf-item" href="load-calculator.html">
-                            <span class="shelf-art" aria-hidden="true">
-                                <svg viewBox="0 0 96 96" focusable="false">
-                                    <rect x="0.5" y="0.5" width="95" height="95" class="art-frame"/>
-                                    <path d="M16 72h64" class="art-axis"/>
-                                    <rect x="24" y="42" width="12" height="30" class="art-bar"/>
-                                    <rect x="42" y="24" width="12" height="48" class="art-bar art-sun"/>
-                                    <rect x="60" y="34" width="12" height="38" class="art-bar"/>
-                                    <path d="M16 16h24M16 16v8" class="art-axis"/>
-                                </svg>
-                            </span>
-                            <span class="shelf-body">
-                                <h3>Solar Load Calculator</h3>
-                                <p>Add appliances and see connected load, daily and monthly kWh, the solar system size
-                                    you need, panel count and optional battery storage.</p>
-                                <span class="shelf-formula">E<sub>day</sub> = &Sigma; (W &times; qty &times; hours) &divide; 1000</span>
-                            </span>
-                            <span class="shelf-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
-                        </a>
-                        <a class="shelf-item" href="pv-sizing-calculator.html">
-                            <span class="shelf-art" aria-hidden="true">
-                                <svg viewBox="0 0 96 96" focusable="false">
-                                    <rect x="0.5" y="0.5" width="95" height="95" class="art-frame"/>
-                                    <circle cx="68" cy="25" r="8" class="art-sun"/>
-                                    <path d="M68 8v4M68 38v4M51 25h4M81 25h4M56 13l3 3M77 34l3 3M80 13l-3 3M59 34l-3 3" class="art-axis"/>
-                                    <rect x="14" y="48" width="20" height="15" class="art-cell"/>
-                                    <rect x="38" y="48" width="20" height="15" class="art-cell"/>
-                                    <rect x="62" y="48" width="20" height="15" class="art-cell"/>
-                                    <rect x="14" y="67" width="20" height="15" class="art-cell art-fill"/>
-                                    <rect x="38" y="67" width="20" height="15" class="art-cell art-fill"/>
-                                    <rect x="62" y="67" width="20" height="15" class="art-cell"/>
-                                </svg>
-                            </span>
-                            <span class="shelf-body">
-                                <h3>PV Array Sizing Calculator</h3>
-                                <p>Turn a daily energy target into array kWp, module count, approximate area and expected
-                                    daily, monthly and annual generation using peak sun hours.</p>
-                                <span class="shelf-formula">P<sub>array</sub> = E<sub>day</sub> &divide; (PSH &times; PR)</span>
-                            </span>
-                            <span class="shelf-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
-                        </a>
-                        <a class="shelf-item" href="battery-calculator.html">
-                            <span class="shelf-art" aria-hidden="true">
-                                <svg viewBox="0 0 96 96" focusable="false">
-                                    <rect x="0.5" y="0.5" width="95" height="95" class="art-frame"/>
-                                    <rect x="24" y="16" width="48" height="18" class="art-cell"/>
-                                    <path d="M31 25h18" class="art-charge"/>
-                                    <rect x="24" y="39" width="48" height="18" class="art-cell"/>
-                                    <path d="M31 48h30" class="art-charge"/>
-                                    <rect x="24" y="62" width="48" height="18" class="art-cell art-fill"/>
-                                    <path d="M31 71h24" class="art-charge art-charge-ink"/>
-                                    <path d="M72 16v64" class="art-axis"/>
-                                </svg>
-                            </span>
-                            <span class="shelf-body">
-                                <h3>Battery Bank Sizing Calculator</h3>
-                                <p>Size a battery bank from daily energy, autonomy days, depth of discharge and
-                                    efficiency. Get nominal kWh, Ah capacity and a battery count.</p>
-                                <span class="shelf-formula">C<sub>bank</sub> = (E<sub>day</sub> &times; days) &divide; (DoD &times; &eta;)</span>
-                            </span>
-                            <span class="shelf-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
-                        </a>
+                    <div class="desk" data-desk>
+                        <div class="desk-tabs" role="tablist" aria-label="Solar calculators">
+                            <button class="desk-tab is-active" type="button" role="tab" id="desk-tab-load" aria-selected="true" aria-controls="desk-panel-load">Load</button>
+                            <button class="desk-tab" type="button" role="tab" id="desk-tab-pv" aria-selected="false" aria-controls="desk-panel-pv" tabindex="-1">PV array</button>
+                            <button class="desk-tab" type="button" role="tab" id="desk-tab-battery" aria-selected="false" aria-controls="desk-panel-battery" tabindex="-1">Battery bank</button>
+                        </div>
+                        <div class="desk-panels">
+                            <article class="desk-panel is-active" id="desk-panel-load" role="tabpanel" aria-labelledby="desk-tab-load">
+                                <div class="desk-panel-main">
+                                    <span class="shelf-art" aria-hidden="true">
+                                        <svg viewBox="0 0 96 96" focusable="false">
+                                            <rect x="0.5" y="0.5" width="95" height="95" class="art-frame"/>
+                                            <path d="M16 72h64" class="art-axis"/>
+                                            <rect x="24" y="42" width="12" height="30" class="art-bar"/>
+                                            <rect x="42" y="24" width="12" height="48" class="art-bar art-sun"/>
+                                            <rect x="60" y="34" width="12" height="38" class="art-bar"/>
+                                            <path d="M16 16h24M16 16v8" class="art-axis"/>
+                                        </svg>
+                                    </span>
+                                    <div class="desk-panel-copy">
+                                        <h3>Solar Load Calculator</h3>
+                                        <p>Add appliances and see connected load, daily and monthly kWh, the solar system
+                                            size you need, panel count and optional battery storage.</p>
+                                        <span class="shelf-formula">E<sub>day</sub> = &Sigma; (W &times; qty &times; hours) &divide; 1000</span>
+                                    </div>
+                                </div>
+                                <div class="desk-panel-foot">
+                                    <span class="desk-note">Start with how much energy you use each day.</span>
+                                    <a class="btn btn-ink" href="load-calculator.html">Open the load calculator<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                                </div>
+                            </article>
+                            <article class="desk-panel" id="desk-panel-pv" role="tabpanel" aria-labelledby="desk-tab-pv" hidden>
+                                <div class="desk-panel-main">
+                                    <span class="shelf-art" aria-hidden="true">
+                                        <svg viewBox="0 0 96 96" focusable="false">
+                                            <rect x="0.5" y="0.5" width="95" height="95" class="art-frame"/>
+                                            <circle cx="68" cy="25" r="8" class="art-sun"/>
+                                            <path d="M68 8v4M68 38v4M51 25h4M81 25h4M56 13l3 3M77 34l3 3M80 13l-3 3M59 34l-3 3" class="art-axis"/>
+                                            <rect x="14" y="48" width="20" height="15" class="art-cell"/>
+                                            <rect x="38" y="48" width="20" height="15" class="art-cell"/>
+                                            <rect x="62" y="48" width="20" height="15" class="art-cell"/>
+                                            <rect x="14" y="67" width="20" height="15" class="art-cell art-fill"/>
+                                            <rect x="38" y="67" width="20" height="15" class="art-cell art-fill"/>
+                                            <rect x="62" y="67" width="20" height="15" class="art-cell"/>
+                                        </svg>
+                                    </span>
+                                    <div class="desk-panel-copy">
+                                        <h3>PV Array Sizing Calculator</h3>
+                                        <p>Turn a daily energy target into array kWp, module count, approximate area and
+                                            expected daily, monthly and annual generation using peak sun hours.</p>
+                                        <span class="shelf-formula">P<sub>array</sub> = E<sub>day</sub> &divide; (PSH &times; PR)</span>
+                                    </div>
+                                </div>
+                                <div class="desk-panel-foot">
+                                    <span class="desk-note">Turn daily kWh into kWp, panels and roof area.</span>
+                                    <a class="btn btn-ink" href="pv-sizing-calculator.html">Open the PV sizing calculator<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                                </div>
+                            </article>
+                            <article class="desk-panel" id="desk-panel-battery" role="tabpanel" aria-labelledby="desk-tab-battery" hidden>
+                                <div class="desk-panel-main">
+                                    <span class="shelf-art" aria-hidden="true">
+                                        <svg viewBox="0 0 96 96" focusable="false">
+                                            <rect x="0.5" y="0.5" width="95" height="95" class="art-frame"/>
+                                            <rect x="24" y="16" width="48" height="18" class="art-cell"/>
+                                            <path d="M31 25h18" class="art-charge"/>
+                                            <rect x="24" y="39" width="48" height="18" class="art-cell"/>
+                                            <path d="M31 48h30" class="art-charge"/>
+                                            <rect x="24" y="62" width="48" height="18" class="art-cell art-fill"/>
+                                            <path d="M31 71h24" class="art-charge art-charge-ink"/>
+                                            <path d="M72 16v64" class="art-axis"/>
+                                        </svg>
+                                    </span>
+                                    <div class="desk-panel-copy">
+                                        <h3>Battery Bank Sizing Calculator</h3>
+                                        <p>Size a battery bank from daily energy, autonomy days, depth of discharge and
+                                            efficiency. Get nominal kWh, Ah capacity and a battery count.</p>
+                                        <span class="shelf-formula">C<sub>bank</sub> = (E<sub>day</sub> &times; days) &divide; (DoD &times; &eta;)</span>
+                                    </div>
+                                </div>
+                                <div class="desk-panel-foot">
+                                    <span class="desk-note">Size storage for autonomy, depth of discharge and voltage.</span>
+                                    <a class="btn btn-ink" href="battery-calculator.html">Open the battery calculator<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                                </div>
+                            </article>
+                        </div>
                     </div>
                 </div>
             </div>

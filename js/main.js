@@ -80,6 +80,51 @@
     }
 
 
+    // Interactive sizing desk tabs
+    var desk = document.querySelector('[data-desk]');
+    if (desk) {
+        var deskTabs = Array.prototype.slice.call(desk.querySelectorAll('.desk-tab'));
+        var deskPanels = Array.prototype.slice.call(desk.querySelectorAll('.desk-panel'));
+        var activateDesk = function (index, moveFocus) {
+            deskTabs.forEach(function (tab, i) {
+                var active = i === index;
+                tab.classList.toggle('is-active', active);
+                tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                tab.tabIndex = active ? 0 : -1;
+                if (deskPanels[i]) {
+                    deskPanels[i].classList.toggle('is-active', active);
+                    deskPanels[i].hidden = !active;
+                }
+            });
+            if (moveFocus) {
+                deskTabs[index].focus();
+            }
+        };
+
+        deskTabs.forEach(function (tab, i) {
+            tab.addEventListener('click', function () {
+                activateDesk(i, false);
+            });
+            tab.addEventListener('keydown', function (event) {
+                var next = null;
+                if (event.key === 'ArrowRight') {
+                    next = (i + 1) % deskTabs.length;
+                } else if (event.key === 'ArrowLeft') {
+                    next = (i - 1 + deskTabs.length) % deskTabs.length;
+                } else if (event.key === 'Home') {
+                    next = 0;
+                } else if (event.key === 'End') {
+                    next = deskTabs.length - 1;
+                }
+                if (next !== null) {
+                    event.preventDefault();
+                    activateDesk(next, true);
+                }
+            });
+        });
+    }
+
+
     // Hero interactive roof-plan example
     var heroSizer = document.querySelector('.hero-sizer');
     if (heroSizer) {
