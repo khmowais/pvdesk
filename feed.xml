@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>PVDesk Blog — Solar Design, Structures &amp; Calculators</title>
+    <title>PVDesk Blog: Solar Design, Structures &amp; Calculators</title>
     <link>https://pvdesk.website/blog.html</link>
     <atom:link href="https://pvdesk.website/feed.xml" rel="self" type="application/rss+xml" />
     <description>Practical solar engineering articles on PV design, mounting structures, batteries, cable protection, system planning and troubleshooting.</description>

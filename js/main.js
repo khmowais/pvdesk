@@ -80,6 +80,64 @@
     }
 
 
+    // Hero interactive roof-plan example
+    var heroSizer = document.querySelector('.hero-sizer');
+    if (heroSizer) {
+        var energyInput = document.getElementById('hero-energy');
+        var pshInput = document.getElementById('hero-psh');
+        if (energyInput && pshInput) {
+            var heroSlots = Array.prototype.slice.call(heroSizer.querySelectorAll('.sch-slot'));
+            var setTrackFill = function (input) {
+                var min = parseFloat(input.min);
+                var max = parseFloat(input.max);
+                var value = parseFloat(input.value);
+                var pct = ((value - min) / (max - min)) * 100;
+                input.style.setProperty('--pct', pct.toFixed(1) + '%');
+            };
+            var updateHeroSizer = function () {
+                var energy = parseFloat(energyInput.value);
+                var psh = parseFloat(pshInput.value);
+                var performanceRatio = 0.78;
+                var moduleKw = 0.55;
+                var moduleArea = 2.62;
+                var count = Math.min(
+                    heroSlots.length,
+                    Math.ceil((energy / (psh * performanceRatio)) / moduleKw)
+                );
+                var installed = count * moduleKw;
+                var area = count * moduleArea;
+                var output = installed * psh * performanceRatio;
+
+                for (var i = 0; i < heroSlots.length; i++) {
+                    heroSlots[i].classList.toggle('is-on', i < count);
+                }
+
+                document.getElementById('hero-energy-out').textContent = energy.toFixed(0);
+                document.getElementById('hero-psh-out').textContent = psh.toFixed(1);
+                document.getElementById('hero-out-kwp').textContent = installed.toFixed(2) + ' kWp';
+                document.getElementById('hero-out-modules').textContent = count + ' × 550 W';
+                document.getElementById('hero-out-area').textContent = area.toFixed(1) + ' M² ARRAY AREA';
+                document.getElementById('hero-out-output').textContent = output.toFixed(1) + ' kWh/day';
+                document.getElementById('hero-out-assump').textContent =
+                    energy.toFixed(0) + ' kWh/day · ' + psh.toFixed(1) + ' PSH · 78% PR';
+
+                var status = document.getElementById('hero-sizer-status');
+                if (status) {
+                    status.textContent = count + ' modules, ' + installed.toFixed(2) +
+                        ' kilowatts peak, about ' + output.toFixed(1) + ' kilowatt hours per day.';
+                }
+
+                setTrackFill(energyInput);
+                setTrackFill(pshInput);
+            };
+
+            energyInput.addEventListener('input', updateHeroSizer);
+            pshInput.addEventListener('input', updateHeroSizer);
+            updateHeroSizer();
+        }
+    }
+
+
     // Reading progress bar on long-form article pages.
     var article = document.querySelector('.article-body');
     if (article) {

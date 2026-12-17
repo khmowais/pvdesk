@@ -277,7 +277,7 @@ def head(page: dict, extra_head: str = "") -> str:
     og_image_alt = esc(
         page.get(
             "og_image_alt",
-            "PVDesk — solar design, structures and calculators",
+            "PVDesk: solar design, structures and calculators",
         )
     )
     og_type = esc(page.get("og_type", "website"))
@@ -482,7 +482,7 @@ def navbar(active: str) -> str:
                 </ul>
                 <a href="contact.html#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Design Quote<i class="fas fa-arrow-right ms-3"></i></a>
                 <div class="navbar-extra">
-                    <p class="section-eyebrow mb-2">Talk To PVDesk</p>
+                    <p class="navbar-extra-title">Talk to PVDesk</p>
                     <a class="navbar-mobile-contact" href="tel:{PHONE_TEL}">
                         <i class="fas fa-phone-alt"></i><span>{PHONE_DISPLAY}</span>
                     </a>
@@ -515,7 +515,7 @@ def footer() -> str:
                     </a>
                     <p class="footer-statement">Solar design, structures and calculators.</p>
                     <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
-                        installers, students and EPC teams &mdash; worldwide.</p>
+                        installers, students and EPC teams, worldwide.</p>
                     <ul class="footer-contact">
                         <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
                         <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{WHATSAPP_DISPLAY}</a></li>
@@ -710,7 +710,6 @@ def _related_reading_section(page: dict, posts: list[dict]) -> str:
         <div class="container">
             <div class="section-head">
                 <div>
-                    <span class="section-eyebrow">From the blog</span>
                     <h2 id="related-reading-heading">Field notes on this topic</h2>
                 </div>
                 <a href="blog.html" class="text-link">Browse all {len(posts)} articles<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
@@ -849,7 +848,7 @@ def build_post_page(post: dict, posts: list[dict]) -> str:
         "keywords": post["keywords"],
         "og_type": "article",
         "og_image": CATEGORY_OG.get(post["category_slug"], DEFAULT_OG),
-        "og_image_alt": f"PVDesk blog — {post['category_label']}: {post['title']}",
+        "og_image_alt": f"PVDesk blog, {post['category_label']}: {post['title']}",
         "author": "PVDesk Engineering",
         "published": post["published"],
         "modified": post.get("modified", post["published"]),
@@ -952,10 +951,12 @@ def build_post_page(post: dict, posts: list[dict]) -> str:
                                     <img src="{item['image']}" alt="{esc(item['image_alt'])}" loading="lazy" width="600" height="400">
                                 </a>
                                 <div class="guide-card-body">
-                                    <span class="guide-tag">{esc(item['category_label'])}</span>
                                     <h3><a href="{item['slug']}.html">{esc(item['title'])}</a></h3>
                                     <p>{esc(item['description'])}</p>
-                                    <a class="guide-more" href="{item['slug']}.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">{esc(item['category_label'])} / {item['read_time']} min read</span>
+                                        <a class="guide-more" href="{item['slug']}.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
                                 </div>
                             </article>
                         </div>'''
@@ -1050,8 +1051,7 @@ def build_post_page(post: dict, posts: list[dict]) -> str:
                     </div>
 
                     <div class="blog-related mt-5">
-                        <span class="section-eyebrow">Keep Reading</span>
-                        <h2 class="mt-2 mb-4">Related articles</h2>
+                        <h2 class="mb-4">Related articles</h2>
                         <div class="row g-4">
 {related_html}
                         </div>
@@ -1137,7 +1137,7 @@ def build_feed(posts: list[dict]) -> str:
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
         "  <channel>\n"
-        "    <title>PVDesk Blog — Solar Design, Structures &amp; Calculators</title>\n"
+        "    <title>PVDesk Blog: Solar Design, Structures &amp; Calculators</title>\n"
         f"    <link>{SITE}/blog.html</link>\n"
         f'    <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml" />\n'
         "    <description>Practical solar engineering articles on PV design, mounting structures, batteries, cable protection, system planning and troubleshooting.</description>\n"

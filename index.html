@@ -22,13 +22,13 @@
     <meta property="og:image" content="https://pvdesk.website/img/og/default.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="PVDesk — solar design, structures and calculators">
+    <meta property="og:image:alt" content="PVDesk: solar design, structures and calculators">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="PVDesk – Solar Design, Structure &amp; Calculators">
     <meta name="twitter:description" content="PVDesk is a free solar engineering desk: practical PV design guides, mounting structure explainers and browser-based calculators for solar projects worldwide.">
     <meta name="twitter:image" content="https://pvdesk.website/img/og/default.png">
-    <meta name="twitter:image:alt" content="PVDesk — solar design, structures and calculators">
+    <meta name="twitter:image:alt" content="PVDesk: solar design, structures and calculators">
 
     <!-- Favicon -->
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -200,7 +200,7 @@
                 </ul>
                 <a href="contact.html#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Design Quote<i class="fas fa-arrow-right ms-3"></i></a>
                 <div class="navbar-extra">
-                    <p class="section-eyebrow mb-2">Talk To PVDesk</p>
+                    <p class="navbar-extra-title">Talk to PVDesk</p>
                     <a class="navbar-mobile-contact" href="tel:+923171084016">
                         <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
                     </a>
@@ -225,48 +225,44 @@
     <!-- Hero Start -->
     <section class="hero">
         <div class="hero-grid" aria-hidden="true"></div>
-        <div class="hero-glow" aria-hidden="true"></div>
         <div class="container hero-inner">
-            <div class="row align-items-center g-4 g-lg-5">
-                <div class="col-lg-7">
-                    <p class="hero-kicker hero-rise" style="--d: .05s">PVDesk <span>/</span> Solar design &middot; Structures &middot; Calculators</p>
+            <div class="row g-4 g-xl-5 align-items-start">
+                <div class="col-xl-7">
                     <h1 class="hero-title">
-                        <span class="hero-line" style="--d: .14s">Do the <em>math</em></span>
-                        <span class="hero-line" style="--d: .26s">before the panels</span>
-                        <span class="hero-line" style="--d: .38s">go up<span class="hero-period">.</span></span>
+                        <span class="hero-line" style="--d: .06s">Do the <em>math</em></span>
+                        <span class="hero-line" style="--d: .16s">before the</span>
+                        <span class="hero-line" style="--d: .26s">panels go up<span class="hero-period">.</span></span>
                     </h1>
-                    <p class="hero-lead hero-rise" style="--d: .54s">
+                    <p class="hero-lead hero-rise" style="--d: .42s">
                         Free browser-based calculators and practical design guides for PV arrays,
                         battery banks, cables and mounting structures. Built for real rooftops,
                         from the first estimate to the final check.
                     </p>
-                    <div class="hero-actions hero-rise" style="--d: .66s">
+                    <div class="hero-actions hero-rise" style="--d: .52s">
                         <a href="calculators.html" class="btn btn-accent hero-btn">
-                            Open the calculators<i class="fas fa-arrow-right"></i>
+                            Open the calculators<i class="fas fa-arrow-right" aria-hidden="true"></i>
                         </a>
                         <a href="design-guides.html" class="btn hero-btn hero-btn-ghost">
                             Read the design guides
                         </a>
                     </div>
-                    <ul class="hero-facts hero-rise" style="--d: .78s">
+                    <ul class="hero-facts hero-rise" style="--d: .62s">
                         <li><strong>3</strong> free calculators</li>
                         <li><strong>8</strong> in-depth guides</li>
                         <li><strong>50</strong> field articles</li>
-                        <li>No sign-up &middot; nothing uploaded</li>
+                        <li>No sign-up / nothing uploaded</li>
                     </ul>
                 </div>
-                <div class="col-lg-5">
-                    <figure class="hero-schematic hero-rise" style="--d: .3s">
-                        <a class="hero-schematic-link" href="pv-sizing-calculator.html" aria-label="Open the PV Array Sizing Calculator with this worked example">
+                <div class="col-xl-5">
+                    <figure class="hero-sizer hero-rise" style="--d: .18s" aria-labelledby="sizer-heading">
+                        <div class="sizer-head">
+                            <span class="sizer-title" id="sizer-heading">Array plan / worked example</span>
+                            <span class="sizer-live"><span class="sizer-dot" aria-hidden="true"></span>Live estimate</span>
+                        </div>
+                        <div class="sizer-stage">
                             <svg class="sch" viewBox="0 0 520 470" role="img" aria-labelledby="schTitle schDesc">
-                                <title id="schTitle">PV array roof plan — worked sizing example</title>
-                                <desc id="schDesc">Roof plan with 11 solar modules in two rows and one spare slot, a sun path arc, and readouts for 6.05 kilowatts peak installed, 11 by 550 watt modules, 28.8 square metres of array area and 21.2 kilowatt hours per day estimated output.</desc>
-                                <defs>
-                                    <radialGradient id="schSunGlow" cx="50%" cy="50%" r="50%">
-                                        <stop offset="0%" stop-color="#F5C400" stop-opacity=".42"/>
-                                        <stop offset="100%" stop-color="#F5C400" stop-opacity="0"/>
-                                    </radialGradient>
-                                </defs>
+                                <title id="schTitle">Interactive PV array roof plan: worked sizing example</title>
+                                <desc id="schDesc">Roof plan with up to sixteen module slots, a sun path arc, and readouts for installed kilowatts peak, module count, array area and estimated daily output. Move the two controls below to resize the example.</desc>
 
                                 <!-- Sheet frame -->
                                 <rect x="8" y="8" width="504" height="454" class="sch-frame"/>
@@ -276,7 +272,6 @@
                                 <path class="sch-sunpath" d="M30 386 C 10 280, 12 170, 40 120 C 80 40, 210 42, 408 92"/>
                                 <g transform="translate(408 92)">
                                     <g class="sch-sun">
-                                        <circle r="46" fill="url(#schSunGlow)"/>
                                         <g class="sch-rays">
                                             <path d="M0-22V-29M0 22V29M-22 0h-7M22 0h7M-15.6-15.6l-5-5M15.6 15.6l5 5M-15.6 15.6l-5 5M15.6-15.6l5-5"/>
                                         </g>
@@ -291,56 +286,74 @@
                                 </g>
 
                                 <!-- Roof plan -->
-                                <rect x="44" y="150" width="318" height="172" class="sch-roof"/>
+                                <rect x="44" y="158" width="318" height="146" class="sch-roof"/>
 
-                                <!-- Module array: 11 x 550 W modules, 1 spare slot -->
-                                <g class="sch-mod" style="--d: .62s"><rect x="68" y="176" width="40" height="56"/><path d="M81.3 176v56M94.7 176v56M68 194.7h40M68 213.3h40"/></g>
-                                <g class="sch-mod" style="--d: .68s"><rect x="114" y="176" width="40" height="56"/><path d="M127.3 176v56M140.7 176v56M114 194.7h40M114 213.3h40"/></g>
-                                <g class="sch-mod" style="--d: .74s"><rect x="160" y="176" width="40" height="56"/><path d="M173.3 176v56M186.7 176v56M160 194.7h40M160 213.3h40"/></g>
-                                <g class="sch-mod" style="--d: .80s"><rect x="206" y="176" width="40" height="56"/><path d="M219.3 176v56M232.7 176v56M206 194.7h40M206 213.3h40"/></g>
-                                <g class="sch-mod" style="--d: .86s"><rect x="252" y="176" width="40" height="56"/><path d="M265.3 176v56M278.7 176v56M252 194.7h40M252 213.3h40"/></g>
-                                <g class="sch-mod" style="--d: .92s"><rect x="298" y="176" width="40" height="56"/><path d="M311.3 176v56M324.7 176v56M298 194.7h40M298 213.3h40"/></g>
-                                <g class="sch-mod" style="--d: .98s"><rect x="68" y="240" width="40" height="56"/><path d="M81.3 240v56M94.7 240v56M68 258.7h40M68 277.3h40"/></g>
-                                <g class="sch-mod" style="--d: 1.04s"><rect x="114" y="240" width="40" height="56"/><path d="M127.3 240v56M140.7 240v56M114 258.7h40M114 277.3h40"/></g>
-                                <g class="sch-mod" style="--d: 1.10s"><rect x="160" y="240" width="40" height="56"/><path d="M173.3 240v56M186.7 240v56M160 258.7h40M160 277.3h40"/></g>
-                                <g class="sch-mod" style="--d: 1.16s"><rect x="206" y="240" width="40" height="56"/><path d="M219.3 240v56M232.7 240v56M206 258.7h40M206 277.3h40"/></g>
-                                <g class="sch-mod" style="--d: 1.22s"><rect x="252" y="240" width="40" height="56"/><path d="M265.3 240v56M278.7 240v56M252 258.7h40M252 277.3h40"/></g>
-                                <g class="sch-slot">
-                                    <rect x="298" y="240" width="40" height="56"/>
-                                    <path d="M312 268h12M318 262v12"/>
-                                </g>
+                                <!-- Module slots: 8 columns x 2 rows, 550 W each -->
+                                <g class="sch-slot is-on" style="--d: .54s"><rect x="54" y="176" width="32" height="48" class="slot-rect"/><path d="M64.7 176v48M75.3 176v48M54 192h32M54 208h32" class="slot-grid"/></g>
+                                <g class="sch-slot is-on" style="--d: .59s"><rect x="92" y="176" width="32" height="48" class="slot-rect"/><path d="M102.7 176v48M113.3 176v48M92 192h32M92 208h32" class="slot-grid"/></g>
+                                <g class="sch-slot is-on" style="--d: .64s"><rect x="130" y="176" width="32" height="48" class="slot-rect"/><path d="M140.7 176v48M151.3 176v48M130 192h32M130 208h32" class="slot-grid"/></g>
+                                <g class="sch-slot is-on" style="--d: .69s"><rect x="168" y="176" width="32" height="48" class="slot-rect"/><path d="M178.7 176v48M189.3 176v48M168 192h32M168 208h32" class="slot-grid"/></g>
+                                <g class="sch-slot is-on" style="--d: .74s"><rect x="206" y="176" width="32" height="48" class="slot-rect"/><path d="M216.7 176v48M227.3 176v48M206 192h32M206 208h32" class="slot-grid"/></g>
+                                <g class="sch-slot is-on" style="--d: .79s"><rect x="244" y="176" width="32" height="48" class="slot-rect"/><path d="M254.7 176v48M265.3 176v48M244 192h32M244 208h32" class="slot-grid"/></g>
+                                <g class="sch-slot is-on" style="--d: .84s"><rect x="282" y="176" width="32" height="48" class="slot-rect"/><path d="M292.7 176v48M303.3 176v48M282 192h32M282 208h32" class="slot-grid"/></g>
+                                <g class="sch-slot is-on" style="--d: .89s"><rect x="320" y="176" width="32" height="48" class="slot-rect"/><path d="M330.7 176v48M341.3 176v48M320 192h32M320 208h32" class="slot-grid"/></g>
+                                <g class="sch-slot is-on" style="--d: .94s"><rect x="54" y="232" width="32" height="48" class="slot-rect"/><path d="M64.7 232v48M75.3 232v48M54 248h32M54 264h32" class="slot-grid"/></g>
+                                <g class="sch-slot is-on" style="--d: .99s"><rect x="92" y="232" width="32" height="48" class="slot-rect"/><path d="M102.7 232v48M113.3 232v48M92 248h32M92 264h32" class="slot-grid"/></g>
+                                <g class="sch-slot is-on" style="--d: 1.04s"><rect x="130" y="232" width="32" height="48" class="slot-rect"/><path d="M140.7 232v48M151.3 232v48M130 248h32M130 264h32" class="slot-grid"/></g>
+                                <g class="sch-slot" style="--d: 1.09s"><rect x="168" y="232" width="32" height="48" class="slot-rect"/><path d="M178.7 232v48M189.3 232v48M168 248h32M168 264h32" class="slot-grid"/><path d="M184 250v12M178 256h12" class="slot-plus"/></g>
+                                <g class="sch-slot" style="--d: 1.14s"><rect x="206" y="232" width="32" height="48" class="slot-rect"/><path d="M216.7 232v48M227.3 232v48M206 248h32M206 264h32" class="slot-grid"/><path d="M222 250v12M216 256h12" class="slot-plus"/></g>
+                                <g class="sch-slot" style="--d: 1.19s"><rect x="244" y="232" width="32" height="48" class="slot-rect"/><path d="M254.7 232v48M265.3 232v48M244 248h32M244 264h32" class="slot-grid"/><path d="M260 250v12M254 256h12" class="slot-plus"/></g>
+                                <g class="sch-slot" style="--d: 1.24s"><rect x="282" y="232" width="32" height="48" class="slot-rect"/><path d="M292.7 232v48M303.3 232v48M282 248h32M282 264h32" class="slot-grid"/><path d="M298 250v12M292 256h12" class="slot-plus"/></g>
+                                <g class="sch-slot" style="--d: 1.29s"><rect x="320" y="232" width="32" height="48" class="slot-rect"/><path d="M330.7 232v48M341.3 232v48M320 248h32M320 264h32" class="slot-grid"/><path d="M336 250v12M330 256h12" class="slot-plus"/></g>
 
                                 <!-- Readouts -->
-                                <g class="sch-callout" style="--d: 1.25s">
-                                    <path class="sch-leader sch-draw" pathLength="1" d="M362 203H380"/>
-                                    <text x="388" y="198" class="sch-value">6.05 kWp</text>
-                                    <text x="388" y="213" class="sch-label">INSTALLED ARRAY</text>
+                                <g class="sch-callout" style="--d: 1.3s">
+                                    <path class="sch-leader sch-draw" pathLength="1" d="M362 203H374"/>
+                                    <text x="380" y="198" class="sch-value" id="hero-out-kwp">6.05 kWp</text>
+                                    <text x="380" y="213" class="sch-label">INSTALLED ARRAY</text>
                                 </g>
-                                <g class="sch-callout" style="--d: 1.38s">
-                                    <path class="sch-leader sch-draw" pathLength="1" d="M362 260H380"/>
-                                    <text x="388" y="255" class="sch-value">11 &times; 550 W</text>
-                                    <text x="388" y="270" class="sch-label">28.8 M&sup2; ARRAY AREA</text>
+                                <g class="sch-callout" style="--d: 1.42s">
+                                    <path class="sch-leader sch-draw" pathLength="1" d="M362 258H374"/>
+                                    <text x="380" y="253" class="sch-value" id="hero-out-modules">11 &times; 550 W</text>
+                                    <text x="380" y="268" class="sch-label" id="hero-out-area">28.8 M&sup2; ARRAY AREA</text>
                                 </g>
-                                <g class="sch-callout" style="--d: 1.48s">
-                                    <path class="sch-leader sch-draw" pathLength="1" d="M44 361H64"/>
-                                    <text x="72" y="358" class="sch-value sch-value-sm">21.2 kWh/day</text>
-                                    <text x="72" y="373" class="sch-label">ESTIMATED OUTPUT</text>
+                                <g class="sch-callout" style="--d: 1.52s">
+                                    <path class="sch-leader sch-draw" pathLength="1" d="M44 350H64"/>
+                                    <text x="72" y="347" class="sch-value sch-value-sm" id="hero-out-output">21.2 kWh/day</text>
+                                    <text x="72" y="362" class="sch-label">ESTIMATED OUTPUT</text>
                                 </g>
 
                                 <!-- Title block -->
                                 <g class="sch-titleblock">
                                     <path d="M8 402H512M330 402V462" class="sch-tb-rule"/>
-                                    <text x="24" y="424" class="sch-tb-title">PV-01 / ARRAY PLAN</text>
-                                    <text x="24" y="445" class="sch-tb-sub">20 kWh/day &middot; 4.5 PSH &middot; 78% PR</text>
+                                    <text x="24" y="424" class="sch-tb-title">ARRAY PLAN / WORKED EXAMPLE</text>
+                                    <text x="24" y="445" class="sch-tb-sub" id="hero-out-assump">20 kWh/day &middot; 4.5 PSH &middot; 78% PR</text>
                                     <text x="346" y="424" class="sch-tb-brand">PVDESK</text>
-                                    <text x="346" y="445" class="sch-tb-sub sch-tb-link">OPEN CALCULATOR &rarr;</text>
+                                    <text x="346" y="445" class="sch-tb-sub">LIVE ESTIMATE</text>
                                 </g>
                             </svg>
-                        </a>
-                        <figcaption class="hero-schematic-caption">
-                            <span>Worked example &middot; 20 kWh/day, 4.5 peak sun hours, 550 W modules.</span>
-                            <a href="pv-sizing-calculator.html">Run your numbers<i class="fas fa-arrow-right ms-1"></i></a>
+                        </div>
+                        <div class="sizer-controls">
+                            <label class="sizer-field" for="hero-energy">
+                                <span class="sizer-field-head">
+                                    <span class="sizer-field-name">Daily energy</span>
+                                    <span class="sizer-value"><output id="hero-energy-out" for="hero-energy">20</output> kWh</span>
+                                </span>
+                                <input type="range" id="hero-energy" min="8" max="24" step="1" value="20" aria-describedby="hero-sizer-hint">
+                            </label>
+                            <label class="sizer-field" for="hero-psh">
+                                <span class="sizer-field-head">
+                                    <span class="sizer-field-name">Peak sun hours</span>
+                                    <span class="sizer-value"><output id="hero-psh-out" for="hero-psh">4.5</output> h</span>
+                                </span>
+                                <input type="range" id="hero-psh" min="3.5" max="6.5" step="0.5" value="4.5" aria-describedby="hero-sizer-hint">
+                            </label>
+                        </div>
+                        <figcaption class="sizer-hint" id="hero-sizer-hint">
+                            Move the controls to resize the worked example.
+                            <a href="pv-sizing-calculator.html">Open the full PV sizing calculator</a>.
                         </figcaption>
+                        <p class="visually-hidden" id="hero-sizer-status" aria-live="polite"></p>
                     </figure>
                 </div>
             </div>
@@ -348,67 +361,87 @@
     </section>
     <!-- Hero End -->
 
+
     <!-- Tools Start -->
-    <section class="section-pad home-tools" aria-labelledby="tools-heading">
+    <section class="section-pad tools-shelf" aria-labelledby="tools-heading">
         <div class="container">
             <div class="row g-5">
                 <div class="col-lg-4">
-                    <div class="home-intro">
-                        <span class="section-eyebrow">Free calculators</span>
-                        <h2 id="tools-heading">Start with the load. End with the array.</h2>
-                        <p class="text-muted-2">Solar sizing is a chain of three questions: how much energy you use
-                            each day, how big an array that needs in your location, and how much storage you need to
-                            keep the lights on after sunset.</p>
-                        <p class="text-muted-2 mb-4">Each tool runs instantly in your browser, shows the formula it
-                            uses and keeps your inputs on your device. No sign-up, nothing uploaded.</p>
+                    <div class="tools-intro">
+                        <h2 id="tools-heading">Start with the load.<br>End with the array.</h2>
+                        <p>Solar sizing is a chain of three questions: how much energy you use each day, how big an
+                            array that needs in your location, and how much storage you need to keep the lights on
+                            after sunset.</p>
+                        <p>Each tool runs instantly in your browser, shows the formula it uses and keeps your inputs
+                            on your device. No sign-up, nothing uploaded.</p>
                         <a href="calculators.html" class="text-link">See how the calculators work<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
                 </div>
                 <div class="col-lg-8">
-                    <ol class="tool-index">
-                        <li>
-                            <a class="tool-row" href="load-calculator.html">
-                                <span class="tool-row-num" aria-hidden="true">01</span>
-                                <span class="tool-row-icon" aria-hidden="true"><i class="fas fa-plug"></i></span>
-                                <span class="tool-row-main">
-                                    <span class="tool-row-kicker">Step one &middot; consumption</span>
-                                    <h3>Solar Load Calculator</h3>
-                                    <p>Add appliances and see connected load, daily and monthly kWh, the solar system
-                                        size you need, panel count and optional battery storage.</p>
-                                    <span class="tool-row-formula">E<sub>day</sub> = &Sigma; (W &times; qty &times; hours) &divide; 1000</span>
-                                </span>
-                                <span class="tool-row-go">Open tool<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="tool-row" href="pv-sizing-calculator.html">
-                                <span class="tool-row-num" aria-hidden="true">02</span>
-                                <span class="tool-row-icon" aria-hidden="true"><i class="fas fa-solar-panel"></i></span>
-                                <span class="tool-row-main">
-                                    <span class="tool-row-kicker">Step two &middot; generation</span>
-                                    <h3>PV Array Sizing Calculator</h3>
-                                    <p>Turn a daily energy target into array kWp, module count, approximate area and
-                                        expected daily, monthly and annual generation using peak sun hours.</p>
-                                    <span class="tool-row-formula">P<sub>array</sub> = E<sub>day</sub> &divide; (PSH &times; PR)</span>
-                                </span>
-                                <span class="tool-row-go">Open tool<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="tool-row" href="battery-calculator.html">
-                                <span class="tool-row-num" aria-hidden="true">03</span>
-                                <span class="tool-row-icon" aria-hidden="true"><i class="fas fa-car-battery"></i></span>
-                                <span class="tool-row-main">
-                                    <span class="tool-row-kicker">Step three &middot; storage</span>
-                                    <h3>Battery Bank Sizing Calculator</h3>
-                                    <p>Size a battery bank from daily energy, autonomy days, depth of discharge and
-                                        efficiency. Get nominal kWh, Ah capacity and a battery count.</p>
-                                    <span class="tool-row-formula">C<sub>bank</sub> = (E<sub>day</sub> &times; days) &divide; (DoD &times; &eta;)</span>
-                                </span>
-                                <span class="tool-row-go">Open tool<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                            </a>
-                        </li>
-                    </ol>
+                    <div class="tool-shelf">
+                        <a class="shelf-item" href="load-calculator.html">
+                            <span class="shelf-art" aria-hidden="true">
+                                <svg viewBox="0 0 96 96" focusable="false">
+                                    <rect x="0.5" y="0.5" width="95" height="95" class="art-frame"/>
+                                    <path d="M16 72h64" class="art-axis"/>
+                                    <rect x="24" y="42" width="12" height="30" class="art-bar"/>
+                                    <rect x="42" y="24" width="12" height="48" class="art-bar art-sun"/>
+                                    <rect x="60" y="34" width="12" height="38" class="art-bar"/>
+                                    <path d="M16 16h24M16 16v8" class="art-axis"/>
+                                </svg>
+                            </span>
+                            <span class="shelf-body">
+                                <h3>Solar Load Calculator</h3>
+                                <p>Add appliances and see connected load, daily and monthly kWh, the solar system size
+                                    you need, panel count and optional battery storage.</p>
+                                <span class="shelf-formula">E<sub>day</sub> = &Sigma; (W &times; qty &times; hours) &divide; 1000</span>
+                            </span>
+                            <span class="shelf-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                        </a>
+                        <a class="shelf-item" href="pv-sizing-calculator.html">
+                            <span class="shelf-art" aria-hidden="true">
+                                <svg viewBox="0 0 96 96" focusable="false">
+                                    <rect x="0.5" y="0.5" width="95" height="95" class="art-frame"/>
+                                    <circle cx="68" cy="25" r="8" class="art-sun"/>
+                                    <path d="M68 8v4M68 38v4M51 25h4M81 25h4M56 13l3 3M77 34l3 3M80 13l-3 3M59 34l-3 3" class="art-axis"/>
+                                    <rect x="14" y="48" width="20" height="15" class="art-cell"/>
+                                    <rect x="38" y="48" width="20" height="15" class="art-cell"/>
+                                    <rect x="62" y="48" width="20" height="15" class="art-cell"/>
+                                    <rect x="14" y="67" width="20" height="15" class="art-cell art-fill"/>
+                                    <rect x="38" y="67" width="20" height="15" class="art-cell art-fill"/>
+                                    <rect x="62" y="67" width="20" height="15" class="art-cell"/>
+                                </svg>
+                            </span>
+                            <span class="shelf-body">
+                                <h3>PV Array Sizing Calculator</h3>
+                                <p>Turn a daily energy target into array kWp, module count, approximate area and expected
+                                    daily, monthly and annual generation using peak sun hours.</p>
+                                <span class="shelf-formula">P<sub>array</sub> = E<sub>day</sub> &divide; (PSH &times; PR)</span>
+                            </span>
+                            <span class="shelf-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                        </a>
+                        <a class="shelf-item" href="battery-calculator.html">
+                            <span class="shelf-art" aria-hidden="true">
+                                <svg viewBox="0 0 96 96" focusable="false">
+                                    <rect x="0.5" y="0.5" width="95" height="95" class="art-frame"/>
+                                    <rect x="24" y="16" width="48" height="18" class="art-cell"/>
+                                    <path d="M31 25h18" class="art-charge"/>
+                                    <rect x="24" y="39" width="48" height="18" class="art-cell"/>
+                                    <path d="M31 48h30" class="art-charge"/>
+                                    <rect x="24" y="62" width="48" height="18" class="art-cell art-fill"/>
+                                    <path d="M31 71h24" class="art-charge art-charge-ink"/>
+                                    <path d="M72 16v64" class="art-axis"/>
+                                </svg>
+                            </span>
+                            <span class="shelf-body">
+                                <h3>Battery Bank Sizing Calculator</h3>
+                                <p>Size a battery bank from daily energy, autonomy days, depth of discharge and
+                                    efficiency. Get nominal kWh, Ah capacity and a battery count.</p>
+                                <span class="shelf-formula">C<sub>bank</sub> = (E<sub>day</sub> &times; days) &divide; (DoD &times; &eta;)</span>
+                            </span>
+                            <span class="shelf-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -416,62 +449,42 @@
     <!-- Tools End -->
 
 
-    <!-- Capabilities Start -->
-    <section class="band-ink section-pad-sm" aria-labelledby="capabilities-heading">
+    <!-- Statement Start -->
+    <section class="statement-band" aria-labelledby="statement-heading">
+        <div class="statement-art" aria-hidden="true">
+            <svg viewBox="0 0 520 520" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1.3">
+                    <circle cx="386" cy="176" r="172"/>
+                    <circle cx="386" cy="176" r="118"/>
+                    <circle cx="386" cy="176" r="32"/>
+                    <path d="M386-10v58M386 362v-58M200 176h-54M626 176h-54M255 45l40 40M517 307l-40-40M255 307l40-40M517 45l-40 40"/>
+                    <path d="M44 430h432M44 430l150-90M476 430l-150-90" stroke-dasharray="3 8"/>
+                </g>
+            </svg>
+        </div>
         <div class="container">
-            <div class="band-head">
-                <div>
-                    <span class="section-eyebrow section-eyebrow-light">What you will find</span>
-                    <h2 id="capabilities-heading">Engineering-first content, without the fluff</h2>
-                </div>
-                <p>PVDesk focuses on the decisions that make a solar system work: sizing, voltage, current,
-                    structure, shading and maintenance. Clear formulas, worked examples, no jargon walls.</p>
+            <div class="statement-grid">
+                <h2 id="statement-heading">Every calculator shows its formula. Every guide shows the numbers.</h2>
+                <p>PVDesk is built around the decisions that make a solar system work: sizing, voltage, current,
+                    structure, shading and maintenance. No jargon walls, no invented figures, no sales pitch.</p>
             </div>
-            <div class="capability-grid">
-                <a class="capability" href="solar-design-basics.html">
-                    <span class="capability-icon" aria-hidden="true"><i class="fas fa-drafting-compass"></i></span>
-                    <h3>Solar design</h3>
-                    <p>Step-by-step system design: load assessment, array sizing, inverter and string selection,
-                        cable sizing, tilt and inter-row spacing.</p>
-                    <span class="capability-more">Start with design<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                </a>
-                <a class="capability" href="solar-mounting-structures-guide.html">
-                    <span class="capability-icon" aria-hidden="true"><i class="fas fa-border-all"></i></span>
-                    <h3>Mounting structures</h3>
-                    <p>Roof rails, ballasted flat-roof, ground-mount and elevated structures, material selection,
-                        wind uplift and waterproofing.</p>
-                    <span class="capability-more">Explore structures<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                </a>
-                <a class="capability" href="calculators.html">
-                    <span class="capability-icon" aria-hidden="true"><i class="fas fa-calculator"></i></span>
-                    <h3>Working calculators</h3>
-                    <p>Three free tools that show the formulas, the assumptions and a shareable summary you can take
-                        to an installer or engineer.</p>
-                    <span class="capability-more">Use the tools<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                </a>
-                <a class="capability" href="about.html">
-                    <span class="capability-icon" aria-hidden="true"><i class="fas fa-user-graduate"></i></span>
-                    <h3>For learning &amp; work</h3>
-                    <p>Written for homeowners and students as much as for working engineers, installers and EPC
-                        teams. Built to be checked, quoted and learned from.</p>
-                    <span class="capability-more">About PVDesk<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                </a>
+            <div class="statement-links" aria-label="What you will find on PVDesk">
+                <a href="solar-design-basics.html">Solar design</a>
+                <a href="solar-mounting-structures-guide.html">Mounting structures</a>
+                <a href="calculators.html">Working calculators</a>
+                <a href="about.html">Learning &amp; work</a>
             </div>
-            <p class="band-foot">New to the vocabulary? <a href="solar-glossary.html">Use the solar glossary</a> for plain-English definitions of 50 PV terms.</p>
         </div>
     </section>
-    <!-- Capabilities End -->
+    <!-- Statement End -->
 
 
     <!-- Guides Start -->
-    <section class="section-pad bg-surface" aria-labelledby="guides-heading">
+    <section class="section-pad bg-surface guides-home" aria-labelledby="guides-heading">
         <div class="container">
-            <div class="section-head">
-                <div>
-                    <span class="section-eyebrow">Featured guides</span>
-                    <h2 id="guides-heading">Learn the design and structure fundamentals</h2>
-                </div>
-                <div class="section-head-aside">
+            <div class="home-head">
+                <h2 id="guides-heading">Learn the design and structure fundamentals</h2>
+                <div class="home-head-side">
                     <p>Original, practical guides with formulas, tables and worked examples you can apply on a real
                         project.</p>
                     <a href="design-guides.html" class="btn btn-outline-ink">All design guides<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
@@ -481,58 +494,59 @@
                 <div class="col-lg-7">
                     <article class="feature-guide">
                         <a href="solar-design-basics.html" class="feature-guide-media">
-                            <img decoding="async" src="img/img-600x400-1.jpg" alt="Rooftop solar array used to illustrate PV system design steps" loading="lazy" width="600" height="400">
-                            <span class="guide-tag">Solar Design</span>
+                            <img src="img/img-600x400-1.jpg" alt="Rooftop solar array used to illustrate PV system design steps" loading="lazy" width="600" height="400">
                         </a>
                         <div class="feature-guide-body">
-                            <span class="guide-kicker">Start here &middot; foundation guide</span>
                             <h3><a href="solar-design-basics.html">How to Design a Grid-Tied Solar PV System: Step by Step</a></h3>
                             <p>From energy consumption to array size, inverter selection, string layout and production
-                                estimate &mdash; with a worked example you can follow from load to generation.</p>
-                            <a class="guide-more" href="solar-design-basics.html">Read the guide<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                estimate, with a worked example you can follow from load to generation.</p>
+                            <div class="feature-guide-foot">
+                                <span class="plain-meta">Solar Design / Foundation guide</span>
+                                <a class="guide-more" href="solar-design-basics.html">Read the guide<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                            </div>
                         </div>
                     </article>
                 </div>
                 <div class="col-lg-5">
                     <div class="guide-list">
                         <a class="guide-list-row" href="solar-mounting-structures-guide.html">
-                            <span class="guide-list-thumb"><img decoding="async" src="img/img-600x400-4.jpg" alt="Solar panels mounted on a rooftop structure" loading="lazy" width="600" height="400"></span>
+                            <span class="guide-list-thumb"><img src="img/img-600x400-4.jpg" alt="Solar panels mounted on a rooftop structure" loading="lazy" width="600" height="400"></span>
                             <span class="guide-list-copy">
-                                <span class="guide-tag">Structures</span>
                                 <h3>Solar Mounting Structures: Types, Materials and Design</h3>
                                 <p>Roof rail, ballasted, ground-mount and elevated systems, plus corrosion and waterproofing.</p>
+                                <span class="plain-meta">Structures</span>
                             </span>
                         </a>
                         <a class="guide-list-row" href="solar-string-sizing-guide.html">
-                            <span class="guide-list-thumb"><img decoding="async" src="img/img-600x400-2.jpg" alt="Solar modules and inverter wiring in a PV string" loading="lazy" width="600" height="400"></span>
+                            <span class="guide-list-thumb"><img src="img/img-600x400-2.jpg" alt="Solar modules and inverter wiring in a PV string" loading="lazy" width="600" height="400"></span>
                             <span class="guide-list-copy">
-                                <span class="guide-tag">Solar Design</span>
                                 <h3>Solar String Sizing: Voltage Window and MPPT Limits</h3>
                                 <p>Cold-weather Voc checks, temperature coefficients, MPPT windows and parallel string limits.</p>
+                                <span class="plain-meta">Solar Design</span>
                             </span>
                         </a>
                         <a class="guide-list-row" href="solar-tilt-angle-guide.html">
-                            <span class="guide-list-thumb"><img decoding="async" src="img/img-600x400-3.jpg" alt="Tilted solar panel array facing the sun" loading="lazy" width="600" height="400"></span>
+                            <span class="guide-list-thumb"><img src="img/img-600x400-3.jpg" alt="Tilted solar panel array facing the sun" loading="lazy" width="600" height="400"></span>
                             <span class="guide-list-copy">
-                                <span class="guide-tag">Solar Design</span>
                                 <h3>Optimum Solar Panel Tilt Angle and Azimuth</h3>
                                 <p>Latitude rules, seasonal trade-offs, roof pitch, azimuth and inter-row spacing.</p>
+                                <span class="plain-meta">Solar Design</span>
                             </span>
                         </a>
                         <a class="guide-list-row" href="solar-cable-sizing-guide.html">
-                            <span class="guide-list-thumb"><img decoding="async" src="img/img-600x400-5.jpg" alt="Cabling and electrical work on a solar installation" loading="lazy" width="600" height="400"></span>
+                            <span class="guide-list-thumb"><img src="img/img-600x400-5.jpg" alt="Cabling and electrical work on a solar installation" loading="lazy" width="600" height="400"></span>
                             <span class="guide-list-copy">
-                                <span class="guide-tag">Solar Design</span>
                                 <h3>Solar Cable Sizing: Current, Voltage Drop and Protection</h3>
                                 <p>DC and AC cable selection using current capacity, the 1.25 safety factor and voltage drop.</p>
+                                <span class="plain-meta">Solar Design</span>
                             </span>
                         </a>
                         <a class="guide-list-row" href="wind-load-solar-mounting.html">
-                            <span class="guide-list-thumb"><img decoding="async" src="img/img-600x400-6.jpg" alt="Large solar installation exposed to wind loads" loading="lazy" width="600" height="400"></span>
+                            <span class="guide-list-thumb"><img src="img/img-600x400-6.jpg" alt="Large solar installation exposed to wind loads" loading="lazy" width="600" height="400"></span>
                             <span class="guide-list-copy">
-                                <span class="guide-tag">Structures</span>
                                 <h3>Wind Load on Solar Mounting Structures</h3>
                                 <p>Wind pressure, roof zones and uplift, with a ballast check example and common mistakes.</p>
+                                <span class="plain-meta">Structures</span>
                             </span>
                         </a>
                     </div>
@@ -545,37 +559,38 @@
 
 
     <!-- Blog Start -->
-    <section class="section-pad home-blog" aria-labelledby="blog-heading">
+    <section class="section-pad field-notes" aria-labelledby="blog-heading">
         <div class="container">
-            <div class="section-head">
-                <div>
-                    <span class="section-eyebrow">From the PVDesk Blog</span>
-                    <h2 id="blog-heading">Focused answers to real solar engineering questions</h2>
-                </div>
-                <div class="section-head-aside">
-                    <p>50 practical articles on design, structures, storage, protection, planning and
-                        troubleshooting &mdash; each built around one clear decision with the numbers behind it.</p>
-                    <a href="blog.html" class="btn btn-outline-ink">View all articles<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
-                </div>
+            <div class="notes-head">
+                <h2 id="blog-heading">Field notes from the solar desk</h2>
+                <a href="blog.html" class="text-link">Browse all 50 articles<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             </div>
-            <div class="home-notes">
+            <p class="notes-intro">50 practical articles on design, structures, storage, protection,
+                planning and troubleshooting. Each one is built around a single decision, with the numbers behind it.</p>
+            <div class="field-notes-grid">
                 <a class="home-note" href="solar-panel-degradation-rate-guide.html">
-                    <span class="home-note-meta"><span class="home-note-cat">Design &amp; Sizing</span><span>7 min read</span></span>
                     <h3>Solar Panel Degradation Rate: What 0.5% per Year Means</h3>
                     <p>How solar panel degradation works, typical annual rates, linear vs compounded loss, and how to model 25 years of output in your design and payback calculations.</p>
-                    <span class="home-note-more">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    <span class="home-note-foot">
+                        <span class="home-note-meta">Design &amp; Sizing / 7 min read</span>
+                        <span class="home-note-more">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </span>
                 </a>
                 <a class="home-note" href="rooftop-solar-rail-sizing.html">
-                    <span class="home-note-meta"><span class="home-note-cat">Structures &amp; Mounting</span><span>8 min read</span></span>
                     <h3>Rooftop Solar Rail Sizing: Span, Loads and Deflection</h3>
                     <p>Size rooftop mounting rails properly: load path, wind and snow combinations, span limits, a worked bending and deflection check, and clamp placement rules.</p>
-                    <span class="home-note-more">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    <span class="home-note-foot">
+                        <span class="home-note-meta">Structures &amp; Mounting / 8 min read</span>
+                        <span class="home-note-more">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </span>
                 </a>
                 <a class="home-note" href="solar-hot-spot-diagnosis.html">
-                    <span class="home-note-meta"><span class="home-note-cat">Maintenance &amp; Troubleshooting</span><span>8 min read</span></span>
                     <h3>Solar Hot Spots: Causes, Thermal Imaging and Prevention</h3>
                     <p>Hot spots form from shading, cracked cells and failed bypass diodes. Learn how thermal imaging and I-V tracing separate a fault from normal warmth.</p>
-                    <span class="home-note-more">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    <span class="home-note-foot">
+                        <span class="home-note-meta">Maintenance &amp; Troubleshooting / 8 min read</span>
+                        <span class="home-note-more">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </span>
                 </a>
             </div>
         </div>
@@ -586,17 +601,17 @@
     <!-- Audience Start -->
     <section class="section-pad bg-surface audience-section" aria-labelledby="audience-heading">
         <div class="container">
-            <div class="row g-0 audience-grid">
+            <div class="audience-grid row g-0">
                 <div class="col-lg-5">
                     <div class="audience-photo">
-                        <img decoding="async" src="img/about.jpg" alt="Technicians installing solar panels on a rooftop" loading="lazy" width="1000" height="1000">
-                        <span class="audience-photo-note">Fieldwork &middot; rooftop array</span>
+                        <img src="img/about.jpg" alt="Technicians installing solar panels on a rooftop" loading="lazy" width="1000" height="1000">
                     </div>
                 </div>
                 <div class="col-lg-7">
                     <div class="audience-content">
-                        <span class="section-eyebrow">Who PVDesk is for</span>
                         <h2 id="audience-heading">One desk for the whole solar project team</h2>
+                        <p class="audience-lead">From the first bill check to the final roof fix, PVDesk speaks to
+                            everyone who has to make the numbers work.</p>
                         <div class="audience-list">
                             <a href="load-calculator.html" class="audience-row">
                                 <span class="audience-icon" aria-hidden="true"><i class="fas fa-home"></i></span>
@@ -651,14 +666,11 @@
             </g>
         </svg>
         <div class="container">
-            <div class="cta-sun-inner">
-                <div class="cta-sun-copy">
-                    <span class="cta-label"><i class="fas fa-drafting-compass" aria-hidden="true"></i>Work with PVDesk</span>
-                    <h2 id="cta-heading">Need a second pair of eyes on a solar design?</h2>
-                    <p>PVDesk works with a network of experienced solar designers and installers. Send your load list,
-                        roof details or calculator summary and we will connect you with the right help &mdash; from a
-                        quick sizing check to a full design package.</p>
-                </div>
+            <h2 id="cta-heading">Need a second pair of eyes on a solar design?</h2>
+            <div class="cta-sun-row">
+                <p>PVDesk works with a network of experienced solar designers and installers. Send your load list,
+                    roof details or calculator summary and we will connect you with the right help, from a quick
+                    sizing check to a full design package.</p>
                 <div class="cta-sun-actions">
                     <a href="work-with-us.html" class="btn btn-ink">Work With Us<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
                     <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20design." target="_blank" rel="noopener" class="btn btn-outline-ink"><i class="fab fa-whatsapp me-2" aria-hidden="true"></i>WhatsApp 0317 1084016</a>
@@ -674,11 +686,10 @@
         <div class="container">
             <div class="row g-5">
                 <div class="col-lg-4">
-                    <span class="section-eyebrow">FAQ</span>
-                    <h2 id="faq-heading" class="mt-3 mb-3">Common questions</h2>
+                    <h2 id="faq-heading" class="faq-heading mb-3">Common questions</h2>
                     <p class="text-muted-2 mb-4">If your question is not covered here, send it over on WhatsApp or
                         use the contact page.</p>
-                    <a href="contact.html" class="btn btn-primary py-3 px-4">Ask a Question<i class="fas fa-arrow-right ms-3"></i></a>
+                    <a href="contact.html" class="btn btn-primary py-3 px-4">Ask a question<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
                 </div>
                 <div class="col-lg-8">
                     <div class="accordion faq-accordion" id="homeFaq">
@@ -770,7 +781,7 @@
                     </a>
                     <p class="footer-statement">Solar design, structures and calculators.</p>
                     <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
-                        installers, students and EPC teams &mdash; worldwide.</p>
+                        installers, students and EPC teams, worldwide.</p>
                     <ul class="footer-contact">
                         <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
                         <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>

@@ -364,12 +364,11 @@ def card_html(post: dict) -> str:
                             <img src="{post['image']}" alt="{html.escape(post['image_alt'], quote=True)}" loading="lazy" decoding="async" width="600" height="400">
                         </a>
                         <div class="guide-card-body">
-                            <span class="guide-tag">{html.escape(post['category_label'])}</span>
                             <h3><a href="{post['slug']}.html">{html.escape(post['title'])}</a></h3>
                             <p>{html.escape(post['description'])}</p>
                             <div class="blog-card-foot">
-                                <span class="blog-read-time"><i class="far fa-clock me-1"></i>{post['read_time']} min read</span>
-                                <a class="guide-more" href="{post['slug']}.html">Read article<i class="fas fa-arrow-right ms-2"></i></a>
+                                <span class="blog-read-time">{html.escape(post['category_label'])} / {post['read_time']} min read</span>
+                                <a class="guide-more" href="{post['slug']}.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                             </div>
                         </div>
                     </article>
@@ -408,12 +407,14 @@ HOME_FEATURED = (
 
 
 def note_html(post: dict) -> str:
-    """Compact editorial teaser used on the homepage and related-reading bands."""
+    """Editorial article teaser used on the homepage and related-reading bands."""
     return f"""                <a class="home-note" href="{post['slug']}.html">
-                    <span class="home-note-meta"><span class="home-note-cat">{html.escape(post['category_label'])}</span><span>{post['read_time']} min read</span></span>
                     <h3>{html.escape(post['title'])}</h3>
                     <p>{html.escape(post['description'])}</p>
-                    <span class="home-note-more">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    <span class="home-note-foot">
+                        <span class="home-note-meta">{html.escape(post['category_label'])} / {post['read_time']} min read</span>
+                        <span class="home-note-more">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </span>
                 </a>"""
 
 
