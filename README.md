@@ -255,7 +255,8 @@ written scope from `contact/index.html` or WhatsApp.
   `<head>` of `src/build.py` (marked with a placeholder comment) and paste the
   exact `ads.txt` line from the AdSense account into `ads.txt`. Never invent a
   publisher ID.
-- **Contact details** — phone `+92 317 1084016`, WhatsApp `+92 348 5768439`, LinkedIn `https://www.linkedin.com/in/the-mohammad-owais/`, email `hello@pvdesk.website`
+- **PVDesk contact details** — phone / WhatsApp `+92 317 1084016`, email `hello@pvdesk.website`.
+- **Site developer** — Owais Khawaja, LinkedIn `https://www.linkedin.com/in/the-mohammad-owais/`, WhatsApp `+92 348 5768439` (for anyone wanting a similar website built).
   (referenced in `assets/js/calculator.js`, `assets/js/pv-sizing.js`, `assets/js/battery-sizing.js`,
   `assets/js/enquiry-form.js`, page fragments and `src/build.py`).
 

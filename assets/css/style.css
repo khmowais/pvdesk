@@ -3470,8 +3470,17 @@ img { max-width: 100%; }
     font-size: .87rem;
 }
 
-.footer-contact li { display: flex; align-items: center; gap: .65rem; }
-.footer-contact i { width: 1rem; text-align: center; color: var(--accent); font-size: .82rem; }
+.footer-contact li { display: flex; align-items: flex-start; gap: .65rem; }
+.footer-contact i { width: 1rem; flex: 0 0 1rem; margin-top: .22rem; text-align: center; color: var(--accent); font-size: .82rem; }
+.footer-contact li > span { line-height: 1.55; }
+.footer-contact li > span a {
+    color: #FFFFFF;
+    text-decoration: underline;
+    text-decoration-color: rgba(231, 165, 40, .65);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+.footer-contact li > span a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
 .footer a { color: rgba(255, 255, 255, .68); text-decoration: none; }
 .footer a:hover { color: var(--accent); }

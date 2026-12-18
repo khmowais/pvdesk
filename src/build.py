@@ -31,8 +31,10 @@ LINKEDIN = "https://www.linkedin.com/in/the-mohammad-owais/"
 TAGLINE = "Solar design, structures and calculators"
 PHONE_DISPLAY = "0317 1084016"
 PHONE_TEL = "+923171084016"
-WHATSAPP = "923485768439"
-WHATSAPP_DISPLAY = "+92 348 5768439"
+WHATSAPP = "923171084016"
+WHATSAPP_DISPLAY = "+92 317 1084016"
+DEVELOPER_WHATSAPP = "923485768439"
+DEVELOPER_WHATSAPP_DISPLAY = "+92 348 5768439"
 EMAIL = "hello@pvdesk.website"
 LASTMOD = "2026-12-18"
 DEFAULT_OG = "assets/img/og/default.png"
@@ -787,8 +789,8 @@ def footer() -> str:
                     <ul class="footer-contact">
                         <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
                         <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{WHATSAPP_DISPLAY}</a></li>
-                        <li><i class="fab fa-linkedin-in" aria-hidden="true"></i><a href="{LINKEDIN}" target="_blank" rel="noopener">Mohammad Owais on LinkedIn</a></li>
                         <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+                        <li><i class="fas fa-code" aria-hidden="true"></i><span>Site developer: <a href="{LINKEDIN}" target="_blank" rel="noopener">Owais Khawaja</a> &middot; <a href="https://wa.me/{DEVELOPER_WHATSAPP}" target="_blank" rel="noopener">WhatsApp {DEVELOPER_WHATSAPP_DISPLAY}</a></span></li>
                     </ul>
                 </div>
                 <nav class="footer-index" aria-label="PVDesk site index">
@@ -1425,8 +1427,8 @@ def build_llms_txt(posts: list[dict]) -> str:
         "- Site: https://pvdesk.website",
         "- Language: English",
         "- Audience: homeowners, solar engineers, installers, students, EPC teams; worldwide",
-        "- Contact: hello@pvdesk.website | Phone +92 317 1084016 | WhatsApp +92 348 5768439",
-        "- Builder: Owais Khawaja (https://www.linkedin.com/in/the-mohammad-owais/)",
+        "- Contact: hello@pvdesk.website | Phone / WhatsApp +92 317 1084016",
+        "- Builder and site developer: Owais Khawaja | LinkedIn https://www.linkedin.com/in/the-mohammad-owais/ | WhatsApp +92 348 5768439",
         "- Editorial standards and corrections: https://pvdesk.website/about/#editorial-standards",
         "- Calculators are planning and study tools, not a substitute for a site-specific design by a qualified engineer.",
         "",
