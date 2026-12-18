@@ -22,32 +22,40 @@ browser and remove anything that does not serve the brief.
 ## Direction
 
 A **solar field manual / drafting studio**, not a SaaS landing page and not a
-broadsheet. It pairs deep blueprint ink and chalk paper with sun-yellow marking
-tape, technical schematics and editorial typography. The single memorable moment
-is the hero: a roof-plan worked example that draws itself in, then hands the
-visitor a calculator link with the same numbers.
+broadsheet. It pairs deep pine ink and warm chalk paper with sunlit ochre
+marking tape, copper accents, technical schematics and editorial typography. The
+single memorable moment is the hero: a roof-plan worked example that draws itself
+in, then hands the visitor a calculator link with the same numbers. The brand mark
+is a rounded pine tile with a tilted PV module, amber sun and warm horizon line;
+the same mark carries the favicon and social cards. Designed and built by Owais
+Khawaja.
 
 ## Tokens
 
 | Role | Token | Value |
 | --- | --- | --- |
-| Deep blueprint | `--ink` | `#061A33` |
-| Raised navy / links | `--ink-2` | `#0C2A52` |
-| Blueprint blue | `--ink-3` | `#17406F` |
-| Sun accent | `--accent` | `#F5C400` |
-| Accent hover | `--accent-strong` | `#FFD43B` |
-| Chalk page | `--bg` | `#F5F4EF` |
-| Soft band | `--bg-soft` | `#ECEBE3` |
-| Surface | `--surface` | `#FFFFFF` |
-| Body text | `--text` | `#0D1E32` |
-| Muted text | `--muted` | `#526176` |
-| Hairline | `--line` | `#D5D7CE` |
-| Strong hairline | `--line-strong` | `#B8BDB0` |
-| Success / warning | `--success` / `--danger` | `#1C7A52` / `#B42318` |
-| WhatsApp | `--wa` | `#128C4B` |
+| Deep pine ink | `--ink` | `#10251D` |
+| Raised pine / links | `--ink-2` | `#1B3B31` |
+| Pine mid / schematic | `--ink-3` | `#2E5A4A` |
+| Sage drawing line | `--blueprint` | `#739B89` |
+| Sun ochre accent | `--accent` | `#E7A528` |
+| Accent hover | `--accent-strong` | `#F4BA45` |
+| Accent soft | `--accent-soft` | `#F6E3B8` |
+| Spruce statement band | `--spruce` | `#1E4035` |
+| Copper secondary | `--flame` | `#C65E35` |
+| Warm chalk page | `--bg` | `#F2F1EA` |
+| Soft stone band | `--bg-soft` | `#E8E7DE` |
+| Warm surface | `--surface` | `#FCFBF7` |
+| Body text | `--text` | `#17231E` |
+| Muted text | `--muted` | `#526058` |
+| Hairline | `--line` | `#D5D3C8` |
+| Strong hairline | `--line-strong` | `#B4B1A2` |
+| Success / warning | `--success` / `--danger` | `#1E7A53` / `#B03A2B` |
+| WhatsApp | `--wa` | `#167D50` |
 
 Accent usage is intentionally narrow: primary CTA, active nav underline, hero
-emphasis, eyebrow ticks, formula accents and one full yellow CTA band per home page.
+emphasis, drawing highlights and one full ochre CTA band per home page. Copper is
+reserved for small interaction accents and schematic details.
 
 ## Typography
 
@@ -80,11 +88,10 @@ The homepage runs through nine distinct structures so no two neighbours repeat:
    workbench on the right (`Load`, `PV array`, `Battery bank`). Each panel has its
    own illustration, formula and direct calculator link; only one panel is shown at
    a time, so there is no repeated card row.
-3. **Cobalt statement band** — full-bleed blue poster block with a sun-path line
-   drawing and a single row of underlined text links to the four content pillars.
+3. **Spruce statement band** — full-bleed deep-spruce poster block with a sun and tilted-array line drawing that drifts gradually, and a single row of underlined text links to the four content pillars.
 4. **Featured guides** — white section: one large feature guide beside a distinct
    secondary pick and an inline library sentence for the remaining six guides.
-5. **Services band** — navy grid band with a short editorial heading, one sentence
+5. **Services band** — deep pine grid band with a faint tilted-array drawing, a short editorial heading, one sentence
    on independent design reviews and maintenance visits, and a single row of
    underlined service links (panel washing, inverter cleaning, MC4 replacement,
    fault diagnosis, annual maintenance, design review). No service cards.
@@ -93,19 +100,22 @@ The homepage runs through nine distinct structures so no two neighbours repeat:
    a hairline.
 7. **Audience** — bordered split panel: rooftop photograph with an inset hairline
    frame on the left, four audience rows on the right.
-8. **CTA band** — full yellow poster section with a sun-path drawing, oversized
+8. **CTA band** — full ochre poster section with a sun-and-array drawing, oversized
    heading, copy below and ink buttons.
-9. **FAQ + footer** — quiet two-column accordion, then a navy footer with a yellow
-   top rule, brand/contact block and a single multi-column site index (not
-   repeated link-card columns).
+9. **FAQ + footer** — quiet two-column accordion with a faint tilt-geometry drawing, then a deep-pine footer with an ochre top rule, brand/contact block and a single multi-column site index (not repeated link-card columns).
 
-Interior pages share a compact navy **page header** with a blueprint schematic
-(`assets/img/header-*.svg`) anchored right, breadcrumbs in mono, a yellow baseline and a
+Interior pages share a compact deep-pine **page header** with a pine-and-ochre schematic
+(`assets/img/header-*.svg`) anchored right, breadcrumbs in mono, an ochre baseline and a
 left-weighted gradient so the artwork never competes with the title. Guide and
 blog pages use an 8/4 article + sticky sidebar layout.
 
 Spacing uses a 4/8/16/24/32/48/64/96 rhythm; section padding is
 `clamp(4rem, 6.5vw, 6.25rem)`.
+
+Quiet solar line drawings sit behind the hero, tools shelf, statement band, guides
+header, services band, field notes, CTA band and FAQ empty space. They are aria-hidden
+inline SVG at low opacity, use slow dash-drift or sun-ray rotation only, and stop
+completely for reduced-motion users.
 
 ### Anti-template rules (enforced)
 
@@ -114,8 +124,8 @@ current taste-library references:
 
 - No coloured single-side border stripes (top/left accent bars). Emphasis comes
   from full borders, background tone, display type and inset shadow where needed.
-- No radial-gradient glow or halo blobs. Backgrounds are flat ink, cobalt, yellow
-  or chalk with linear drafting grids.
+- No radial-gradient glow or halo blobs. Backgrounds are flat pine, spruce, ochre
+  or warm chalk paper with linear drafting grids and quiet line-art schematics.
 - No grids of three or more identical cards. Every section uses a different
   structure (tabs, asymmetric notes, split image panel, inline link sentence).
 - No tiny tracked eyebrow labels above headings and no numbered step markers.
@@ -146,12 +156,12 @@ current taste-library references:
   service sidebar, scope, preparation checklist and quote links instead of a
   separate card template.
 - **Calculators:** `.calc-panel` with a 3px inset ink top rule, `.calc-table`,
-  `.calc-result` tiles (navy / ink-blue / yellow for the primary result), forms
-  with 2px radius and yellow focus ring.
+  `.calc-result` tiles (pine / raised pine / ochre for the primary result), forms
+  with 2px radius and ochre focus ring.
 - **Glossary:** `.glossary-jump` mono letter buttons, `.glossary-group`,
   two-column `.glossary-grid`, `.glossary-term` with hairline rules and related
-  reading link, `.glossary-cta` navy band.
-- **Footer & floating controls:** semantic `<footer>`, yellow top rule drawn as a
+  reading link, `.glossary-cta` pine band.
+- **Footer & floating controls:** semantic `<footer>`, ochre top rule drawn as a
   pseudo-element, brand/contact block plus one multi-column `.footer-all-links`
   directory (no repeated link-card columns), mobile action bar, WhatsApp float,
   square back-to-top, dismissible cookie notice above the mobile bar.
@@ -167,7 +177,7 @@ current taste-library references:
 - Micro-interactions: 180–250ms hover/focus feedback on buttons, rows and links;
   arrow nudges; FAQ plus/minus swap; tab underline slide; image scale on guide
   hover; sizer readouts update live with tabular numerals.
-- Reading progress: a 3px yellow bar on article pages, driven by
+- Reading progress: a 3px ochre bar on article pages, driven by
   `requestAnimationFrame` with `transform: scaleX()`.
 - `html { scroll-behavior: smooth }` is disabled for reduced-motion users.
 
@@ -184,9 +194,9 @@ current taste-library references:
 
 - Every page has a skip link, a single `<main id="main-content">`, one `<h1>`,
   semantic landmarks and a logical heading order.
-- `:focus-visible` outlines use ink on light surfaces and yellow on dark; all
+- `:focus-visible` outlines use ink on light surfaces and ochre on dark; all
   interactive elements are keyboard reachable.
-- Text contrast targets WCAG 2.2 AA (body ink on chalk, muted text, yellow on ink).
+- Text contrast targets WCAG 2.2 AA (body ink on chalk, muted text, ochre on pine).
 - Images have alt text (empty for decorative), width/height attributes and lazy
   loading below the fold.
 - Fonts are self-hosted; legacy animation/icon libraries are reduced to Font
@@ -221,7 +231,7 @@ the repository root and section folders for GitHub Pages branch-root deployment.
 - [ ] Hero headline fits cleanly at 360, 390, 768, 1200 and 1600px; schematic text
       never clips its frame.
 - [ ] Alternating section rhythm preserved; no repeated three-card row.
-- [ ] Accent yellow limited to actions, active state, emphasis and the CTA band.
+- [ ] Accent ochre limited to actions, active state, emphasis and the CTA band.
 - [ ] All body text ≥ 4.5:1 contrast; focus rings visible on every control.
 - [ ] Mobile menu scrolls on short screens; action bar does not cover content;
       cookie notice sits above the bar.

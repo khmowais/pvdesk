@@ -1,48 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none" role="img" aria-label="Blueprint diagram of a solar sizing calculator and power flow">
-  <g stroke="#F5C400" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#E7A528" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M40 60V30h30M730 30h30v30M770 460v30h-30M70 490H40v-30" opacity=".9"/>
-    <g transform="translate(250 114)" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.4">
-      <rect width="300" height="300" rx="2" fill="#061A33" fill-opacity=".5"/>
-      <rect x="28" y="28" width="244" height="80" fill="#0C2A52" stroke="#F5C400"/>
-      <rect x="46" y="52" width="94" height="10" stroke="none" fill="#F5C400" opacity=".85"/>
-      <rect x="46" y="76" width="144" height="8" stroke="none" fill="#FFFFFF" opacity=".28"/>
-      <path d="M232 68h20M242 58v20" stroke="#F5C400"/>
-      <g stroke="#FFFFFF" stroke-opacity=".45">
+    <g transform="translate(250 114)" stroke="#FCFAF4" stroke-opacity=".55" stroke-width="1.4">
+      <rect width="300" height="300" rx="2" fill="#10251D" fill-opacity=".5"/>
+      <rect x="28" y="28" width="244" height="80" fill="#1B3B31" stroke="#E7A528"/>
+      <rect x="46" y="52" width="94" height="10" stroke="none" fill="#E7A528" opacity=".85"/>
+      <rect x="46" y="76" width="144" height="8" stroke="none" fill="#FCFAF4" opacity=".28"/>
+      <path d="M232 68h20M242 58v20" stroke="#E7A528"/>
+      <g stroke="#FCFAF4" stroke-opacity=".45">
         <rect x="28" y="134" width="52" height="38"/><rect x="92" y="134" width="52" height="38"/><rect x="156" y="134" width="52" height="38"/><rect x="220" y="134" width="52" height="38"/>
         <rect x="28" y="184" width="52" height="38"/><rect x="92" y="184" width="52" height="38"/><rect x="156" y="184" width="52" height="38"/><rect x="220" y="184" width="52" height="38"/>
-        <rect x="28" y="234" width="52" height="38"/><rect x="92" y="234" width="52" height="38"/><rect x="156" y="234" width="52" height="38" fill="#F5C400" stroke="#F5C400"/>
+        <rect x="28" y="234" width="52" height="38"/><rect x="92" y="234" width="52" height="38"/><rect x="156" y="234" width="52" height="38" fill="#E7A528" stroke="#E7A528"/>
         <rect x="220" y="234" width="52" height="38"/>
       </g>
     </g>
-    <g stroke="#FFFFFF" stroke-opacity=".38" stroke-width="1.2">
+    <g stroke="#FCFAF4" stroke-opacity=".38" stroke-width="1.2">
       <path d="M60 150h150M60 150v70M210 150v70"/>
     </g>
-    <g transform="translate(60 150)" stroke="#F5C400">
-      <circle r="24" fill="#061A33"/>
+    <g transform="translate(60 150)" stroke="#E7A528">
+      <circle r="24" fill="#10251D"/>
       <path d="M0-12V-16M0 12V16M-12 0h-4M12 0h4M-8.5-8.5l-3-3M8.5 8.5l3 3M-8.5 8.5l-3 3M8.5-8.5l3-3" stroke-width="1.3"/>
-      <circle r="5" fill="#F5C400" stroke="none"/>
+      <circle r="5" fill="#E7A528" stroke="none"/>
     </g>
-    <g transform="translate(660 196)" stroke="#FFFFFF" stroke-opacity=".55">
-      <rect x="-34" y="-40" width="68" height="108" rx="2" fill="#061A33" fill-opacity=".5" stroke="#F5C400"/>
-      <path d="M-16 -22h32M-16 -6h32M-16 10h24" stroke="#FFFFFF" stroke-opacity=".4"/>
-      <rect x="-20" y="34" width="16" height="18" stroke="#F5C400"/>
-      <rect x="4" y="34" width="16" height="18" stroke="#F5C400"/>
+    <g transform="translate(660 196)" stroke="#FCFAF4" stroke-opacity=".55">
+      <rect x="-34" y="-40" width="68" height="108" rx="2" fill="#10251D" fill-opacity=".5" stroke="#E7A528"/>
+      <path d="M-16 -22h32M-16 -6h32M-16 10h24" stroke="#FCFAF4" stroke-opacity=".4"/>
+      <rect x="-20" y="34" width="16" height="18" stroke="#E7A528"/>
+      <rect x="4" y="34" width="16" height="18" stroke="#E7A528"/>
     </g>
-    <g transform="translate(660 394)" stroke="#FFFFFF" stroke-opacity=".55">
-      <rect x="-42" y="-32" width="84" height="64" rx="2" fill="#061A33" fill-opacity=".5" stroke="#F5C400"/>
-      <path d="M-26-10h20M-26 0h28M-26 10h16" stroke="#FFFFFF" stroke-opacity=".4"/>
-      <path d="M12 -16l8 12-12 2 8 14" stroke="#F5C400" stroke-width="1.8"/>
+    <g transform="translate(660 394)" stroke="#FCFAF4" stroke-opacity=".55">
+      <rect x="-42" y="-32" width="84" height="64" rx="2" fill="#10251D" fill-opacity=".5" stroke="#E7A528"/>
+      <path d="M-26-10h20M-26 0h28M-26 10h16" stroke="#FCFAF4" stroke-opacity=".4"/>
+      <path d="M12 -16l8 12-12 2 8 14" stroke="#E7A528" stroke-width="1.8"/>
     </g>
-    <g stroke="#F5C400" stroke-width="1.4" opacity=".75" stroke-dasharray="4 6">
+    <g stroke="#E7A528" stroke-width="1.4" opacity=".75" stroke-dasharray="4 6">
       <path d="M208 262h40M576 264h42M576 394h-64v-42"/>
     </g>
-    <g stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.2">
+    <g stroke="#FCFAF4" stroke-opacity=".45" stroke-width="1.2">
       <path d="M56 388h170M56 388v-32M226 388v-32"/>
       <path d="M84 450h204M84 450v-24M288 450v-24"/>
     </g>
-    <g stroke="#F5C400" opacity=".75">
-      <circle cx="132" cy="370" r="3" fill="#F5C400" stroke="none"/>
-      <circle cx="246" cy="438" r="3" fill="#F5C400" stroke="none"/>
+    <g stroke="#E7A528" opacity=".75">
+      <circle cx="132" cy="370" r="3" fill="#E7A528" stroke="none"/>
+      <circle cx="246" cy="438" r="3" fill="#E7A528" stroke="none"/>
     </g>
   </g>
 </svg>

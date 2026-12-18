@@ -26,6 +26,7 @@ PAGES_DIR = ROOT / "content" / "pages"
 
 SITE = "https://pvdesk.website"
 BRAND = "PVDesk"
+AUTHOR = "Owais Khawaja"
 TAGLINE = "Solar design, structures and calculators"
 PHONE_DISPLAY = "0317 1084016"
 PHONE_TEL = "+923171084016"
@@ -609,9 +610,9 @@ def head(page: dict, extra_head: str = "") -> str:
     <title>{title}</title>
     <meta name="description" content="{description}">
     <meta name="keywords" content="{keywords}">
-    <meta name="author" content="{esc(page.get('author', 'PVDesk'))}">
+    <meta name="author" content="{esc(page.get('author', AUTHOR))}">
     <meta name="robots" content="{robots}">
-    <meta name="theme-color" content="#061A33">
+    <meta name="theme-color" content="#10251D">
     <meta name="color-scheme" content="light">
     <link rel="canonical" href="{canonical}">
 
@@ -825,7 +826,7 @@ def footer() -> str:
                 <div class="footer-bottom-inner">
                     <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
                     <p class="mb-0 footer-note">Independent solar engineering resource / English / Worldwide</p>
-                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
+                    <p class="mb-0 footer-credit">Built by {AUTHOR}</p>
                 </div>
             </div>
         </div>

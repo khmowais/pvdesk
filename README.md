@@ -10,10 +10,11 @@ Python's standard library, hosted on GitHub Pages.
 
 ## Design system
 
-PVDesk uses a custom **"Solar Field Manual"** identity: blueprint ink, sun yellow
-and chalk paper; Bricolage Grotesque for display type, IBM Plex Sans for reading
-and IBM Plex Mono for data and annotations. Fonts are self-hosted from
-`assets/fonts/` under the SIL Open Font License (licence texts are included
+PVDesk uses a custom **"Sunfield Manual"** identity: deep pine ink, sunlit ochre,
+warm chalk paper and copper accents; Bricolage Grotesque for display type,
+IBM Plex Sans for reading and IBM Plex Mono for data and annotations. The logo is
+a rounded pine tile with a tilted PV module and amber sun. Fonts are self-hosted
+from `assets/fonts/` under the SIL Open Font License (licence texts are included
 beside the files).
 
 See [`DESIGN.md`](DESIGN.md) for the palette, type scale, component rules, motion
@@ -284,8 +285,6 @@ and 360–1440px layouts.
 
 ## Credits
 
-Design system and front-end implementation are custom for PVDesk. Base layout
-originally adapted from an [HTML Codex](https://htmlcodex.com) template, since
-fully restyled. Fonts: Bricolage Grotesque, IBM Plex Sans and IBM Plex Mono under
-the SIL Open Font License. Third-party libraries (Bootstrap, Font Awesome, jQuery)
-retain their own licences.
+Designed and built by **Owais Khawaja** for PVDesk. Fonts: Bricolage Grotesque,
+IBM Plex Sans and IBM Plex Mono under the SIL Open Font License. Third-party
+libraries (Bootstrap, Font Awesome, jQuery) retain their own licences.

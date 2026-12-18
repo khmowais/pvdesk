@@ -37,6 +37,24 @@
     <!-- Hero Start -->
     <section class="hero">
         <div class="hero-grid" aria-hidden="true"></div>
+        <svg class="hero-drawing" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+                <path class="hd-arc" d="M-40 540 C 240 380 470 118 820 78 C 1080 48 1300 168 1490 390" stroke-dasharray="2 9"/>
+                <path d="M0 560H1440"/>
+                <path d="M140 560V548M280 560V551M420 560V546M700 560V551M1080 560V548M1240 560V551M1360 560V546"/>
+                <g class="hd-array" transform="translate(1030 432)">
+                    <path d="M0 128H300"/>
+                    <path d="M40 116 L84 42 L266 42 L230 116 Z"/>
+                    <path d="M88 42V116M146 42V116M204 42V116M64 79H248M52 97H238"/>
+                    <path d="M168 20V8M206 22l7-8M228 36l9-3"/>
+                </g>
+                <g class="hd-compass" transform="translate(136 192)" opacity=".85">
+                    <circle cx="0" cy="0" r="46" stroke-dasharray="3 6"/>
+                    <path d="M0-70V-54M0 70V54M-70 0h16M70 0H54M-49-49l11 11M49 49L38 38M-49 49l11-11M49-49L38-38"/>
+                </g>
+            </g>
+            <circle class="hd-sun" cx="820" cy="78" r="5"/>
+        </svg>
         <div class="container hero-inner">
             <div class="row g-4 g-xl-5 align-items-start">
                 <div class="col-xl-7">
@@ -176,6 +194,19 @@
 
     <!-- Tools Start -->
     <section class="section-pad tools-shelf" aria-labelledby="tools-heading">
+        <svg class="section-drawing tools-drawing" viewBox="0 0 520 520" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+                <circle class="sd-dash" cx="392" cy="128" r="58" stroke-dasharray="3 8"/>
+                <circle cx="392" cy="128" r="23"/>
+                <path d="M392 44V22M392 212v22M308 128h-22M476 128h22M332 68l-16-16M452 188l16 16M332 188l-16 16M452 68l16-16"/>
+                <g transform="translate(86 288)">
+                    <path d="M0 190H380"/>
+                    <path d="M30 176 L96 68 L326 68 L278 176 Z"/>
+                    <path d="M96 68V176M132 68V176M168 68V176M240 68V176M277 68V176M70 103H314M58 126H302M48 151H290"/>
+                    <path d="M0 190v18M76 190v20M304 190v20M380 190v18"/>
+                </g>
+            </g>
+        </svg>
         <div class="container">
             <div class="row g-5">
                 <div class="col-lg-4">
@@ -288,11 +319,16 @@
         <div class="statement-art" aria-hidden="true">
             <svg viewBox="0 0 520 520" focusable="false">
                 <g fill="none" stroke="currentColor" stroke-width="1.3">
-                    <circle cx="386" cy="176" r="172"/>
-                    <circle cx="386" cy="176" r="118"/>
-                    <circle cx="386" cy="176" r="32"/>
-                    <path d="M386-10v58M386 362v-58M200 176h-54M626 176h-54M255 45l40 40M517 307l-40-40M255 307l40-40M517 45l-40 40"/>
-                    <path d="M44 430h432M44 430l150-90M476 430l-150-90" stroke-dasharray="3 8"/>
+                    <circle cx="368" cy="158" r="148"/>
+                    <circle class="sa-orbit" cx="368" cy="158" r="106" stroke-dasharray="3 9"/>
+                    <circle cx="368" cy="158" r="28"/>
+                    <path d="M368 10v-22M368 306v22M220 158h-22M516 158h22M263 53l-16-16M473 263l16 16M263 263l-16 16M473 53l16-16"/>
+                    <path d="M40 432H480"/>
+                    <g transform="translate(64 292)">
+                        <path d="M20 140 L66 22 L258 22 L218 140 Z"/>
+                        <path d="M84 22V140M142 22V140M200 22V140M56 80H236M42 110H226"/>
+                    </g>
+                    <path class="sa-path" d="M112 432H360" stroke-dasharray="3 8"/>
                 </g>
             </svg>
         </div>
@@ -315,6 +351,19 @@
 
     <!-- Guides Start -->
     <section class="section-pad bg-surface guides-home" aria-labelledby="guides-heading">
+        <svg class="section-drawing guides-drawing" viewBox="0 0 440 440" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                <path d="M28 378H412"/>
+                <path d="M212 326 L256 232 L412 232 L384 326 Z"/>
+                <path d="M256 232V326M292 232V326M328 232V326M366 232V326M234 263H400M224 286H390M216 304H384"/>
+                <path d="M230 326V338M370 326V338"/>
+                <path d="M96 344 L144 238 L246 238" stroke-dasharray="2 7"/>
+                <circle cx="108" cy="108" r="54" stroke-dasharray="3 8"/>
+                <circle cx="108" cy="108" r="20"/>
+                <path d="M108 34V16M108 182v18M34 108H16M182 108h18M56 56L43 43M160 160l13 13M56 160l-13 13M160 56l13-13"/>
+                <path d="M200 188 C 232 160 258 148 292 134" stroke-dasharray="2 8"/>
+            </g>
+        </svg>
         <div class="container">
             <div class="home-head">
                 <h2 id="guides-heading">Learn the design and structure fundamentals</h2>
@@ -364,6 +413,20 @@
 
     <!-- Services Start -->
     <section class="home-services" aria-labelledby="services-heading">
+        <svg class="services-drawing" viewBox="0 0 640 420" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+                <circle class="sd-dash" cx="492" cy="112" r="54" stroke-dasharray="3 8"/>
+                <circle cx="492" cy="112" r="22"/>
+                <path d="M492 34V14M492 190v20M414 112h-20M570 112h20M437 57l-14-14M547 167l14 14M437 167l-14 14M547 57l14-14"/>
+                <g transform="translate(100 190)">
+                    <path d="M0 190H420"/>
+                    <path d="M34 174 L90 56 L324 56 L282 174 Z"/>
+                    <path d="M90 56V174M126 56V174M162 56V174M234 56V174M270 56V174M66 96H302M54 124H290M44 152H278"/>
+                    <path d="M0 190v18M108 190v20M352 190v20M420 190v18"/>
+                </g>
+                <path class="sd-dash" d="M80 372 C 170 330 240 300 322 244" stroke-dasharray="2 8"/>
+            </g>
+        </svg>
         <div class="container">
             <div class="home-services-inner">
                 <h2 id="services-heading">After the install, the desk stays open.</h2>
@@ -387,6 +450,19 @@
 
     <!-- Blog Start -->
     <section class="section-pad field-notes" aria-labelledby="blog-heading">
+        <svg class="notes-drawing" viewBox="0 0 420 420" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                <path d="M24 330H396"/>
+                <path d="M74 330V296M130 330V284M186 330V296M242 330V284M298 330V296M354 330V284"/>
+                <path class="hd-arc" d="M48 292 C 96 164 196 82 318 66 C 352 61 378 68 400 82" stroke-dasharray="2 8"/>
+                <circle cx="318" cy="66" r="10"/>
+                <path d="M318 42V28M344 48l9-10M348 74l12 3"/>
+                <g transform="translate(92 204)">
+                    <circle cx="0" cy="0" r="24" stroke-dasharray="3 6"/>
+                    <path d="M0-38V-30M0 38V30M-38 0h8M38 0h-8"/>
+                </g>
+            </g>
+        </svg>
         <div class="container">
             <div class="notes-head">
                 <h2 id="blog-heading">Field notes from the solar desk</h2>
@@ -460,13 +536,20 @@
 
     <!-- CTA Start -->
     <section class="cta-sun" aria-labelledby="cta-heading">
-        <svg class="cta-sun-art" viewBox="0 0 420 420" aria-hidden="true" focusable="false">
-            <g fill="none" stroke="currentColor" stroke-width="1.4">
-                <circle cx="300" cy="230" r="168"/>
-                <circle cx="300" cy="230" r="124"/>
-                <circle cx="300" cy="230" r="34"/>
-                <path d="M300 22v40M300 398v-40M92 230h40M468 230h-40M153 83l28 28M447 377l-28-28M153 377l28-28M447 83l-28 28"/>
-                <path d="M132 340 300 230l168 110M74 340h352" stroke-dasharray="3 7" stroke-linecap="round"/>
+        <svg class="cta-sun-art" viewBox="0 0 520 520" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                <circle cx="330" cy="160" r="124"/>
+                <circle class="cta-orbit" cx="330" cy="160" r="86" stroke-dasharray="3 9"/>
+                <g class="cta-rays">
+                    <circle cx="330" cy="160" r="26"/>
+                    <path d="M330 62v-28M330 258v28M232 160h-28M428 160h28M261 91l-20-20M399 229l20 20M261 229l-20 20M399 91l20-20"/>
+                </g>
+                <g transform="translate(38 288)">
+                    <path d="M0 176H390"/>
+                    <path d="M30 160 L84 48 L300 48 L262 160 Z"/>
+                    <path d="M84 48V160M118 48V160M152 48V160M220 48V160M254 48V160M62 86H280M50 111H268M40 138H256"/>
+                </g>
+                <path class="cta-orbit" d="M48 420 C 118 392 176 366 246 318" stroke-dasharray="2 8"/>
             </g>
         </svg>
         <div class="container">
@@ -487,6 +570,18 @@
 
     <!-- FAQ Start -->
     <section class="section-pad faq-section" aria-labelledby="faq-heading">
+        <svg class="faq-drawing" viewBox="0 0 420 420" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                <circle class="sd-dash" cx="210" cy="154" r="108" stroke-dasharray="3 8"/>
+                <circle cx="210" cy="154" r="48"/>
+                <path d="M210 22v30M210 286v-30M78 154h30M342 154h-30M117 61l21 21M303 247l21 21M117 247l21-21M303 61l-21 21"/>
+                <path d="M48 356H372"/>
+                <g transform="translate(92 258)">
+                    <path d="M14 98 L48 18 L244 18 L212 98 Z"/>
+                    <path d="M72 18V98M116 18V98M160 18V98M200 18V98M46 58H230M32 78H220"/>
+                </g>
+            </g>
+        </svg>
         <div class="container">
             <div class="row g-5">
                 <div class="col-lg-4">
