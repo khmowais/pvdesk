@@ -5034,3 +5034,62 @@ img { max-width: 100%; }
         padding-left: 1.5rem;
     }
 }
+
+/* ---------- Accessible service sidebar and services table ---------- */
+.sidebar-cta p a {
+    color: #FFFFFF;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
+}
+
+.sidebar-cta p a:hover,
+.sidebar-cta p a:focus-visible {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+}
+
+.services-table {
+    width: 100%;
+    margin: 1.2rem 0 1.6rem;
+    border-collapse: collapse;
+    background: var(--surface);
+    color: var(--text);
+    font-size: .93rem;
+    line-height: 1.6;
+}
+
+.services-table th,
+.services-table td {
+    padding: .8rem .85rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+.services-table thead th {
+    background: var(--ink);
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: .67rem;
+    font-weight: 500;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.services-table tbody td { color: var(--text); }
+.services-table tbody tr:nth-child(even) td { background: #FAF9F5; }
+.services-table tbody tr:hover td { background: var(--bg-soft); }
+.services-table tbody td:first-child { color: var(--ink); }
+.services-table a {
+    color: var(--ink-2);
+    text-decoration: underline;
+    text-decoration-color: rgba(12, 42, 82, .35);
+    text-underline-offset: 3px;
+}
+.services-table a:hover,
+.services-table a:focus-visible {
+    color: var(--ink);
+    text-decoration-color: var(--ink);
+}
