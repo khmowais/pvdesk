@@ -1,0 +1,239 @@
+<!--HEAD-->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which solar calculator should I use first?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Start with the Solar Load Calculator to estimate daily energy use in kWh. Then use the PV Array Sizing Calculator to turn that energy figure into array kWp and panel count. Use the Battery Bank Sizing Calculator only if you need storage or backup." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do these calculators store my data?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. All calculations run in your browser. The Load Calculator can keep a summary in your browser session so it can pre-fill the contact form, but nothing is sent to a server unless you choose to share it by WhatsApp or email." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does system size use peak sun hours rather than panel count?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Panel count is an output, not an input. The energy a system produces depends on array capacity, local peak sun hours and system losses (performance ratio). Once the required kWp is known, dividing by the module rating gives the panel count." }
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "PVDesk Solar Calculators",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Solar Load Calculator", "url": "https://pvdesk.website/load-calculator.html" },
+        { "@type": "ListItem", "position": 2, "name": "PV Array Sizing Calculator", "url": "https://pvdesk.website/pv-sizing-calculator.html" },
+        { "@type": "ListItem", "position": 3, "name": "Battery Bank Sizing Calculator", "url": "https://pvdesk.website/battery-calculator.html" }
+      ]
+    }
+    </script>
+<!--/HEAD-->
+
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img width="800" height="520" src="assets/img/header-calculator.svg" class="page-header-bg" alt="">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Calculators</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">Free Solar Calculators</h1>
+                <p class="text-white-50 mb-0" style="max-width: 760px;">Three focused tools for sizing a solar
+                    system: work out how much energy you use, how much array you need and how much battery
+                    storage makes sense.</p>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Intro Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-8">
+<h2 class="mt-3 mb-3">From consumption to array to storage</h2>
+                    <p class="text-muted-2">Solar sizing is a chain of three questions. How much energy do you
+                        use each day? How big an array does that need in your location? And, if you need backup,
+                        how much battery capacity does that require?</p>
+                    <p class="text-muted-2 mb-0">Each calculator below answers one of those questions. They are
+                        deliberately transparent: every result is shown alongside the inputs and formulas so you
+                        can sanity-check the numbers or reproduce them in a spreadsheet.</p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="answer-box mb-0">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0"><strong>1.</strong> Load Calculator &rarr; daily kWh. <strong>2.</strong> PV
+                            Array Sizing &rarr; kWp and panel count. <strong>3.</strong> Battery Calculator &rarr;
+                            kWh and Ah of storage if needed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Intro End -->
+
+    <!-- Tool Cards Start -->
+    <div class="container-xxl pb-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="tool-card">
+                        <div class="tool-card-icon"><i class="fas fa-plug"></i></div>
+                        <h3>1. Solar Load Calculator</h3>
+                        <p>Build your appliance list and see connected load (W/kW), daily and monthly consumption
+                            (kWh), recommended system size (kWp), panel count, phase recommendation and optional
+                            battery storage.</p>
+                        <ul class="check-list mb-4">
+                            <li>Appliance presets for homes and offices</li>
+                            <li>Separates connected load from energy use</li>
+                            <li>Copy or send a summary in one click</li>
+                        </ul>
+                        <a href="load-calculator.html" class="btn btn-accent px-3 py-2">Open Load Calculator<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="tool-card">
+                        <div class="tool-card-icon"><i class="fas fa-solar-panel"></i></div>
+                        <h3>2. PV Array Sizing Calculator</h3>
+                        <p>Enter daily energy use, peak sun hours, performance ratio and module wattage to get the
+                            required array size (kWp), number of panels, approximate module area and expected
+                            generation.</p>
+                        <ul class="check-list mb-4">
+                            <li>Works for any location via peak sun hours</li>
+                            <li>Shows daily, monthly and annual output</li>
+                            <li>Accounts for real system losses</li>
+                        </ul>
+                        <a href="pv-sizing-calculator.html" class="btn btn-accent px-3 py-2">Open PV Sizing Tool<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="tool-card">
+                        <div class="tool-card-icon"><i class="fas fa-car-battery"></i></div>
+                        <h3>3. Battery Bank Sizing</h3>
+                        <p>Size a battery bank from daily energy to cover, days of autonomy, depth of discharge,
+                            round-trip efficiency and system voltage. See nominal kWh, Ah capacity and battery count.</p>
+                        <ul class="check-list mb-4">
+                            <li>Supports 12 V, 24 V and 48 V systems</li>
+                            <li>Common battery units built in</li>
+                            <li>Estimates backup hours and charge current</li>
+                        </ul>
+                        <a href="battery-calculator.html" class="btn btn-accent px-3 py-2">Open Battery Calculator<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Tool Cards End -->
+
+    <!-- Formula & Assumptions Start -->
+    <div class="container-fluid bg-light overflow-hidden my-5 px-lg-0">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-6">
+<h2 class="mt-3 mb-3">The formulas behind the tools</h2>
+                    <p class="text-muted-2">Every calculator uses standard, transparent solar engineering
+                        relationships. Here is what is happening underneath.</p>
+                    <h3 class="h5 mt-4">Daily energy consumption</h3>
+                    <div class="formula-box">E<sub>day</sub> = &Sigma; (watts &times; quantity &times; hours per day) &divide; 1000</div>
+                    <h3 class="h5">Required array capacity</h3>
+                    <div class="formula-box">P<sub>array</sub> (kWp) = E<sub>day</sub> &divide; (PSH &times; PR)</div>
+                    <h3 class="h5">Battery bank capacity</h3>
+                    <div class="formula-box">C<sub>bank</sub> (kWh) = (E<sub>day</sub> &times; days of autonomy) &divide; (DoD &times; &eta;<sub>round-trip</sub>)</div>
+                    <p class="text-muted-2 mb-0">Where PSH is peak sun hours (kWh/m&sup2;/day), PR is the
+                        performance ratio (system losses) and DoD is the permitted depth of discharge.</p>
+                </div>
+                <div class="col-lg-6">
+<h2 class="mt-3 mb-3">Get better answers from any calculator</h2>
+                    <ul class="check-list mt-4">
+                        <li><strong>Use real consumption data.</strong> Read it from recent electricity bills
+                            (monthly kWh &divide; 30.4) instead of guessing from appliance ratings.</li>
+                        <li><strong>Use conservative peak sun hours.</strong> Pick a typical winter or
+                            year-round monthly average for your location, not the best summer month.</li>
+                        <li><strong>Keep the performance ratio realistic.</strong> A well-ventilated system in a
+                            moderate climate sits around 0.75&ndash;0.85; hot rooftops with poor airflow are lower.</li>
+                        <li><strong>Treat battery results as a minimum.</strong> Add margin for ageing, cold
+                            temperatures and inverter cut-off limits, and check the battery datasheet.</li>
+                        <li><strong>Confirm with a professional design.</strong> These tools are for planning and
+                            study, not for final equipment selection or code compliance.</li>
+                    </ul>
+                    <a href="solar-design-basics.html" class="btn btn-primary py-3 px-4 mt-3">Read the Full Design Guide<i class="fas fa-arrow-right ms-3"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Formula & Assumptions End -->
+
+    <!-- FAQ Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+<h2 class="mt-3 mb-3">Calculator questions</h2>
+                    <p class="text-muted-2 mb-4">Still unsure which tool fits your question? Send us a message and
+                        we will point you in the right direction.</p>
+                    <a href="contact.html" class="btn btn-primary py-3 px-4">Contact PVDesk<i class="fas fa-arrow-right ms-3"></i></a>
+                </div>
+                <div class="col-lg-8">
+                    <div class="accordion" id="calcHubFaq">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#ch1">
+                                    Which solar calculator should I use first?
+                                </button>
+                            </h2>
+                            <div id="ch1" class="accordion-collapse collapse show" data-bs-parent="#calcHubFaq">
+                                <div class="accordion-body">
+                                    Start with the <a href="load-calculator.html">Solar Load Calculator</a> to
+                                    estimate daily energy use in kWh. Then use the
+                                    <a href="pv-sizing-calculator.html">PV Array Sizing Calculator</a> to turn
+                                    that energy figure into array kWp and panel count. Use the
+                                    <a href="battery-calculator.html">Battery Bank Sizing Calculator</a> only if
+                                    you need storage or backup.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ch2">
+                                    Do these calculators store my data?
+                                </button>
+                            </h2>
+                            <div id="ch2" class="accordion-collapse collapse" data-bs-parent="#calcHubFaq">
+                                <div class="accordion-body">
+                                    No. All calculations run in your browser. The Load Calculator can keep a
+                                    summary in your browser session so it can pre-fill the contact form, but
+                                    nothing is sent to a server unless you choose to share it by WhatsApp or email.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ch3">
+                                    Why does system size use peak sun hours rather than panel count?
+                                </button>
+                            </h2>
+                            <div id="ch3" class="accordion-collapse collapse" data-bs-parent="#calcHubFaq">
+                                <div class="accordion-body">
+                                    Panel count is an output, not an input. The energy a system produces depends
+                                    on array capacity, local peak sun hours and system losses (performance
+                                    ratio). Once the required kWp is known, dividing by the module rating gives
+                                    the panel count.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- FAQ End -->

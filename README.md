@@ -12,12 +12,13 @@ Python's standard library, hosted on GitHub Pages.
 
 PVDesk uses a custom **"Solar Field Manual"** identity: blueprint ink, sun yellow
 and chalk paper; Bricolage Grotesque for display type, IBM Plex Sans for reading
-and IBM Plex Mono for data and annotations. Fonts are self-hosted from `fonts/`
-under the SIL Open Font License (licence texts are included beside the files).
+and IBM Plex Mono for data and annotations. Fonts are self-hosted from
+`assets/fonts/` under the SIL Open Font License (licence texts are included
+beside the files).
 
 See [`DESIGN.md`](DESIGN.md) for the palette, type scale, component rules, motion
-principles and critique checklist. `css/style.css` is the single source of truth
-for styling; the old template libraries and animation CSS have been removed.
+principles and critique checklist. `assets/css/style.css` is the single source of
+truth for styling; the old template libraries and animation CSS have been removed.
 
 ## Pages
 
@@ -34,7 +35,7 @@ that preserves the query string and hash).
 | Design Guides hub (8 guides) | `guides/index.html`, `guides/<slug>.html` |
 | Solar Glossary (50 terms) | `glossary/index.html` |
 | Blog hub | `blogs/index.html` |
-| Blog articles (55) | `blogs/<slug>.html` generated from `tools/blog/*.md` |
+| Blog articles (55) | `blogs/<slug>.html` generated from `content/blogs/*.md` |
 | Services hub | `services/index.html` |
 | Design review and engineering support | `services/solar-design-review.html`, `services/work-with-us.html` |
 | Maintenance and repair | `services/solar-panel-cleaning.html`, `services/inverter-cleaning.html`, `services/mc4-connector-replacement.html`, `services/solar-fault-diagnosis.html`, `services/solar-maintenance-plan.html` |
@@ -44,54 +45,63 @@ that preserves the query string and hash).
 | Not found | `404.html` |
 | Legacy root URLs | redirect stubs generated at the repository root |
 
-## Project layout
+## Repository layout
+
+The public site is generated into the repository root and section folders because
+GitHub Pages publishes the `main` branch from `/ (root)`. Editable sources live in
+`src/`, `content/` and `assets/`; generated HTML at the root and in the section
+folders should not be edited by hand.
 
 ```
-├── index.html, 404.html      root pages
+├── index.html, 404.html      generated root pages
 ├── blogs/                    blog hub + 55 generated articles
 ├── guides/                   guides hub + 8 generated guides
 ├── calculators/              calculators hub + 3 generated calculators
-├── services/                 services hub + 6 service pages
+├── services/                 services hub + 7 generated service pages
 ├── glossary/, about/, contact/, privacy-policy/, terms/, disclaimer/
-├── *.html (root legacy)      noindex redirect stubs for old flat URLs
-├── css/
-│   ├── bootstrap.min.css
-│   └── style.css              complete PVDesk design system + components
-├── fonts/                     self-hosted WOFF2 typefaces + OFL licences
-├── js/
-│   ├── main.js                nav, reading progress, blog filter/search, prefill, cookie notice
-│   ├── enquiry-form.js        WhatsApp/email message composer
-│   ├── calculator.js          Solar Load Calculator engine
-│   ├── pv-sizing.js           PV Array Sizing Calculator engine
-│   └── battery-sizing.js      Battery Bank Sizing Calculator engine
-├── img/                       photos, SVG schematics, OG cards, PDF diagrams, logo, favicon
-├── tools/
+├── *.html (root legacy)      generated noindex redirect stubs for old flat URLs
+├── assets/
+│   ├── css/
+│   │   ├── bootstrap.min.css
+│   │   └── style.css          complete PVDesk design system + components
+│   ├── fonts/                 self-hosted WOFF2 typefaces + OFL licences
+│   ├── img/                   photos, SVG schematics, OG cards, blog covers/diagrams, logo, favicon
+│   └── js/
+│       ├── main.js            nav, reading progress, blog filter/search, prefill, cookie notice
+│       ├── enquiry-form.js    WhatsApp/email message composer
+│       ├── calculator.js      Solar Load Calculator engine
+│       ├── pv-sizing.js       PV Array Sizing Calculator engine
+│       └── battery-sizing.js  Battery Bank Sizing Calculator engine
+├── content/
+│   ├── pages/*.html           page content fragments
+│   ├── blogs/*.md             blog article sources + metadata
+│   └── reference/pv-desk.pdf  source PDF brief for the PDF-derived articles
+├── src/
 │   ├── build.py               page/blog builder, URL map, redirects, metadata, JSON-LD, sitemap, feed, llms.txt
 │   ├── blog_lib.py            blog Markdown parser and renderer
-│   ├── audit.py               SEO / AEO / accessibility / link / redirect audit
-│   ├── pages/*.html           page content fragments
-│   └── blog/*.md              blog article sources + metadata
+│   └── audit.py               SEO / AEO / accessibility / link / redirect audit
 ├── .nojekyll                  serve built static files without Jekyll
 ├── feed.xml, llms.txt, sitemap.xml, robots.txt, CNAME, ads.txt
 ├── DESIGN.md                  design plan and visual system rules
+└── README.md
 ```
 
 ## Editing pages
 
-Every HTML page is generated from a fragment in `tools/pages/` wrapped with the
+Every HTML page is generated from a fragment in `content/pages/` wrapped with the
 shared `<head>`, top bar, navigation, `<main>`, footer, floating contact controls,
 cookie banner and scripts. Page titles, descriptions, keywords, Open Graph images
-and sitemap metadata live in the `PAGES` list in `tools/build.py`; `page_out()`
+and sitemap metadata live in the `PAGES` list in `src/build.py`; `page_out()`
 routes each slug into its section folder (`guides/`, `calculators/`, `services/`,
-and the directory hubs). Relative `href`/`src` values and hard-coded absolute
-internal URLs in fragments are rewritten to root-absolute paths during the build,
-so source fragments stay easy to edit while output URLs remain stable from any
-nesting depth.
+and the directory hubs). Relative `href`/`src` values (including `assets/...`
+asset paths) and hard-coded absolute internal URLs in fragments are rewritten to
+root-absolute `/assets/...` and section URLs during the build, so sources stay
+easy to edit while output URLs remain stable from any nesting depth.
 
-After changing a fragment, CSS, JS or `build.py`, rebuild:
+After changing a fragment, CSS, JS or builder code, rebuild:
 
 ```bash
-python3 tools/build.py
+python3 src/build.py
 ```
 
 Fragment markers:
@@ -107,13 +117,13 @@ as new URLs and get no root redirect stub.
 
 ## Blog posts
 
-Articles live in `tools/blog/*.md`. Each file starts with a `---` front-matter
+Articles live in `content/blogs/*.md`. Each file starts with a `---` front-matter
 block containing: `order`, `title`, `description`, `keywords`, `category`, `image`,
 `image_alt`, `image_caption`, `read_time` and `quick_answer`. Valid categories are
 `Design & Sizing`, `Structures & Mounting`, `Batteries & Storage`,
 `Cables & Protection`, `System Planning`, `Solar Basics` and
 `Maintenance & Troubleshooting` (category labels and order live in
-`tools/blog_lib.py`).
+`src/blog_lib.py`).
 
 The body uses a small, safe Markdown subset: `##`/`###` headings, paragraphs,
 lists, pipe tables, bold/italic/code, relative links, and `:::tip`, `:::warning`,
@@ -125,15 +135,15 @@ questions also generates `FAQPage` structured data.
 Diagrams and illustrations use a figure block on its own line:
 
 ```markdown
-![Alt text describing the diagram](img/blog/pdf/example.png "Caption shown below the image")
+![Alt text describing the diagram](assets/img/blog/pdf/example.png "Caption shown below the image")
 ```
 
-`tools/blog_lib.py` validates the PNG dimensions and emits responsive lazy
+`src/blog_lib.py` validates the PNG dimensions and emits responsive lazy
 `<figure class="article-figure">` markup with intrinsic `width`/`height`, alt text
 and an optional caption. Source PDF diagrams are re-themed brand illustrations in
-`img/blog/pdf/`.
+`assets/img/blog/pdf/`.
 
-Add or edit a file in `tools/blog/`, then run `python3 tools/build.py`. The post is
+Add or edit a file in `content/blogs/`, then run `python3 src/build.py`. The post is
 written to `blogs/<slug>.html` (the filename without `.md`), added to
 `blogs/index.html`, `sitemap.xml`, `feed.xml` and `llms.txt`.
 
@@ -143,7 +153,7 @@ The build generates and keeps in sync:
 
 - **Metadata:** unique titles and descriptions, canonical URLs, robots directives
   allowing large image previews and snippets, Open Graph and Twitter cards with
-  1200×630 brand cards from `img/og/` (`width`, `height`, `alt` included), theme
+  1200×630 brand cards from `assets/img/og/` (`width`, `height`, `alt` included), theme
   colour, and RSS discovery.
 - **Structured data (JSON-LD):** sitewide `Organization` + `WebSite` graph,
   `BreadcrumbList` on every non-home page, `BlogPosting` + `FAQPage` for articles,
@@ -170,11 +180,11 @@ The build generates and keeps in sync:
 Run the audit after every content or template change:
 
 ```bash
-python3 tools/build.py
-python3 tools/audit.py
+python3 src/build.py
+python3 src/audit.py
 ```
 
-`tools/audit.py` fails on missing/unexpected generated HTML, missing or malformed
+`src/audit.py` fails on missing/unexpected generated HTML, missing or malformed
 legacy redirect stubs, missing/duplicate metadata, invalid JSON-LD, missing
 Breadcrumb or page-type schema, broken local links/anchors, duplicate IDs, missing
 image alt text, sitemap/feed/llms mismatches, stale template artifacts and other
@@ -187,7 +197,7 @@ questions across AI assistants to measure citation growth.
 ## Local preview
 
 ```bash
-python3 tools/build.py
+python3 src/build.py
 python3 -m http.server 8000
 # open http://localhost:8000/
 ```
@@ -196,8 +206,8 @@ Open section URLs directly, for example `http://localhost:8000/blogs/`,
 `http://localhost:8000/guides/solar-design-basics.html` or
 `http://localhost:8000/services/`. Legacy stubs such as
 `http://localhost:8000/solar-design-basics.html` redirect to the new folder URL.
-Opening pages via `file://` does not resolve root-absolute links (`/css/...`,
-`/img/...`), so use the local HTTP server for testing.
+Opening pages via `file://` does not resolve root-absolute links (`/assets/css/...`,
+`/assets/img/...`), so use the local HTTP server for testing.
 
 ## Calculators
 
@@ -237,12 +247,12 @@ written scope from `contact/index.html` or WhatsApp.
 ## Configuration placeholders
 
 - **Google AdSense** — after approval, add the AdSense loader script in the
-  `<head>` of `tools/build.py` (marked with a placeholder comment) and paste the
+  `<head>` of `src/build.py` (marked with a placeholder comment) and paste the
   exact `ads.txt` line from the AdSense account into `ads.txt`. Never invent a
   publisher ID.
 - **Contact details** — phone `+92 317 1084016`, email `hello@pvdesk.website`
-  (referenced in `js/calculator.js`, `js/pv-sizing.js`, `js/battery-sizing.js`,
-  `js/enquiry-form.js`, page fragments and `build.py`).
+  (referenced in `assets/js/calculator.js`, `assets/js/pv-sizing.js`, `assets/js/battery-sizing.js`,
+  `assets/js/enquiry-form.js`, page fragments and `src/build.py`).
 
 ## Deployment (GitHub Pages)
 
@@ -261,9 +271,9 @@ written scope from `contact/index.html` or WhatsApp.
 ## Tests and validation
 
 ```bash
-python3 tools/build.py           # regenerate all pages and discovery files
-python3 tools/audit.py           # metadata, schema, links, anchors, sitemap, feed, llms.txt
-for f in js/*.js; do node --check "$f"; done
+python3 src/build.py            # regenerate all pages and discovery files
+python3 src/audit.py            # metadata, schema, links, anchors, sitemap, feed, llms.txt
+for f in assets/js/*.js; do node --check "$f"; done
 ```
 
 Manual browser checks before release: home hero animation and reduced-motion path,

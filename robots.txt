@@ -6,6 +6,10 @@
 User-agent: *
 Allow: /
 
+# Editable source and raw content are public in the repo but not search targets.
+Disallow: /src/
+Disallow: /content/
+
 # Search and AI answer crawlers
 User-agent: Googlebot
 Allow: /

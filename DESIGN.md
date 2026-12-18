@@ -57,7 +57,7 @@ emphasis, eyebrow ticks, formula accents and one full yellow CTA band per home p
 | Reading | IBM Plex Sans (variable 400–600) | Body, UI, navigation, buttons |
 | Data / annotations | IBM Plex Mono (400/500/600) | Kickers, labels, formulas, tables, metadata, drawing title blocks |
 
-- Fonts are self-hosted in `fonts/` as latin-subset WOFF2 (SIL OFL; licences
+- Fonts are self-hosted in `assets/fonts/` as latin-subset WOFF2 (SIL OFL; licences
   included). Bricolage and Plex Sans are preloaded in `<head>`.
 - Hero: `clamp(2.5rem, 4.75vw, 4.3rem)`, weight 700, line-height `.97`, tracking
   `-.04em`. Section H2: `clamp(2rem, 3.4vw, 3rem)`, weight 600, line-height `1.02`,
@@ -100,7 +100,7 @@ The homepage runs through nine distinct structures so no two neighbours repeat:
    repeated link-card columns).
 
 Interior pages share a compact navy **page header** with a blueprint schematic
-(`img/header-*.svg`) anchored right, breadcrumbs in mono, a yellow baseline and a
+(`assets/img/header-*.svg`) anchored right, breadcrumbs in mono, a yellow baseline and a
 left-weighted gradient so the artwork never competes with the title. Guide and
 blog pages use an 8/4 article + sticky sidebar layout.
 
@@ -191,20 +191,28 @@ current taste-library references:
   loading below the fold.
 - Fonts are self-hosted; legacy animation/icon libraries are reduced to Font
   Awesome + Bootstrap JS + jQuery 3.7.1, all at the end of the body.
-- `tools/audit.py` enforces metadata, schema, links, anchors, sitemap/feed/llms
-  consistency and design-system hygiene on every build.
+- `src/audit.py` enforces metadata, schema, links, anchors, sitemap/feed/llms
+  consistency, source-folder integrity and design-system hygiene on every build.
 
 ## Files
 
-- `css/style.css` — all tokens, layout and components
-- `fonts/` — WOFF2 subsets + OFL licence texts
-- `img/hero` inline in `tools/pages/index.html`; `img/header-*.svg`; `img/og/*.png`
-- `js/main.js` — nav scroll/hide, reading progress, blog filter/search, prefill,
-  back-to-top, cookie notice
-- `tools/pages/index.html`, `tools/pages/solar-glossary.html`, `tools/pages/blog.html`,
-  `tools/pages/services.html` and the six service fragments in `tools/pages/`
-  — primary new layouts
-- `tools/build.py` — shared head/nav/footer, section-folder URL map, legacy
+Editable work is grouped by purpose: `src/` holds Python build tooling,
+`content/` holds page fragments, blog Markdown and the reference PDF, and
+`assets/` holds everything served under `/assets/...`. Generated pages remain at
+the repository root and section folders for GitHub Pages branch-root deployment.
+
+- `assets/css/style.css` — all tokens, layout and components
+- `assets/fonts/` — WOFF2 subsets + OFL licence texts
+- `assets/img/` — site photos, header schematics (`assets/img/header-*.svg`),
+  OG cards (`assets/img/og/*.png`), logo/favicon, and blog covers/diagrams under
+  `assets/img/blog/`; the interactive hero schematic is inline SVG in
+  `content/pages/index.html`
+- `assets/js/main.js` — nav scroll/hide, reading progress, blog filter/search,
+  prefill, back-to-top, cookie notice
+- `content/pages/index.html`, `content/pages/solar-glossary.html`,
+  `content/pages/blog.html`, `content/pages/services.html` and the six service
+  fragments in `content/pages/` — primary new layouts
+- `src/build.py` — shared head/nav/footer, section-folder URL map, legacy
   redirect stubs, blog renderer, sitemap, feed, llms.txt
 
 ## Pre-ship critique checklist
@@ -218,7 +226,7 @@ current taste-library references:
 - [ ] Mobile menu scrolls on short screens; action bar does not cover content;
       cookie notice sits above the bar.
 - [ ] Hero animation respects reduced motion; no content hidden when JS fails.
-- [ ] Every generated page passes `python3 tools/audit.py` with 0 errors/warnings.
+- [ ] Every generated page passes `python3 src/audit.py` with 0 errors/warnings.
 - [ ] Nested folder URLs, legacy root redirect stubs and new article figures render
       cleanly at 360–1440px with no horizontal overflow.
 - [ ] Live deploy checked over HTTPS (nested pages, redirects, sitemap, feed,
