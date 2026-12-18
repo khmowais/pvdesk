@@ -12,7 +12,7 @@ var SolarLoadCalculator = (function () {
 
     var PVDESK = {
         phoneDisplay: "0317 1084016",
-        whatsapp: "923171084016",
+        whatsapp: "923485768439",
         generalEmail: "hello@pvdesk.website"
     };
 

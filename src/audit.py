@@ -2,7 +2,7 @@
 """Pre-deploy audit for the generated PVDesk static site.
 
 Checks metadata, structured data, internal links, anchors, accessibility
-basics, generated SEO/AEO files, legacy redirect stubs and design-system
+basics, generated SEO/AEO files, the 404 legacy redirect router and design-system
 hygiene. Standard library only; run after ``python3 src/build.py``.
 
 Usage:
@@ -65,40 +65,34 @@ def audit() -> None:
     redirects = build.build_redirects(posts)
 
     expected_content = set(page_outs) | set(post_outs)
-    expected_all = expected_content | set(redirects)
 
-    # 1. Inventory: every generated HTML file must be expected.
+    # 1. Inventory: every generated HTML file must be expected, with no root stubs.
     source_dirs = {".git", "src", "content", "assets"}
     actual_html = {
         p.relative_to(ROOT).as_posix()
         for p in ROOT.rglob("*.html")
         if not (source_dirs & set(p.relative_to(ROOT).parts))
     }
-    missing = sorted(expected_all - actual_html)
-    extras = sorted(actual_html - expected_all)
+    missing = sorted(expected_content - actual_html)
+    extras = sorted(actual_html - expected_content)
     if missing:
         error(f"missing generated files: {missing[:6]}")
     if extras:
         error(f"unexpected HTML files: {extras[:6]}")
 
-    # 2. Redirect stubs
-    for old, target in redirects.items():
-        path = ROOT / old
-        if not path.exists():
-            error(f"redirect stub missing: {old}")
-            continue
-        doc = path.read_text(encoding="utf-8")
-        canonical = SITE + target
-        if 'content="noindex, follow"' not in doc:
-            error(f"{old}: redirect missing noindex")
-        if f'<link rel="canonical" href="{canonical}">' not in doc:
-            error(f"{old}: redirect canonical mismatch (expected {canonical})")
-        if f'content="0; url={target}"' not in doc:
-            error(f"{old}: redirect meta refresh mismatch (expected {target})")
-        if f'window.location.replace({json.dumps(target)}' not in doc:
-            error(f"{old}: redirect script mismatch")
-        if f'href="{target}"' not in doc:
-            error(f"{old}: redirect fallback link missing")
+    # 2. Legacy redirect router lives in 404.html (no root stub files)
+    router_path = ROOT / "404.html"
+    if not router_path.exists():
+        error("404.html: missing legacy redirect router host page")
+    else:
+        router_doc = router_path.read_text(encoding="utf-8")
+        if build.legacy_redirect_head(redirects) not in router_doc:
+            error("404.html: legacy redirect router is out of date")
+        if "location.search" not in router_doc or "location.hash" not in router_doc:
+            error("404.html: legacy router must preserve query string and hash")
+        for legacy_file in redirects:
+            if (ROOT / legacy_file).exists():
+                error(f"root legacy stub still present: {legacy_file}")
 
     # 3. Content pages
     titles: dict[str, str] = {}
@@ -380,7 +374,7 @@ def audit() -> None:
         if count < min_figures:
             error(f"blogs/{slug}.html: expected {min_figures} article figures, found {count}")
 
-    print(f"Audited {len(expected_content)} content pages, {len(posts)} blog posts, {len(redirects)} legacy redirects")
+    print(f"Audited {len(expected_content)} content pages, {len(posts)} blog posts, {len(redirects)} legacy redirects in 404 router")
     print(f"Errors: {len(errors)} | Warnings: {len(warnings)}")
     for item in errors[:80]:
         print("  ERROR:", item)

@@ -125,7 +125,7 @@
         ].join("\n");
 
         byId("bat-summary").textContent = summary;
-        byId("bat-whatsapp").href = "https://wa.me/923171084016?text=" + encodeURIComponent(summary);
+        byId("bat-whatsapp").href = "https://wa.me/923485768439?text=" + encodeURIComponent(summary);
     }
 
     function init() {

@@ -5,8 +5,8 @@ Wraps HTML body fragments in content/pages/*.html with the shared head, topbar,
 navigation, footer, floating contact controls and scripts, then writes final
 pages into their section folders (blogs/, guides/, calculators/, services/,
 glossary/, about/, contact/, legal folders), root index/404, and noindex
-redirect stubs at legacy root URLs. Static assets live under assets/ and are
-emitted as root-absolute /assets/... URLs.
+legacy root URL redirects via a small router in 404.html. Static assets live
+under assets/ and are emitted as root-absolute /assets/... URLs.
 
 Usage:
     python3 src/build.py
@@ -27,11 +27,12 @@ PAGES_DIR = ROOT / "content" / "pages"
 SITE = "https://pvdesk.website"
 BRAND = "PVDesk"
 AUTHOR = "Owais Khawaja"
+LINKEDIN = "https://www.linkedin.com/in/the-mohammad-owais/"
 TAGLINE = "Solar design, structures and calculators"
 PHONE_DISPLAY = "0317 1084016"
 PHONE_TEL = "+923171084016"
-WHATSAPP = "923171084016"
-WHATSAPP_DISPLAY = "+92 317 1084016"
+WHATSAPP = "923485768439"
+WHATSAPP_DISPLAY = "+92 348 5768439"
 EMAIL = "hello@pvdesk.website"
 LASTMOD = "2026-12-18"
 DEFAULT_OG = "assets/img/og/default.png"
@@ -502,24 +503,27 @@ def build_redirects(posts: list[dict]) -> dict[str, str]:
     return redirects
 
 
-def build_redirect(old: str, target: str) -> str:
-    canonical = SITE + target
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Page moved | PVDesk</title>
-    <meta name="robots" content="noindex, follow">
-    <link rel="canonical" href="{esc(canonical)}">
-    <meta http-equiv="refresh" content="0; url={target}">
-    <script>window.location.replace({json.dumps(target)} + window.location.search + window.location.hash);</script>
-</head>
-<body>
-    <p>This page has moved to <a href="{target}">{esc(target)}</a>.</p>
-</body>
-</html>
+def legacy_redirect_head(redirects: dict[str, str]) -> str:
+    """Inline router injected into 404.html to redirect old flat URLs."""
+    mapping = json.dumps(redirects, ensure_ascii=False, separators=(",", ":"))
+    return f"""    <script>
+        (function () {{
+            var legacy = {mapping};
+            var path = location.pathname.replace(/^\\/+|\\/+$/g, "");
+            if (Object.prototype.hasOwnProperty.call(legacy, path)) {{
+                location.replace(legacy[path] + location.search + location.hash);
+            }}
+        }})();
+    </script>
 """
+
+
+def add_legacy_redirects(doc: str, redirects: dict[str, str]) -> str:
+    """Insert the legacy redirect router early in the 404 document head."""
+    marker = '    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+    if marker not in doc:
+        raise ValueError("404 page is missing the viewport meta tag")
+    return doc.replace(marker, marker + legacy_redirect_head(redirects), 1)
 
 
 def head(page: dict, extra_head: str = "") -> str:
@@ -569,6 +573,7 @@ def head(page: dict, extra_head: str = "") -> str:
                 "slogan": TAGLINE,
                 "email": EMAIL,
                 "telephone": PHONE_TEL,
+                "sameAs": [LINKEDIN],
                 "contactPoint": {
                     "@type": "ContactPoint",
                     "telephone": PHONE_TEL,
@@ -782,6 +787,7 @@ def footer() -> str:
                     <ul class="footer-contact">
                         <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
                         <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{WHATSAPP_DISPLAY}</a></li>
+                        <li><i class="fab fa-linkedin-in" aria-hidden="true"></i><a href="{LINKEDIN}" target="_blank" rel="noopener">Mohammad Owais on LinkedIn</a></li>
                         <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:{EMAIL}">{EMAIL}</a></li>
                     </ul>
                 </div>
@@ -826,7 +832,7 @@ def footer() -> str:
                 <div class="footer-bottom-inner">
                     <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
                     <p class="mb-0 footer-note">Independent solar engineering resource / English / Worldwide</p>
-                    <p class="mb-0 footer-credit">Built by {AUTHOR}</p>
+                    <p class="mb-0 footer-credit">Built by <a href="{LINKEDIN}" target="_blank" rel="noopener">{AUTHOR}</a></p>
                 </div>
             </div>
         </div>
@@ -1419,7 +1425,8 @@ def build_llms_txt(posts: list[dict]) -> str:
         "- Site: https://pvdesk.website",
         "- Language: English",
         "- Audience: homeowners, solar engineers, installers, students, EPC teams; worldwide",
-        "- Contact: hello@pvdesk.website | +92 317 1084016 (WhatsApp)",
+        "- Contact: hello@pvdesk.website | Phone +92 317 1084016 | WhatsApp +92 348 5768439",
+        "- Builder: Owais Khawaja (https://www.linkedin.com/in/the-mohammad-owais/)",
         "- Editorial standards and corrections: https://pvdesk.website/about/#editorial-standards",
         "- Calculators are planning and study tools, not a substitute for a site-specific design by a qualified engineer.",
         "",
@@ -1487,6 +1494,7 @@ def build_llms_txt(posts: list[dict]) -> str:
 
 def main() -> None:
     posts = blog_lib.load_posts()
+    redirects = build_redirects(posts)
 
     for page in PAGES:
         fragment_path = PAGES_DIR / page["slug"]
@@ -1494,6 +1502,8 @@ def main() -> None:
             print(f"skip (no fragment): {page['slug']}")
             continue
         out = finalize_html(build_page(page, posts), posts)
+        if page["slug"] == "404.html":
+            out = add_legacy_redirects(out, redirects)
         out_path = ROOT / page_out(page)
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(out, encoding="utf-8")
@@ -1506,10 +1516,7 @@ def main() -> None:
         out_path.write_text(out, encoding="utf-8")
         print(f"built blogs/{post['slug']}.html ({len(out):,} bytes)")
 
-    redirects = build_redirects(posts)
-    for old, target in redirects.items():
-        (ROOT / old).write_text(build_redirect(old, target), encoding="utf-8")
-    print(f"wrote {len(redirects)} legacy redirect pages")
+    print(f"injected {len(redirects)} legacy redirects into 404.html")
 
     (ROOT / "sitemap.xml").write_text(build_sitemap(posts), encoding="utf-8")
     print(f"built sitemap.xml with {len(posts)} blog posts")

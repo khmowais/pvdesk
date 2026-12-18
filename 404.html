@@ -5,6 +5,15 @@
     <base href="/">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            var legacy = {"calculators.html":"/calculators/","load-calculator.html":"/calculators/load-calculator.html","pv-sizing-calculator.html":"/calculators/pv-sizing-calculator.html","battery-calculator.html":"/calculators/battery-calculator.html","design-guides.html":"/guides/","solar-design-basics.html":"/guides/solar-design-basics.html","solar-tilt-angle-guide.html":"/guides/solar-tilt-angle-guide.html","solar-string-sizing-guide.html":"/guides/solar-string-sizing-guide.html","solar-cable-sizing-guide.html":"/guides/solar-cable-sizing-guide.html","solar-mounting-structures-guide.html":"/guides/solar-mounting-structures-guide.html","wind-load-solar-mounting.html":"/guides/wind-load-solar-mounting.html","battery-bank-sizing-guide.html":"/guides/battery-bank-sizing-guide.html","solar-site-survey-checklist.html":"/guides/solar-site-survey-checklist.html","blog.html":"/blogs/","solar-glossary.html":"/glossary/","about.html":"/about/","contact.html":"/contact/","work-with-us.html":"/services/work-with-us.html","privacy-policy.html":"/privacy-policy/","terms.html":"/terms/","disclaimer.html":"/disclaimer/","solar-panel-degradation-rate-guide.html":"/blogs/solar-panel-degradation-rate-guide.html","dc-ac-ratio-solar-design.html":"/blogs/dc-ac-ratio-solar-design.html","solar-inverter-sizing-guide.html":"/blogs/solar-inverter-sizing-guide.html","solar-irradiance-vs-peak-sun-hours.html":"/blogs/solar-irradiance-vs-peak-sun-hours.html","solar-performance-ratio-guide.html":"/blogs/solar-performance-ratio-guide.html","bifacial-solar-panels-design.html":"/blogs/bifacial-solar-panels-design.html","solar-shading-analysis-guide.html":"/blogs/solar-shading-analysis-guide.html","solar-panel-temperature-coefficient.html":"/blogs/solar-panel-temperature-coefficient.html","east-west-solar-array-layout.html":"/blogs/east-west-solar-array-layout.html","solar-ground-mount-spacing.html":"/blogs/solar-ground-mount-spacing.html","rooftop-solar-rail-sizing.html":"/blogs/rooftop-solar-rail-sizing.html","solar-roof-hook-installation.html":"/blogs/solar-roof-hook-installation.html","standing-seam-metal-roof-solar.html":"/blogs/standing-seam-metal-roof-solar.html","flat-roof-solar-ballast-design.html":"/blogs/flat-roof-solar-ballast-design.html","solar-ground-screw-pile-design.html":"/blogs/solar-ground-screw-pile-design.html","solar-structure-corrosion-galvanizing.html":"/blogs/solar-structure-corrosion-galvanizing.html","solar-carport-structure-design.html":"/blogs/solar-carport-structure-design.html","solar-panel-wind-uplift-roof-zones.html":"/blogs/solar-panel-wind-uplift-roof-zones.html","solar-mounting-clamp-placement.html":"/blogs/solar-mounting-clamp-placement.html","solar-structure-foundation-expansive-soil.html":"/blogs/solar-structure-foundation-expansive-soil.html","solar-battery-depth-of-discharge.html":"/blogs/solar-battery-depth-of-discharge.html","lfp-vs-nmc-solar-battery.html":"/blogs/lfp-vs-nmc-solar-battery.html","hybrid-inverter-battery-sizing.html":"/blogs/hybrid-inverter-battery-sizing.html","solar-battery-c-rate-explained.html":"/blogs/solar-battery-c-rate-explained.html","off-grid-battery-bank-wiring.html":"/blogs/off-grid-battery-bank-wiring.html","battery-temperature-derating-solar.html":"/blogs/battery-temperature-derating-solar.html","solar-battery-backup-sizing.html":"/blogs/solar-battery-backup-sizing.html","lead-acid-vs-lithium-solar-storage.html":"/blogs/lead-acid-vs-lithium-solar-storage.html","solar-dc-cable-voltage-drop.html":"/blogs/solar-dc-cable-voltage-drop.html","solar-string-fusing-guide.html":"/blogs/solar-string-fusing-guide.html","solar-surge-protection-guide.html":"/blogs/solar-surge-protection-guide.html","solar-earthing-bonding-guide.html":"/blogs/solar-earthing-bonding-guide.html","solar-mc4-connector-safety.html":"/blogs/solar-mc4-connector-safety.html","solar-ac-cable-sizing-inverter.html":"/blogs/solar-ac-cable-sizing-inverter.html","solar-rcd-rcbo-selection.html":"/blogs/solar-rcd-rcbo-selection.html","solar-dc-isolator-switch-guide.html":"/blogs/solar-dc-isolator-switch-guide.html","solar-load-audit-worksheet.html":"/blogs/solar-load-audit-worksheet.html","solar-system-size-kwh-to-kwp.html":"/blogs/solar-system-size-kwh-to-kwp.html","off-grid-solar-system-sizing.html":"/blogs/off-grid-solar-system-sizing.html","solar-payback-period-calculation.html":"/blogs/solar-payback-period-calculation.html","solar-panel-count-roof-area.html":"/blogs/solar-panel-count-roof-area.html","grid-tied-vs-hybrid-vs-off-grid.html":"/blogs/grid-tied-vs-hybrid-vs-off-grid.html","solar-system-monitoring-metrics.html":"/blogs/solar-system-monitoring-metrics.html","solar-hot-spot-diagnosis.html":"/blogs/solar-hot-spot-diagnosis.html","solar-pid-degradation-fix.html":"/blogs/solar-pid-degradation-fix.html","solar-soiling-cleaning-frequency.html":"/blogs/solar-soiling-cleaning-frequency.html","solar-inverter-derating-troubleshooting.html":"/blogs/solar-inverter-derating-troubleshooting.html","solar-ground-fault-troubleshooting.html":"/blogs/solar-ground-fault-troubleshooting.html","solar-microcrack-causes-inspection.html":"/blogs/solar-microcrack-causes-inspection.html","solar-system-underperformance-diagnosis.html":"/blogs/solar-system-underperformance-diagnosis.html"};
+            var path = location.pathname.replace(/^\/+|\/+$/g, "");
+            if (Object.prototype.hasOwnProperty.call(legacy, path)) {
+                location.replace(legacy[path] + location.search + location.hash);
+            }
+        })();
+    </script>
     <title>Page Not Found | PVDesk</title>
     <meta name="description" content="The page you were looking for could not be found on PVDesk. Browse the calculators, design guides and blog to find what you need.">
     <meta name="keywords" content="">
@@ -70,6 +79,9 @@
           "slogan": "Solar design, structures and calculators",
           "email": "hello@pvdesk.website",
           "telephone": "+923171084016",
+          "sameAs": [
+            "https://www.linkedin.com/in/the-mohammad-owais/"
+          ],
           "contactPoint": {
             "@type": "ContactPoint",
             "telephone": "+923171084016",
@@ -133,7 +145,7 @@
             <div class="d-flex align-items-center justify-content-between py-2">
                 <div class="d-flex align-items-center">
                     <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
-                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923485768439" target="_blank" rel="noopener">+92 348 5768439</a></span>
                     <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
                 </div>
                 <div class="d-flex align-items-center">
@@ -203,8 +215,8 @@
                     <a class="navbar-mobile-contact" href="tel:+923171084016">
                         <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
                     </a>
-                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
-                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923485768439?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 348 5768439</span>
                     </a>
                     <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
                         <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
@@ -299,7 +311,8 @@
                         installers, students and EPC teams, worldwide.</p>
                     <ul class="footer-contact">
                         <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
-                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923485768439" target="_blank" rel="noopener">+92 348 5768439</a></li>
+                        <li><i class="fab fa-linkedin-in" aria-hidden="true"></i><a href="https://www.linkedin.com/in/the-mohammad-owais/" target="_blank" rel="noopener">Mohammad Owais on LinkedIn</a></li>
                         <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></li>
                     </ul>
                 </div>
@@ -344,7 +357,7 @@
                 <div class="footer-bottom-inner">
                     <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
                     <p class="mb-0 footer-note">Independent solar engineering resource / English / Worldwide</p>
-                    <p class="mb-0 footer-credit">Built by Owais Khawaja</p>
+                    <p class="mb-0 footer-credit">Built by <a href="https://www.linkedin.com/in/the-mohammad-owais/" target="_blank" rel="noopener">Owais Khawaja</a></p>
                 </div>
             </div>
         </div>
@@ -352,7 +365,7 @@
     <!-- Footer End -->
 
     <!-- Floating WhatsApp (desktop and tablet) -->
-    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+    <a href="https://wa.me/923485768439?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
         <i class="fab fa-whatsapp" aria-hidden="true"></i>
     </a>
 
@@ -362,7 +375,7 @@
     <!-- Mobile Action Bar -->
     <nav class="mobile-action-bar" aria-label="Quick actions">
         <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
-        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923485768439?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
         <a class="mob-action" href="/calculators/"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
         <a class="mob-action mob-action-accent" href="/guides/"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
     </nav>

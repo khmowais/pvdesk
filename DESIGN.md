@@ -222,8 +222,8 @@ the repository root and section folders for GitHub Pages branch-root deployment.
 - `content/pages/index.html`, `content/pages/solar-glossary.html`,
   `content/pages/blog.html`, `content/pages/services.html` and the six service
   fragments in `content/pages/` — primary new layouts
-- `src/build.py` — shared head/nav/footer, section-folder URL map, legacy
-  redirect stubs, blog renderer, sitemap, feed, llms.txt
+- `src/build.py` — shared head/nav/footer, section-folder URL map, 404 legacy
+  redirect router, blog renderer, sitemap, feed, llms.txt
 
 ## Pre-ship critique checklist
 
@@ -237,7 +237,7 @@ the repository root and section folders for GitHub Pages branch-root deployment.
       cookie notice sits above the bar.
 - [ ] Hero animation respects reduced motion; no content hidden when JS fails.
 - [ ] Every generated page passes `python3 src/audit.py` with 0 errors/warnings.
-- [ ] Nested folder URLs, legacy root redirect stubs and new article figures render
-      cleanly at 360–1440px with no horizontal overflow.
+- [ ] Nested folder URLs, the 404 legacy redirect router and new article figures
+      render cleanly at 360–1440px with no horizontal overflow.
 - [ ] Live deploy checked over HTTPS (nested pages, redirects, sitemap, feed,
       llms.txt, OG images, 404) and Slop Check remains 0.

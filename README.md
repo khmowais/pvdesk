@@ -24,9 +24,11 @@ truth for styling; the old template libraries and animation CSS have been remove
 ## Pages
 
 All indexable content lives in section folders so URLs read like a manual, not a
-flat list of files. Every old flat `*.html` URL remains as a lightweight redirect
-stub (`noindex, follow`, canonical to the new URL, meta refresh and JavaScript
-that preserves the query string and hash).
+flat list of files. Legacy flat `*.html` URLs are handled by a compact client-side
+router inside `404.html`: no root stub files exist. On GitHub Pages, unknown paths
+serve `404.html` (HTTP 404, `noindex`), and the inline head script immediately
+forwards known old paths to their new URLs while preserving the query string and
+hash.
 
 | Page | Output file / folder |
 | --- | --- |
@@ -44,23 +46,24 @@ that preserves the query string and hash).
 | Contact | `contact/index.html` |
 | Legal | `privacy-policy/index.html`, `terms/index.html`, `disclaimer/index.html` |
 | Not found | `404.html` |
-| Legacy root URLs | redirect stubs generated at the repository root |
+| Legacy root URLs | client-side redirect map inside `404.html` (no root stub files) |
 
 ## Repository layout
 
 The public site is generated into the repository root and section folders because
-GitHub Pages publishes the `main` branch from `/ (root)`. Editable sources live in
-`src/`, `content/` and `assets/`; generated HTML at the root and in the section
-folders should not be edited by hand.
+GitHub Pages publishes the `main` branch from `/ (root)`. The root stays small:
+only `index.html`, `404.html` (which also hosts the legacy redirect router),
+public section folders, `assets/`, editable sources in `src/` and `content/`, SEO
+and deployment files, and docs. Generated HTML should not be edited by hand.
 
 ```
-├── index.html, 404.html      generated root pages
+├── index.html                generated home page
+├── 404.html                  generated not-found page + legacy URL redirect router
 ├── blogs/                    blog hub + 55 generated articles
 ├── guides/                   guides hub + 8 generated guides
 ├── calculators/              calculators hub + 3 generated calculators
 ├── services/                 services hub + 7 generated service pages
 ├── glossary/, about/, contact/, privacy-policy/, terms/, disclaimer/
-├── *.html (root legacy)      generated noindex redirect stubs for old flat URLs
 ├── assets/
 │   ├── css/
 │   │   ├── bootstrap.min.css
@@ -78,9 +81,9 @@ folders should not be edited by hand.
 │   ├── blogs/*.md             blog article sources + metadata
 │   └── reference/pv-desk.pdf  source PDF brief for the PDF-derived articles
 ├── src/
-│   ├── build.py               page/blog builder, URL map, redirects, metadata, JSON-LD, sitemap, feed, llms.txt
+│   ├── build.py               page/blog builder, URL map, 404 redirect router, metadata, JSON-LD, sitemap, feed, llms.txt
 │   ├── blog_lib.py            blog Markdown parser and renderer
-│   └── audit.py               SEO / AEO / accessibility / link / redirect audit
+│   └── audit.py               SEO / AEO / accessibility / link / redirect-router audit
 ├── .nojekyll                  serve built static files without Jekyll
 ├── feed.xml, llms.txt, sitemap.xml, robots.txt, CNAME, ads.txt
 ├── DESIGN.md                  design plan and visual system rules
@@ -110,11 +113,11 @@ Fragment markers:
 - `<!--HEAD--> … <!--/HEAD-->` — extra `<head>` content (page JSON-LD, meta tags)
 - `<!--SCRIPTS--> … <!--/SCRIPTS-->` — page-specific `<script>` tags
 
-The build also regenerates `sitemap.xml`, `feed.xml`, `llms.txt`, the legacy
-root redirect stubs, the blog index, the homepage blog teaser, related-reading
-sections on core guides, and every blog article. Pages or posts marked
-`legacy=False` (in `PAGES`) or `legacy: false` (in blog front matter) are treated
-as new URLs and get no root redirect stub.
+The build also regenerates `sitemap.xml`, `feed.xml`, `llms.txt`, the inline
+legacy redirect router inside `404.html`, the blog index, the homepage blog
+teaser, related-reading sections on core guides, and every blog article. Pages or
+posts marked `legacy=False` (in `PAGES`) or `legacy: false` (in blog front matter)
+are treated as new URLs and are excluded from the legacy redirect map.
 
 ## Blog posts
 
@@ -185,8 +188,8 @@ python3 src/build.py
 python3 src/audit.py
 ```
 
-`src/audit.py` fails on missing/unexpected generated HTML, missing or malformed
-legacy redirect stubs, missing/duplicate metadata, invalid JSON-LD, missing
+`src/audit.py` fails on missing/unexpected generated HTML, a stale 404 legacy
+redirect router, missing/duplicate metadata, invalid JSON-LD, missing
 Breadcrumb or page-type schema, broken local links/anchors, duplicate IDs, missing
 image alt text, sitemap/feed/llms mismatches, stale template artifacts and other
 regressions. It exits 0 only when errors and warnings are zero.
@@ -205,10 +208,11 @@ python3 -m http.server 8000
 
 Open section URLs directly, for example `http://localhost:8000/blogs/`,
 `http://localhost:8000/guides/solar-design-basics.html` or
-`http://localhost:8000/services/`. Legacy stubs such as
-`http://localhost:8000/solar-design-basics.html` redirect to the new folder URL.
-Opening pages via `file://` does not resolve root-absolute links (`/assets/css/...`,
-`/assets/img/...`), so use the local HTTP server for testing.
+`http://localhost:8000/services/`. Python's built-in server returns its own
+generic 404 instead of `404.html`, so the legacy redirect router is exercised on
+GitHub Pages (or any static host configured to serve `404.html`). Opening pages via
+`file://` does not resolve root-absolute links (`/assets/css/...`, `/assets/img/...`),
+so use the local HTTP server for testing.
 
 ## Calculators
 
@@ -251,7 +255,7 @@ written scope from `contact/index.html` or WhatsApp.
   `<head>` of `src/build.py` (marked with a placeholder comment) and paste the
   exact `ads.txt` line from the AdSense account into `ads.txt`. Never invent a
   publisher ID.
-- **Contact details** — phone `+92 317 1084016`, email `hello@pvdesk.website`
+- **Contact details** — phone `+92 317 1084016`, WhatsApp `+92 348 5768439`, LinkedIn `https://www.linkedin.com/in/the-mohammad-owais/`, email `hello@pvdesk.website`
   (referenced in `assets/js/calculator.js`, `assets/js/pv-sizing.js`, `assets/js/battery-sizing.js`,
   `assets/js/enquiry-form.js`, page fragments and `src/build.py`).
 
@@ -280,11 +284,11 @@ for f in assets/js/*.js; do node --check "$f"; done
 Manual browser checks before release: home hero animation and reduced-motion path,
 hero sizer and sizing-desk tabs, mobile navigation and action bar, all three
 calculators, blog filter/search and deep links, nested article/guide/service
-pages, article figures, legacy redirects, reading progress, contact/enquiry form,
+pages, article figures, the 404 legacy redirect router, reading progress, contact/enquiry form,
 and 360–1440px layouts.
 
 ## Credits
 
-Designed and built by **Owais Khawaja** for PVDesk. Fonts: Bricolage Grotesque,
+Designed and built by [Owais Khawaja](https://www.linkedin.com/in/the-mohammad-owais/) for PVDesk. Fonts: Bricolage Grotesque,
 IBM Plex Sans and IBM Plex Mono under the SIL Open Font License. Third-party
 libraries (Bootstrap, Font Awesome, jQuery) retain their own licences.

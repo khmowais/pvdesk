@@ -112,7 +112,7 @@
         ].join("\n");
 
         byId("pv-summary").textContent = summary;
-        byId("pv-whatsapp").href = "https://wa.me/923171084016?text=" + encodeURIComponent(summary);
+        byId("pv-whatsapp").href = "https://wa.me/923485768439?text=" + encodeURIComponent(summary);
     }
 
     function init() {
