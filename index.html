@@ -31,20 +31,20 @@
     <meta name="twitter:image:alt" content="PVDesk: solar design, structures and calculators">
 
     <!-- Favicon -->
-    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="img/favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="img/logo-192.png">
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/img/logo-192.png">
 
     <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
-    <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
 
     <!-- Bootstrap + PVDesk stylesheet -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
     <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="https://pvdesk.website/feed.xml">
 
     <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
@@ -83,7 +83,10 @@
             "Solar mounting structures",
             "Wind loading on solar arrays",
             "Solar battery bank sizing",
-            "Solar cable sizing and protection"
+            "Solar cable sizing and protection",
+            "Solar panel cleaning and maintenance",
+            "Solar inverter cooling maintenance",
+            "MC4 connector replacement and DC fault diagnosis"
           ]
         },
         {
@@ -156,8 +159,8 @@
     <!-- Navbar Start -->
     <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
         <div class="container">
-            <a href="index.html" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
-                <img src="img/logo-mark.svg" alt="" width="40" height="40">
+            <a href="/" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="/img/logo-mark.svg" alt="" width="40" height="40">
                 <span class="brand-word">PV<span>Desk</span></span>
             </a>
             <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
@@ -165,53 +168,61 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarCollapse">
                 <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
-                    <li class="nav-item"><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+                    <li class="nav-item"><a href="/" class="nav-link active" aria-current="page">Home</a></li>
                     <li class="nav-item dropdown">
-                        <a href="calculators.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <a href="/calculators/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
                         <div class="dropdown-menu bg-light m-0">
-                            <a class="dropdown-item" href="load-calculator.html">Solar Load Calculator</a>
-                            <a class="dropdown-item" href="pv-sizing-calculator.html">PV Array Sizing</a>
-                            <a class="dropdown-item" href="battery-calculator.html">Battery Bank Sizing</a>
+                            <a class="dropdown-item" href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="/calculators/pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
                             <div class="dropdown-divider"></div>
-                            <a class="dropdown-item" href="calculators.html">All Calculators</a>
-                        </div>
-                    </li>
-                    <li class="nav-item"><a href="design-guides.html" class="nav-link">Guides</a></li>
-                    <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
-                    <li class="nav-item dropdown">
-                        <a href="design-guides.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Design</a>
-                        <div class="dropdown-menu bg-light m-0">
-                            <a class="dropdown-item" href="solar-design-basics.html">PV System Design Basics</a>
-                            <a class="dropdown-item" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
-                            <a class="dropdown-item" href="solar-string-sizing-guide.html">String Sizing</a>
-                            <a class="dropdown-item" href="solar-cable-sizing-guide.html">Cable Sizing</a>
-                            <a class="dropdown-item" href="solar-glossary.html">Solar Glossary</a>
+                            <a class="dropdown-item" href="/calculators/">All Calculators</a>
                         </div>
                     </li>
                     <li class="nav-item dropdown">
-                        <a href="solar-mounting-structures-guide.html" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Structures</a>
+                        <a href="/guides/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Guides</a>
                         <div class="dropdown-menu bg-light m-0">
-                            <a class="dropdown-item" href="solar-mounting-structures-guide.html">Mounting Structures Guide</a>
-                            <a class="dropdown-item" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                            <a class="dropdown-item" href="/guides/">All design guides</a>
+                            <a class="dropdown-item" href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                            <a class="dropdown-item" href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                            <a class="dropdown-item" href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                            <a class="dropdown-item" href="/glossary/">Solar Glossary</a>
                         </div>
                     </li>
-                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
-                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="/services/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/services/">All services</a>
+                            <a class="dropdown-item" href="/services/solar-design-review.html">Solar design review</a>
+                            <a class="dropdown-item" href="/services/solar-panel-cleaning.html">Panel cleaning &amp; washing</a>
+                            <a class="dropdown-item" href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                            <a class="dropdown-item" href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                            <a class="dropdown-item" href="/services/solar-fault-diagnosis.html">Fault diagnosis &amp; clearing</a>
+                            <a class="dropdown-item" href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                            <a class="dropdown-item" href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="/blogs/" class="nav-link">Blog</a></li>
+                    <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
                 </ul>
-                <a href="contact.html#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Design Quote<i class="fas fa-arrow-right ms-3"></i></a>
+                <a href="/contact/#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Quote<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
                 <div class="navbar-extra">
                     <p class="navbar-extra-title">Talk to PVDesk</p>
                     <a class="navbar-mobile-contact" href="tel:+923171084016">
                         <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
                     </a>
-                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016" target="_blank" rel="noopener">
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
                         <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
                     </a>
                     <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
                         <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
                     </a>
-                    <a class="navbar-mobile-contact" href="work-with-us.html">
-                        <i class="fas fa-drafting-compass"></i><span>Work With Us</span>
+                    <a class="navbar-mobile-contact" href="/services/">
+                        <i class="fas fa-tools"></i><span>Services &amp; maintenance</span>
                     </a>
                 </div>
             </div>
@@ -239,17 +250,17 @@
                         from the first estimate to the final check.
                     </p>
                     <div class="hero-actions hero-rise" style="--d: .52s">
-                        <a href="calculators.html" class="btn btn-accent hero-btn">
+                        <a href="/calculators/" class="btn btn-accent hero-btn">
                             Open the calculators<i class="fas fa-arrow-right" aria-hidden="true"></i>
                         </a>
-                        <a href="design-guides.html" class="btn hero-btn hero-btn-ghost">
+                        <a href="/guides/" class="btn hero-btn hero-btn-ghost">
                             Read the design guides
                         </a>
                     </div>
                     <ul class="hero-facts hero-rise" style="--d: .62s">
                         <li><strong>3</strong> free calculators</li>
                         <li><strong>8</strong> in-depth guides</li>
-                        <li><strong>50</strong> field articles</li>
+                        <li><strong>55</strong> field articles</li>
                         <li>No sign-up / nothing uploaded</li>
                     </ul>
                 </div>
@@ -351,7 +362,7 @@
                         </div>
                         <figcaption class="sizer-hint" id="hero-sizer-hint">
                             Move the controls to resize the worked example.
-                            <a href="pv-sizing-calculator.html">Open the full PV sizing calculator</a>.
+                            <a href="/calculators/pv-sizing-calculator.html">Open the full PV sizing calculator</a>.
                         </figcaption>
                         <p class="visually-hidden" id="hero-sizer-status" aria-live="polite"></p>
                     </figure>
@@ -374,7 +385,7 @@
                             after sunset.</p>
                         <p>Each tool runs instantly in your browser, shows the formula it uses and keeps your inputs
                             on your device. No sign-up, nothing uploaded.</p>
-                        <a href="calculators.html" class="text-link">See how the calculators work<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="/calculators/" class="text-link">See how the calculators work<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
                 </div>
                 <div class="col-lg-8">
@@ -406,7 +417,7 @@
                                 </div>
                                 <div class="desk-panel-foot">
                                     <span class="desk-note">Start with how much energy you use each day.</span>
-                                    <a class="btn btn-ink" href="load-calculator.html">Open the load calculator<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                                    <a class="btn btn-ink" href="/calculators/load-calculator.html">Open the load calculator<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
                                 </div>
                             </article>
                             <article class="desk-panel" id="desk-panel-pv" role="tabpanel" aria-labelledby="desk-tab-pv" hidden>
@@ -433,7 +444,7 @@
                                 </div>
                                 <div class="desk-panel-foot">
                                     <span class="desk-note">Turn daily kWh into kWp, panels and roof area.</span>
-                                    <a class="btn btn-ink" href="pv-sizing-calculator.html">Open the PV sizing calculator<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                                    <a class="btn btn-ink" href="/calculators/pv-sizing-calculator.html">Open the PV sizing calculator<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
                                 </div>
                             </article>
                             <article class="desk-panel" id="desk-panel-battery" role="tabpanel" aria-labelledby="desk-tab-battery" hidden>
@@ -459,7 +470,7 @@
                                 </div>
                                 <div class="desk-panel-foot">
                                     <span class="desk-note">Size storage for autonomy, depth of discharge and voltage.</span>
-                                    <a class="btn btn-ink" href="battery-calculator.html">Open the battery calculator<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                                    <a class="btn btn-ink" href="/calculators/battery-calculator.html">Open the battery calculator<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
                                 </div>
                             </article>
                         </div>
@@ -491,10 +502,10 @@
                     structure, shading and maintenance. No jargon walls, no invented figures, no sales pitch.</p>
             </div>
             <div class="statement-links" aria-label="What you will find on PVDesk">
-                <a href="solar-design-basics.html">Solar design</a>
-                <a href="solar-mounting-structures-guide.html">Mounting structures</a>
-                <a href="calculators.html">Working calculators</a>
-                <a href="about.html">Learning &amp; work</a>
+                <a href="/guides/solar-design-basics.html">Solar design</a>
+                <a href="/guides/solar-mounting-structures-guide.html">Mounting structures</a>
+                <a href="/calculators/">Working calculators</a>
+                <a href="/about/">Learning &amp; work</a>
             </div>
         </div>
     </section>
@@ -509,30 +520,30 @@
                 <div class="home-head-side">
                     <p>Original, practical guides with formulas, tables and worked examples you can apply on a real
                         project.</p>
-                    <a href="design-guides.html" class="btn btn-outline-ink">All design guides<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                    <a href="/guides/" class="btn btn-outline-ink">All design guides<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
                 </div>
             </div>
             <div class="row g-4">
                 <div class="col-lg-7">
                     <article class="feature-guide">
-                        <a href="solar-design-basics.html" class="feature-guide-media">
-                            <img src="img/img-600x400-1.jpg" alt="Rooftop solar array used to illustrate PV system design steps" loading="lazy" width="600" height="400">
+                        <a href="/guides/solar-design-basics.html" class="feature-guide-media">
+                            <img src="/img/img-600x400-1.jpg" alt="Rooftop solar array used to illustrate PV system design steps" loading="lazy" width="600" height="400">
                         </a>
                         <div class="feature-guide-body">
-                            <h3><a href="solar-design-basics.html">How to Design a Grid-Tied Solar PV System: Step by Step</a></h3>
+                            <h3><a href="/guides/solar-design-basics.html">How to Design a Grid-Tied Solar PV System: Step by Step</a></h3>
                             <p>From energy consumption to array size, inverter selection, string layout and production
                                 estimate, with a worked example you can follow from load to generation.</p>
                             <div class="feature-guide-foot">
                                 <span class="plain-meta">Solar Design / Foundation guide</span>
-                                <a class="guide-more" href="solar-design-basics.html">Read the guide<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                <a class="guide-more" href="/guides/solar-design-basics.html">Read the guide<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                             </div>
                         </div>
                     </article>
                 </div>
                 <div class="col-lg-5">
                     <div class="guide-picks">
-                        <a class="guide-pick" href="solar-mounting-structures-guide.html">
-                            <span class="guide-pick-media"><img src="img/img-600x400-4.jpg" alt="Solar panels mounted on a rooftop structure" loading="lazy" width="600" height="400"></span>
+                        <a class="guide-pick" href="/guides/solar-mounting-structures-guide.html">
+                            <span class="guide-pick-media"><img src="/img/img-600x400-4.jpg" alt="Solar panels mounted on a rooftop structure" loading="lazy" width="600" height="400"></span>
                             <span class="guide-pick-copy">
                                 <h3>Solar Mounting Structures: Types, Materials and Design</h3>
                                 <p>Roof rail, ballasted, ground-mount and elevated systems, plus materials, corrosion and waterproofing.</p>
@@ -540,7 +551,7 @@
                             </span>
                         </a>
                         <div class="guide-pick-more">
-                            <p>Also in the guide library: <a href="solar-string-sizing-guide.html">Solar String Sizing</a>, <a href="solar-tilt-angle-guide.html">Optimum Tilt Angle and Azimuth</a>, <a href="solar-cable-sizing-guide.html">Solar Cable Sizing</a>, <a href="wind-load-solar-mounting.html">Wind Load and Uplift</a>, <a href="battery-bank-sizing-guide.html">Battery Bank Sizing</a> and the <a href="solar-site-survey-checklist.html">Site Survey Checklist</a>.</p>
+                            <p>Also in the guide library: <a href="/guides/solar-string-sizing-guide.html">Solar String Sizing</a>, <a href="/guides/solar-tilt-angle-guide.html">Optimum Tilt Angle and Azimuth</a>, <a href="/guides/solar-cable-sizing-guide.html">Solar Cable Sizing</a>, <a href="/guides/wind-load-solar-mounting.html">Wind Load and Uplift</a>, <a href="/guides/battery-bank-sizing-guide.html">Battery Bank Sizing</a> and the <a href="/guides/solar-site-survey-checklist.html">Site Survey Checklist</a>.</p>
                         </div>
                     </div>
                 </div>
@@ -550,37 +561,60 @@
     <!-- Guides End -->
 
 
+    <!-- Services Start -->
+    <section class="home-services" aria-labelledby="services-heading">
+        <div class="container">
+            <div class="home-services-inner">
+                <h2 id="services-heading">After the install, the desk stays open.</h2>
+                <div class="home-services-side">
+                    <p>Independent design reviews and practical maintenance for existing solar systems, arranged through experienced local technicians.</p>
+                    <div class="services-links" aria-label="Solar design and maintenance services">
+                        <a href="/services/solar-panel-cleaning.html"><i class="fas fa-tint" aria-hidden="true"></i>Panel washing</a>
+                        <a href="/services/inverter-cleaning.html"><i class="fas fa-fan" aria-hidden="true"></i>Inverter cleaning</a>
+                        <a href="/services/mc4-connector-replacement.html"><i class="fas fa-plug" aria-hidden="true"></i>MC4 replacement</a>
+                        <a href="/services/solar-fault-diagnosis.html"><i class="fas fa-bolt" aria-hidden="true"></i>Fault diagnosis</a>
+                        <a href="/services/solar-maintenance-plan.html"><i class="fas fa-clipboard-check" aria-hidden="true"></i>Annual maintenance</a>
+                        <a href="/services/solar-design-review.html"><i class="fas fa-search" aria-hidden="true"></i>Design review</a>
+                    </div>
+                    <a href="/services/" class="services-more">All services and how booking works<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Services End -->
+
+
     <!-- Blog Start -->
     <section class="section-pad field-notes" aria-labelledby="blog-heading">
         <div class="container">
             <div class="notes-head">
                 <h2 id="blog-heading">Field notes from the solar desk</h2>
-                <a href="blog.html" class="text-link">Browse all 50 articles<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                <a href="/blogs/" class="text-link">Browse all 55 articles<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             </div>
-            <p class="notes-intro">50 practical articles on design, structures, storage, protection,
+            <p class="notes-intro">55 practical articles on design, structures, storage, protection,
                 planning and troubleshooting. Each one is built around a single decision, with the numbers behind it.</p>
             <div class="field-notes-grid">
-                <a class="home-note" href="solar-panel-degradation-rate-guide.html">
-                    <h3>Solar Panel Degradation Rate: What 0.5% per Year Means</h3>
-                    <p>How solar panel degradation works, typical annual rates, linear vs compounded loss, and how to model 25 years of output in your design and payback calculations.</p>
+                <a class="home-note" href="/blogs/how-a-solar-system-works.html">
+                    <h3>How a Solar System Works: From Sunlight to Your Ceiling Fan</h3>
+                    <p>Follow sunlight from the roof to your ceiling fan in five steps, see how a solar home runs day to night, and compare on-grid, off-grid and hybrid systems.</p>
                     <span class="home-note-foot">
-                        <span class="home-note-meta">Design &amp; Sizing / 7 min read</span>
+                        <span class="home-note-meta">Solar Basics / 8 min read</span>
                         <span class="home-note-more">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </span>
                 </a>
-                <a class="home-note" href="rooftop-solar-rail-sizing.html">
-                    <h3>Rooftop Solar Rail Sizing: Span, Loads and Deflection</h3>
-                    <p>Size rooftop mounting rails properly: load path, wind and snow combinations, span limits, a worked bending and deflection check, and clamp placement rules.</p>
+                <a class="home-note" href="/blogs/solar-panel-ratings-explained.html">
+                    <h3>Solar Panel Ratings Explained: Watts, Volts and Daily Energy</h3>
+                    <p>Read a solar panel datasheet: Pmax, Vmp, Imp, Voc, Isc and efficiency explained, STC and heat losses, a 580 W daily energy example and buying tips.</p>
                     <span class="home-note-foot">
-                        <span class="home-note-meta">Structures &amp; Mounting / 8 min read</span>
+                        <span class="home-note-meta">Solar Basics / 9 min read</span>
                         <span class="home-note-more">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </span>
                 </a>
-                <a class="home-note" href="solar-hot-spot-diagnosis.html">
-                    <h3>Solar Hot Spots: Causes, Thermal Imaging and Prevention</h3>
-                    <p>Hot spots form from shading, cracked cells and failed bypass diodes. Learn how thermal imaging and I-V tracing separate a fault from normal warmth.</p>
+                <a class="home-note" href="/blogs/solar-mounting-structures-types-installation.html">
+                    <h3>Solar Mounting Structures: Types, Materials and Installation</h3>
+                    <p>Solar mounting structures explained: pitched, flat-roof, ground-mount and tracker designs, aluminium vs galvanized steel, foundations, parts and installation.</p>
                     <span class="home-note-foot">
-                        <span class="home-note-meta">Maintenance &amp; Troubleshooting / 8 min read</span>
+                        <span class="home-note-meta">Structures &amp; Mounting / 10 min read</span>
                         <span class="home-note-more">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </span>
                 </a>
@@ -596,7 +630,7 @@
             <div class="audience-grid row g-0">
                 <div class="col-lg-5">
                     <div class="audience-photo">
-                        <img src="img/about.jpg" alt="Technicians installing solar panels on a rooftop" loading="lazy" width="1000" height="1000">
+                        <img src="/img/about.jpg" alt="Technicians installing solar panels on a rooftop" loading="lazy" width="1000" height="1000">
                     </div>
                 </div>
                 <div class="col-lg-7">
@@ -605,7 +639,7 @@
                         <p class="audience-lead">From the first bill check to the final roof fix, PVDesk speaks to
                             everyone who has to make the numbers work.</p>
                         <div class="audience-list">
-                            <a href="load-calculator.html" class="audience-row">
+                            <a href="/calculators/load-calculator.html" class="audience-row">
                                 <span class="audience-icon" aria-hidden="true"><i class="fas fa-home"></i></span>
                                 <span>
                                     <h3>Homeowners planning solar</h3>
@@ -613,7 +647,7 @@
                                         can ask better questions.</p>
                                 </span>
                             </a>
-                            <a href="solar-design-basics.html" class="audience-row">
+                            <a href="/guides/solar-design-basics.html" class="audience-row">
                                 <span class="audience-icon" aria-hidden="true"><i class="fas fa-drafting-compass"></i></span>
                                 <span>
                                     <h3>Solar engineers &amp; designers</h3>
@@ -621,7 +655,7 @@
                                         tools without downloading anything.</p>
                                 </span>
                             </a>
-                            <a href="solar-mounting-structures-guide.html" class="audience-row">
+                            <a href="/guides/solar-mounting-structures-guide.html" class="audience-row">
                                 <span class="audience-icon" aria-hidden="true"><i class="fas fa-tools"></i></span>
                                 <span>
                                     <h3>Installers &amp; technicians</h3>
@@ -629,7 +663,7 @@
                                         roof and at the inverter.</p>
                                 </span>
                             </a>
-                            <a href="design-guides.html" class="audience-row">
+                            <a href="/guides/" class="audience-row">
                                 <span class="audience-icon" aria-hidden="true"><i class="fas fa-user-graduate"></i></span>
                                 <span>
                                     <h3>Students &amp; EPC teams</h3>
@@ -664,7 +698,7 @@
                     roof details or calculator summary and we will connect you with the right help, from a quick
                     sizing check to a full design package.</p>
                 <div class="cta-sun-actions">
-                    <a href="work-with-us.html" class="btn btn-ink">Work With Us<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                    <a href="/services/work-with-us.html" class="btn btn-ink">Work With Us<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
                     <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20design." target="_blank" rel="noopener" class="btn btn-outline-ink"><i class="fab fa-whatsapp me-2" aria-hidden="true"></i>WhatsApp 0317 1084016</a>
                 </div>
             </div>
@@ -681,7 +715,7 @@
                     <h2 id="faq-heading" class="faq-heading mb-3">Common questions</h2>
                     <p class="text-muted-2 mb-4">If your question is not covered here, send it over on WhatsApp or
                         use the contact page.</p>
-                    <a href="contact.html" class="btn btn-primary py-3 px-4">Ask a question<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                    <a href="/contact/" class="btn btn-primary py-3 px-4">Ask a question<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
                 </div>
                 <div class="col-lg-8">
                     <div class="accordion faq-accordion" id="homeFaq">
@@ -693,9 +727,9 @@
                             </h2>
                             <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#homeFaq">
                                 <div class="accordion-body">
-                                    Yes. The <a href="load-calculator.html">Solar Load Calculator</a>,
-                                    <a href="pv-sizing-calculator.html">PV Array Sizing Calculator</a> and
-                                    <a href="battery-calculator.html">Battery Bank Sizing Calculator</a> are free,
+                                    Yes. The <a href="/calculators/load-calculator.html">Solar Load Calculator</a>,
+                                    <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a> and
+                                    <a href="/calculators/battery-calculator.html">Battery Bank Sizing Calculator</a> are free,
                                     run entirely in your browser and do not require an account.
                                 </div>
                             </div>
@@ -710,7 +744,7 @@
                                 <div class="accordion-body">
                                     They are designed for early-stage planning, budgeting and study. Final designs
                                     should always be confirmed by a qualified engineer against local codes, site
-                                    conditions and manufacturer data. See our <a href="disclaimer.html">engineering disclaimer</a>.
+                                    conditions and manufacturer data. See our <a href="/disclaimer/">engineering disclaimer</a>.
                                 </div>
                             </div>
                         </div>
@@ -767,8 +801,8 @@
         <div class="container footer-main">
             <div class="footer-top">
                 <div class="footer-brand-block">
-                    <a href="index.html" class="footer-brand" aria-label="PVDesk home">
-                        <img src="img/logo-mark.svg" alt="" width="44" height="44">
+                    <a href="/" class="footer-brand" aria-label="PVDesk home">
+                        <img src="/img/logo-mark.svg" alt="" width="44" height="44">
                         <span>PV<em>Desk</em></span>
                     </a>
                     <p class="footer-statement">Solar design, structures and calculators.</p>
@@ -783,28 +817,35 @@
                 <nav class="footer-index" aria-label="PVDesk site index">
                     <p class="footer-index-title">Explore PVDesk</p>
                     <div class="footer-all-links">
-                        <a href="load-calculator.html">Solar Load Calculator</a>
-                        <a href="pv-sizing-calculator.html">PV Array Sizing Calculator</a>
-                        <a href="battery-calculator.html">Battery Bank Sizing</a>
-                        <a href="calculators.html">All calculators</a>
-                        <a href="solar-design-basics.html">How to Design a PV System</a>
-                        <a href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
-                        <a href="solar-string-sizing-guide.html">String Sizing</a>
-                        <a href="solar-cable-sizing-guide.html">Cable Sizing</a>
-                        <a href="solar-mounting-structures-guide.html">Mounting Structures</a>
-                        <a href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
-                        <a href="battery-bank-sizing-guide.html">Battery Bank Sizing Guide</a>
-                        <a href="solar-site-survey-checklist.html">Site Survey Checklist</a>
-                        <a href="design-guides.html">All design guides</a>
-                        <a href="blog.html">PVDesk Blog</a>
-                        <a href="solar-glossary.html">Solar Glossary</a>
-                        <a href="feed.xml">Blog RSS feed</a>
-                        <a href="about.html">About PVDesk</a>
-                        <a href="contact.html">Contact</a>
-                        <a href="work-with-us.html">Work With Us</a>
-                        <a href="privacy-policy.html">Privacy Policy</a>
-                        <a href="terms.html">Terms of Use</a>
-                        <a href="disclaimer.html">Engineering Disclaimer</a>
+                        <a href="/services/">Solar services hub</a>
+                        <a href="/services/solar-panel-cleaning.html">Solar panel cleaning</a>
+                        <a href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                        <a href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                        <a href="/services/solar-fault-diagnosis.html">Solar fault diagnosis</a>
+                        <a href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                        <a href="/services/solar-design-review.html">Solar design review</a>
+                        <a href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        <a href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                        <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                        <a href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                        <a href="/calculators/">All calculators</a>
+                        <a href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                        <a href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                        <a href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                        <a href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                        <a href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                        <a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        <a href="/guides/battery-bank-sizing-guide.html">Battery Bank Sizing Guide</a>
+                        <a href="/guides/solar-site-survey-checklist.html">Site Survey Checklist</a>
+                        <a href="/guides/">All design guides</a>
+                        <a href="/blogs/">PVDesk Blog</a>
+                        <a href="/glossary/">Solar Glossary</a>
+                        <a href="/feed.xml">Blog RSS feed</a>
+                        <a href="/about/">About PVDesk</a>
+                        <a href="/contact/">Contact</a>
+                        <a href="/privacy-policy/">Privacy Policy</a>
+                        <a href="/terms/">Terms of Use</a>
+                        <a href="/disclaimer/">Engineering Disclaimer</a>
                     </div>
                 </nav>
             </div>
@@ -833,15 +874,15 @@
     <nav class="mobile-action-bar" aria-label="Quick actions">
         <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
         <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
-        <a class="mob-action" href="calculators.html"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
-        <a class="mob-action mob-action-accent" href="design-guides.html"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+        <a class="mob-action" href="/calculators/"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="/guides/"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
     </nav>
 
     <!-- Cookie notice -->
     <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
         <div class="cookie-inner">
             <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
-                (including Google AdSense) to keep the tools free. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+                (including Google AdSense) to keep the tools free. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
             <div class="cookie-actions">
                 <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
             </div>
@@ -854,8 +895,8 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- PVDesk scripts -->
-    <script src="js/main.js"></script>
-    <script src="js/enquiry-form.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/enquiry-form.js"></script>
 </body>
 
 </html>

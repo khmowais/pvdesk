@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Output Dropped: A Step-by-Step Diagnosis Checklist | PVDesk</title>
+    <meta name="description" content="Output down? Work from monitoring data to weather, soiling, shading and string faults before calling anyone, with a decision table for each symptom.">
+    <meta name="keywords" content="solar output dropped, solar system underperformance, solar troubleshooting checklist, string current mismatch, solar performance diagnosis, inverter fault finding">
+    <meta name="author" content="PVDesk Engineering">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#061A33">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://pvdesk.website/blogs/solar-system-underperformance-diagnosis.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="Solar Output Dropped: A Step-by-Step Diagnosis Checklist | PVDesk">
+    <meta property="og:description" content="Output down? Work from monitoring data to weather, soiling, shading and string faults before calling anyone, with a decision table for each symptom.">
+    <meta property="og:url" content="https://pvdesk.website/blogs/solar-system-underperformance-diagnosis.html">
+    <meta property="og:image" content="https://pvdesk.website/img/og/maintenance.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PVDesk blog, Maintenance &amp; Troubleshooting: Solar Output Dropped: A Step-by-Step Diagnosis Checklist">
+    <meta property="og:locale" content="en_US">
+    <meta property="article:published_time" content="2026-12-16">
+    <meta property="article:modified_time" content="2026-12-16">
+    <meta property="article:section" content="Maintenance &amp; Troubleshooting">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Solar Output Dropped: A Step-by-Step Diagnosis Checklist | PVDesk">
+    <meta name="twitter:description" content="Output down? Work from monitoring data to weather, soiling, shading and string faults before calling anyone, with a decision table for each symptom.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/og/maintenance.png">
+    <meta name="twitter:image:alt" content="PVDesk blog, Maintenance &amp; Troubleshooting: Solar Output Dropped: A Step-by-Step Diagnosis Checklist">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/img/logo-192.png">
+
+    <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="https://pvdesk.website/feed.xml">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "alternateName": "PVDesk Solar Engineering",
+          "url": "https://pvdesk.website/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pvdesk.website/img/logo-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Independent solar engineering desk publishing practical PV design guides, mounting structure explainers and free browser-based calculators.",
+          "slogan": "Solar design, structures and calculators",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "email": "hello@pvdesk.website",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          },
+          "areaServed": "Worldwide",
+          "knowsAbout": [
+            "Solar photovoltaic system design",
+            "PV array sizing",
+            "Solar mounting structures",
+            "Wind loading on solar arrays",
+            "Solar battery bank sizing",
+            "Solar cable sizing and protection",
+            "Solar panel cleaning and maintenance",
+            "Solar inverter cooling maintenance",
+            "MC4 connector replacement and DC fault diagnosis"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": {
+            "@id": "https://pvdesk.website/#organization"
+          },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": "https://pvdesk.website/blogs/solar-system-underperformance-diagnosis.html#article",
+      "headline": "Solar Output Dropped: A Step-by-Step Diagnosis Checklist",
+      "description": "Output down? Work from monitoring data to weather, soiling, shading and string faults before calling anyone, with a decision table for each symptom.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "Maintenance & Troubleshooting",
+      "keywords": "solar output dropped, solar system underperformance, solar troubleshooting checklist, string current mismatch, solar performance diagnosis, inverter fault finding",
+      "wordCount": 1238,
+      "timeRequired": "PT8M",
+      "author": {
+        "@type": "Organization",
+        "name": "PVDesk Engineering",
+        "url": "https://pvdesk.website/about/#editorial-standards"
+      },
+      "publisher": {
+        "@id": "https://pvdesk.website/#organization"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://pvdesk.website/blogs/#blog",
+        "name": "PVDesk Blog",
+        "url": "https://pvdesk.website/blogs/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pvdesk.website/blogs/solar-system-underperformance-diagnosis.html"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://pvdesk.website/img/og/maintenance.png",
+        "width": 1200,
+        "height": 630
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pvdesk.website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://pvdesk.website/blogs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Solar Output Dropped: A Step-by-Step Diagnosis Checklist",
+          "item": "https://pvdesk.website/blogs/solar-system-underperformance-diagnosis.html"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much output loss is normal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Seasonal variation of 30% to 50% between midsummer and midwinter is normal at high latitudes. Day-to-day variation is larger still. Within a month, a well-functioning system should stay within a few percent of its weather-normalised expectation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My system dropped 30% overnight. What should I check first?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The inverter display and the AC breaker. A total overnight drop with no weather explanation is usually a trip, an isolator left off, or a communication failure in the monitoring rather than a real production loss."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a dirty array cause a 20% loss?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In dusty or agricultural locations, yes. In a temperate city with regular rain, 2% to 6% is more typical. Clean a test section and compare before scheduling a full wash."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I reset the inverter when output drops?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only after recording the fault code and checking the obvious external causes. Repeated resets hide the pattern and can mask a fault that needs proper diagnosis. Never reset a unit that shows an insulation, residual current or overtemperature alarm without investigating."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="/" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="/img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="/calculators/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="/calculators/pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/calculators/">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/guides/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Guides</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/guides/">All design guides</a>
+                            <a class="dropdown-item" href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                            <a class="dropdown-item" href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                            <a class="dropdown-item" href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                            <a class="dropdown-item" href="/glossary/">Solar Glossary</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/services/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/services/">All services</a>
+                            <a class="dropdown-item" href="/services/solar-design-review.html">Solar design review</a>
+                            <a class="dropdown-item" href="/services/solar-panel-cleaning.html">Panel cleaning &amp; washing</a>
+                            <a class="dropdown-item" href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                            <a class="dropdown-item" href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                            <a class="dropdown-item" href="/services/solar-fault-diagnosis.html">Fault diagnosis &amp; clearing</a>
+                            <a class="dropdown-item" href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                            <a class="dropdown-item" href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="/blogs/" class="nav-link active">Blog</a></li>
+                    <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="/contact/#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Quote<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                <div class="navbar-extra">
+                    <p class="navbar-extra-title">Talk to PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="/services/">
+                        <i class="fas fa-tools"></i><span>Services &amp; maintenance</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <main id="main-content" tabindex="-1">
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="/img/header-electrical.svg" class="page-header-bg" alt="" width="800" height="520">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/blogs/" class="text-white-50">Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Maintenance &amp; Troubleshooting</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">Solar Output Dropped: A Step-by-Step Diagnosis Checklist</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i><a href="/blogs/?category=maintenance" class="text-white-50">Maintenance &amp; Troubleshooting</a></span>
+                    <span><i class="fas fa-clock"></i>8 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published 16 Dec 2026</span>
+                    <span><i class="fas fa-check-circle"></i>Reviewed by <a href="/about/#editorial-standards" class="text-white-50">PVDesk Engineering</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">Check monitoring and alarms first, then normalise for weather and season, then look for soiling, snow, new shading and tripped breakers. If the loss persists, compare string currents and voltages at the inverter. Escalate anything involving DC connectors, insulation faults or a hot component to a qualified technician.</p>
+                    </div>
+
+                    <nav class="toc" aria-label="Table of contents">
+                        <p class="toc-title">In this article</p>
+                        <ol><li><a href="#start-with-the-data-not-the-roof">Start with the data, not the roof</a></li><li><a href="#rule-out-weather-and-season">Rule out weather and season</a></li><li><a href="#check-the-simple-physical-causes">Check the simple physical causes</a></li><li><a href="#compare-strings-inverter-and-battery">Compare strings, inverter and battery</a></li><li><a href="#when-to-escalate">When to escalate</a></li><li><a href="#bottom-line">Bottom line</a></li></ol>
+                    </nav>
+                    <article class="article-body">
+                        <figure>
+                            <img src="/img/img-600x400-2.jpg" alt="Solar monitoring graph showing a sudden drop in daily yield against the previous week" loading="lazy" decoding="async" width="1200" height="800">
+                            <figcaption>A drop is only a fault if weather, season and soiling cannot explain it. Start with the data.</figcaption>
+                        </figure>
+
+<h2 id="start-with-the-data-not-the-roof">Start with the data, not the roof</h2>
+<p>A production drop is a symptom, not a diagnosis. Before climbing anywhere, establish what changed and when. Pull daily yield for the last 30 days and compare it with the same period last year, with the previous month, and with the site's commissioning baseline.</p>
+<p>Three questions narrow the search quickly:</p>
+<ol><li><strong>Is the drop sudden or gradual?</strong> A step change points to an event: a trip, a disconnected string, a new obstruction, a failed component. A slow decline points to soiling, shading growth, degradation or a developing connection fault.</li><li><strong>Is it the whole system or one part?</strong> A single string, MPPT or module is a different problem from a site-wide loss.</li><li><strong>Does it match the weather?</strong> A cloudy week explains a 40% drop with no fault at all.</li></ol>
+<p>Write the answers down before touching anything. The pattern usually eliminates most of the checklist on its own, and it becomes the evidence you need if a warranty claim follows.</p>
+<h2 id="rule-out-weather-and-season">Rule out weather and season</h2>
+<p>Solar yield is dominated by irradiance and temperature, and both move constantly. A 20% month-on-month drop in autumn is normal. A 20% drop in June is not.</p>
+<p>Normalise before judging. Performance ratio is the right tool: divide actual AC energy by the product of plane-of-array irradiance and array kWp. If PR is stable and energy is down, the weather is responsible. If PR has fallen, something in the system changed.</p>
+<div class="formula-box">E_expected (kWh) = P_STC (kWp) × H_POA (kWh/m²) × PR<br>Example: 6 kWp × 4.8 kWh/m² × 0.80 = 23.0 kWh</div>
+<p>Also account for temperature. A heatwave raises cell temperature and pulls PR down by several points without any fault. Cool, windy spring days can push PR above the annual average. Compare like with like: same month, similar irradiance, similar module temperature.</p>
+<p>If the site has no irradiance sensor, use a nearby weather station or satellite-derived irradiance, and accept a wider margin of error. A 5% discrepancy is inside the noise. A 15% discrepancy is not.</p>
+<h2 id="check-the-simple-physical-causes">Check the simple physical causes</h2>
+<p>Most call-outs end here. Work through the list in order of effort, not in order of likelihood.</p>
+<ul><li><strong>Snow or ice cover.</strong> Complete cover gives zero output. Partial cover is worse than it looks, because one covered module can pull down a whole string.</li><li><strong>Soiling.</strong> Dust, pollen, bird droppings and agricultural spray all reduce yield. Compare a cleaned test module with a dirty neighbour to quantify it. The <a href="/blogs/solar-soiling-cleaning-frequency.html">cleaning guide</a> covers frequency and method.</li><li><strong>New shading.</strong> A tree that grew, a new building, a satellite dish, a stack of pallets or a parked van can all create a hard shadow that did not exist at commissioning. Check the array at several times of day, not just at noon.</li><li><strong>Tripped breaker or isolator.</strong> A tripped AC breaker or an isolator knocked off during other work produces a total outage. Check the inverter display before anything else.</li><li><strong>Inverter status.</strong> A red light, a fault code or a blank screen tells you where to look next. Record the code before resetting anything.</li><li><strong>Visible damage.</strong> Cracked glass, burnt connectors, drooping cable, animal nests, storm debris. Look from the ground with binoculars before going on the roof.</li></ul>
+<div class="callout callout-warning"><strong class="callout-title">Stay off the roof for anything electrical</strong><p>A visual check from the ground is safe. Do not open the inverter, pull DC connectors or probe wiring while the array is illuminated. DC arcs do not self-extinguish, and a module cannot be switched off at the source.</p></div>
+<h2 id="compare-strings-inverter-and-battery">Compare strings, inverter and battery</h2>
+<p>If the simple causes are ruled out, move to the electrical comparison. Most inverters report per-string or per-MPPT current and voltage. Compare them under the same irradiance, at the same moment.</p>
+<ul><li><strong>One string at zero.</strong> Open circuit, blown fuse, disconnected connector or a failed module. Check the fuse first if the combiner has one.</li><li><strong>One string at half current.</strong> A parallel sub-string is out, or half the string is shaded or faulty. Compare voltages: a large voltage difference suggests a different string length or an open section.</li><li><strong>All strings low but equal.</strong> Look upstream: soiling, irradiance, inverter clipping, grid limits or a site-wide shading change.</li><li><strong>Voltage normal, current low.</strong> Often soiling, shading or a bad connection. Voltage normal with current very low on one string points to an open circuit.</li><li><strong>Voltage low, current normal.</strong> A shorted module or a string with fewer modules than expected.</li></ul>
+<p>Then check the inverter's own limits. A unit derating from heat or high grid voltage will cap output without any string fault. The <a href="/blogs/solar-inverter-derating-troubleshooting.html">inverter derating guide</a> explains how to tell that pattern apart from a real loss.</p>
+<p>Where a battery is installed, add state of charge and charge/discharge limits to the comparison. A battery held at a low charge limit will force export or curtailment, and the array may be producing perfectly while the site appears to underperform. Check whether the inverter is limiting charge current for temperature, tariff or a firmware setting.</p>
+<h2 id="when-to-escalate">When to escalate</h2>
+<table><thead><tr><th>Symptom</th><th>Likely cause</th><th>First check</th></tr></thead><tbody><tr><td>Zero output, inverter dark</td><td>AC breaker, isolator, supply failure</td><td>Breaker panel, inverter display</td></tr><tr><td>One string at zero, others normal</td><td>Blown fuse, open connector, broken cable</td><td>Combiner fuses, connector condition</td></tr><tr><td>Gradual loss over months</td><td>Soiling, shading growth, degradation, PID</td><td>Cleaning test, shade survey, PR trend</td></tr><tr><td>Output capped at a fixed value</td><td>Clipping, export limit, derating</td><td>DC/AC ratio, grid voltage, event log</td></tr><tr><td>R_iso or insulation alarm</td><td>Water ingress, cable damage</td><td>Stop, isolate, call an electrician</td></tr><tr><td>Burnt smell or discoloured connector</td><td>Loose joint, arc damage</td><td>Isolate AC and DC, call a technician</td></tr><tr><td>Battery not charging from solar</td><td>Charge limit, BMS fault, setting</td><td>Battery status, inverter charge settings</td></tr><tr><td>Output fine but bills high</td><td>Metering, tariff, load growth</td><td>Meter readings, consumption data</td></tr></tbody></table>
+<p>Escalate immediately for anything involving smell, smoke, scorch marks, exposed conductors, water inside equipment or a repeated insulation alarm. Those are not diagnostic puzzles; they are hazards.</p>
+<p>For everything else, a technician with a clamp meter, an I-V curve tracer and a thermal camera can confirm in an hour what would take a day of guesswork. If you are unsure whether the problem is safe to investigate, <a href="/contact/">contact the team</a> with the monitoring data and the timeline, and describe what you have already checked.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="how-much-output-loss-is-normal">How much output loss is normal?</h3>
+<p>Seasonal variation of 30% to 50% between midsummer and midwinter is normal at high latitudes. Day-to-day variation is larger still. Within a month, a well-functioning system should stay within a few percent of its weather-normalised expectation.</p>
+<h3 id="my-system-dropped-30-overnight-what-should-i-check-first">My system dropped 30% overnight. What should I check first?</h3>
+<p>The inverter display and the AC breaker. A total overnight drop with no weather explanation is usually a trip, an isolator left off, or a communication failure in the monitoring rather than a real production loss.</p>
+<h3 id="can-a-dirty-array-cause-a-20-loss">Can a dirty array cause a 20% loss?</h3>
+<p>In dusty or agricultural locations, yes. In a temperate city with regular rain, 2% to 6% is more typical. Clean a test section and compare before scheduling a full wash.</p>
+<h3 id="should-i-reset-the-inverter-when-output-drops">Should I reset the inverter when output drops?</h3>
+<p>Only after recording the fault code and checking the obvious external causes. Repeated resets hide the pattern and can mask a fault that needs proper diagnosis. Never reset a unit that shows an insulation, residual current or overtemperature alarm without investigating.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p>Work in order: data, weather, physical causes, electrical comparison, escalation. Most drops are explained before the roof is involved, and the ones that are not usually show up as a string imbalance or an inverter limit. Keep the monitoring history, write down what you checked, and hand the electrical work to someone qualified. For the metrics to record along the way, see <a href="/blogs/solar-system-monitoring-metrics.html">what to track in solar monitoring</a>.</p>
+                    </article>
+
+                    <div class="blog-author-box">
+                        <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                        <div>
+                            <p class="blog-author-name mb-1">PVDesk Engineering</p>
+                            <p class="mb-0">Practical solar design, mounting structure and battery engineering notes,
+                                checked against the formulas and assumptions in our <a href="/about/#editorial-standards">editorial standards</a>.
+                                Spotted an error or have a question? <a href="/contact/">Get in touch</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="blog-related mt-5">
+                        <h2 class="mb-4">Related articles</h2>
+                        <div class="row g-4">
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-hot-spot-diagnosis.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-2.jpg" alt="Thermal camera image of a solar module showing a hot cell and bypassed substring" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-hot-spot-diagnosis.html">Solar Hot Spots: Causes, Thermal Imaging and Prevention</a></h3>
+                                    <p>Hot spots form from shading, cracked cells and failed bypass diodes. Learn how thermal imaging and I-V tracing separate a fault from normal warmth.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Maintenance &amp; Troubleshooting / 8 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-hot-spot-diagnosis.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-pid-degradation-fix.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-3.jpg" alt="Solar technician measuring string I-V curve to check for potential induced degradation" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-pid-degradation-fix.html">Potential Induced Degradation (PID) in Solar Modules</a></h3>
+                                    <p>PID quietly cuts solar output through voltage-driven leakage in the modules. Learn the conditions, detection methods, prevention and realistic recovery.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Maintenance &amp; Troubleshooting / 8 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-pid-degradation-fix.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-soiling-cleaning-frequency.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-4.jpg" alt="Solar array being cleaned with a soft brush and low-pressure water on a rooftop" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-soiling-cleaning-frequency.html">Solar Panel Cleaning: Soiling Losses and Frequency</a></h3>
+                                    <p>Soiling losses vary from 1% to 20% depending on where you live. Work out a cleaning interval that pays for itself, and clean without damaging glass.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Maintenance &amp; Troubleshooting / 7 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-soiling-cleaning-frequency.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        </div>
+                    </div>
+
+                    <nav class="blog-pager" aria-label="More articles">
+                        <a class="blog-pager-link" href="/blogs/solar-microcrack-causes-inspection.html"><span><i class="fas fa-arrow-left me-2"></i>Previous</span>Microcracks in Solar Panels: Causes, Handling and Inspection</a>
+                        <span></span>
+                    </nav>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="blog-sidebar">
+                    <div class="sidebar-box">
+                        <h4>Free Solar Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/calculators/load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="/calculators/battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="/calculators/">All calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>More in Maintenance &amp; Troubleshooting</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/blogs/solar-hot-spot-diagnosis.html">Solar Hot Spots: Causes, Thermal Imaging and Prevention</a></li>
+                            <li><a href="/blogs/solar-pid-degradation-fix.html">Potential Induced Degradation (PID) in Solar Modules</a></li>
+                            <li><a href="/blogs/solar-soiling-cleaning-frequency.html">Solar Panel Cleaning: Soiling Losses and Frequency</a></li>
+                            <li><a href="/blogs/solar-inverter-derating-troubleshooting.html">Solar Inverter Derating and Overheating Troubleshooting</a></li>
+                            <li><a href="/blogs/solar-ground-fault-troubleshooting.html">Solar Array Ground Fault and Insulation Fault Finding</a></li>
+                            <li><a href="/blogs/solar-microcrack-causes-inspection.html">Microcracks in Solar Panels: Causes, Handling and Inspection</a></li>
+                        </ul>
+                        <a class="guide-more d-inline-block mt-3" href="/blogs/?category=maintenance">View all Maintenance &amp; Troubleshooting<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Core Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/guides/solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="/guides/solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="/guides/solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
+                            <li><a href="/guides/solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
+                            <li><a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                            <li><a href="/glossary/">Solar Glossary: 50 terms</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Need a design review?</h4>
+                        <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
+                        <a href="/services/work-with-us.html" class="btn btn-accent px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+
+    </main>
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="container footer-main">
+            <div class="footer-top">
+                <div class="footer-brand-block">
+                    <a href="/" class="footer-brand" aria-label="PVDesk home">
+                        <img src="/img/logo-mark.svg" alt="" width="44" height="44">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="footer-statement">Solar design, structures and calculators.</p>
+                    <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
+                        installers, students and EPC teams, worldwide.</p>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></li>
+                    </ul>
+                </div>
+                <nav class="footer-index" aria-label="PVDesk site index">
+                    <p class="footer-index-title">Explore PVDesk</p>
+                    <div class="footer-all-links">
+                        <a href="/services/">Solar services hub</a>
+                        <a href="/services/solar-panel-cleaning.html">Solar panel cleaning</a>
+                        <a href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                        <a href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                        <a href="/services/solar-fault-diagnosis.html">Solar fault diagnosis</a>
+                        <a href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                        <a href="/services/solar-design-review.html">Solar design review</a>
+                        <a href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        <a href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                        <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                        <a href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                        <a href="/calculators/">All calculators</a>
+                        <a href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                        <a href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                        <a href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                        <a href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                        <a href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                        <a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        <a href="/guides/battery-bank-sizing-guide.html">Battery Bank Sizing Guide</a>
+                        <a href="/guides/solar-site-survey-checklist.html">Site Survey Checklist</a>
+                        <a href="/guides/">All design guides</a>
+                        <a href="/blogs/">PVDesk Blog</a>
+                        <a href="/glossary/">Solar Glossary</a>
+                        <a href="/feed.xml">Blog RSS feed</a>
+                        <a href="/about/">About PVDesk</a>
+                        <a href="/contact/">Contact</a>
+                        <a href="/privacy-policy/">Privacy Policy</a>
+                        <a href="/terms/">Terms of Use</a>
+                        <a href="/disclaimer/">Engineering Disclaimer</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
+                    <p class="mb-0 footer-note">Independent solar engineering resource / English / Worldwide</p>
+                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <nav class="mobile-action-bar" aria-label="Quick actions">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="/calculators/"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="/guides/"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+    </nav>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/enquiry-form.js"></script>
+</body>
+
+</html>

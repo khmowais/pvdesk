@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Independent Solar Design Review &amp; Sizing Check | PVDesk</title>
+    <meta name="description" content="Get an independent check of a solar quote or design: load estimate, array and inverter sizing, string voltage, cables, protection, structure and yield claims.">
+    <meta name="keywords" content="solar design review, solar quote check, pv sizing check, independent solar review, solar second opinion">
+    <meta name="author" content="PVDesk">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#061A33">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://pvdesk.website/services/solar-design-review.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="Independent Solar Design Review &amp; Sizing Check | PVDesk">
+    <meta property="og:description" content="Get an independent check of a solar quote or design: load estimate, array and inverter sizing, string voltage, cables, protection, structure and yield claims.">
+    <meta property="og:url" content="https://pvdesk.website/services/solar-design-review.html">
+    <meta property="og:image" content="https://pvdesk.website/img/og/default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PVDesk: solar design, structures and calculators">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Independent Solar Design Review &amp; Sizing Check | PVDesk">
+    <meta name="twitter:description" content="Get an independent check of a solar quote or design: load estimate, array and inverter sizing, string voltage, cables, protection, structure and yield claims.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/og/default.png">
+    <meta name="twitter:image:alt" content="PVDesk: solar design, structures and calculators">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/img/logo-192.png">
+
+    <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="https://pvdesk.website/feed.xml">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "alternateName": "PVDesk Solar Engineering",
+          "url": "https://pvdesk.website/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pvdesk.website/img/logo-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Independent solar engineering desk publishing practical PV design guides, mounting structure explainers and free browser-based calculators.",
+          "slogan": "Solar design, structures and calculators",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "email": "hello@pvdesk.website",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          },
+          "areaServed": "Worldwide",
+          "knowsAbout": [
+            "Solar photovoltaic system design",
+            "PV array sizing",
+            "Solar mounting structures",
+            "Wind loading on solar arrays",
+            "Solar battery bank sizing",
+            "Solar cable sizing and protection",
+            "Solar panel cleaning and maintenance",
+            "Solar inverter cooling maintenance",
+            "MC4 connector replacement and DC fault diagnosis"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": {
+            "@id": "https://pvdesk.website/#organization"
+          },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://pvdesk.website/services/solar-design-review.html#service",
+        "name": "Independent Solar Design Review and System Sizing Check",
+        "serviceType": "Independent solar PV design review, sizing verification and quote second opinion",
+        "description": "Get an independent check of a solar quote or design: load estimate, array size, inverter and DC/AC ratio, string voltage, cables, protection, structure and yield claims.",
+        "url": "https://pvdesk.website/services/solar-design-review.html",
+        "provider": {
+            "@id": "https://pvdesk.website/#organization"
+        },
+        "areaServed": "Worldwide"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Is a design review the same as a full engineering design?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. A review checks an existing proposal or design for consistency and obvious issues. A full engineering design prepares calculations, drawings and equipment selection for construction, usually by a licensed local engineer; PVDesk can connect you with design support if you need that separately."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Will you tell me whether to accept my quote?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The review highlights what is sound, what needs clarification and what needs fixing. It gives you questions to ask and a clear technical opinion, but the final commercial decision remains yours."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What documents are most useful?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The installation quote, equipment model numbers, a roof plan or photos, recent electricity bills and any monitoring assumptions. Missing documents are listed in the review as open items."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can you review a system that is already installed?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Provide the installed equipment, monitoring data and any drawings or commissioning documents. An installed-system review may also recommend a site maintenance or fault visit if readings suggest a physical problem."
+                }
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://pvdesk.website/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Services",
+                "item": "https://pvdesk.website/services/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Design review",
+                "item": "https://pvdesk.website/services/solar-design-review.html"
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="/" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="/img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="/calculators/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="/calculators/pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/calculators/">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/guides/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Guides</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/guides/">All design guides</a>
+                            <a class="dropdown-item" href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                            <a class="dropdown-item" href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                            <a class="dropdown-item" href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                            <a class="dropdown-item" href="/glossary/">Solar Glossary</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/services/" class="nav-link dropdown-toggle active" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/services/">All services</a>
+                            <a class="dropdown-item" href="/services/solar-design-review.html">Solar design review</a>
+                            <a class="dropdown-item" href="/services/solar-panel-cleaning.html">Panel cleaning &amp; washing</a>
+                            <a class="dropdown-item" href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                            <a class="dropdown-item" href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                            <a class="dropdown-item" href="/services/solar-fault-diagnosis.html">Fault diagnosis &amp; clearing</a>
+                            <a class="dropdown-item" href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                            <a class="dropdown-item" href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="/blogs/" class="nav-link">Blog</a></li>
+                    <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="/contact/#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Quote<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                <div class="navbar-extra">
+                    <p class="navbar-extra-title">Talk to PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="/services/">
+                        <i class="fas fa-tools"></i><span>Services &amp; maintenance</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <main id="main-content" tabindex="-1">
+
+
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img width="800" height="520" src="/img/header-calculator.svg" class="page-header-bg" alt="">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/services/" class="text-white-50">Services</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Design review</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">Independent Solar Design Review &amp; Sizing Check</h1>
+                <p class="text-white-50 mb-0" style="max-width: 760px;">Before you sign or build, have the numbers checked by someone who is not selling you panels, inverters or batteries.</p>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Service Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">A solar design review independently checks whether the proposed system fits your bills, roof, objectives and local conditions. It reviews the load estimate, array kWp, inverter size and DC/AC ratio, string voltage window, cable sizing and voltage drop, isolation and protection, structural assumptions and yield claims. You receive a plain-language findings note with red flags and questions for the installer. It is a planning review, not a substitute for a licensed local engineer's structural or electrical sign-off.</p>
+                    </div>
+
+<h2>What a design review looks at</h2>
+                    <ul class="check-list">
+                        <li><strong>Load and energy estimate:</strong> are the appliance hours, bill units and diversity assumptions realistic for your home or business?</li>
+                        <li><strong>Array sizing:</strong> does the array kWp match the energy target, local peak sun hours and performance ratio? Is module wattage and count rounded correctly?</li>
+                        <li><strong>Inverter and DC/AC ratio:</strong> is the inverter AC rating, maximum DC input voltage, MPPT window and per-MPPT current compatible with the array?</li>
+                        <li><strong>String design:</strong> check maximum Voc on a cold morning, MPPT range on a hot afternoon, string count and parallel current limits.</li>
+                        <li><strong>DC and AC cables:</strong> current-carrying capacity, voltage drop, routing, derating and connector/protection ratings.</li>
+                        <li><strong>Isolation and protection:</strong> DC isolators, string fusing where required, surge protection, AC breaker and RCD/RCBO arrangement.</li>
+                        <li><strong>Earthing and bonding:</strong> is the mounting structure, inverter and panel earthing method appropriate for the design?</li>
+                        <li><strong>Structure and layout:</strong> tilt, row spacing, roof set-backs, access, fixing method and wind/snow questions to confirm with a local structural engineer.</li>
+                        <li><strong>Yield claims:</strong> are generation, savings and payback based on stated assumptions or optimistic sales numbers?</li>
+                    </ul>
+
+                    <h2>A simple worked check</h2>
+                    <p>Suppose a proposal offers 10 kWp of panels with a 5 kW inverter and claims a certain daily yield. A reviewer checks the DC/AC ratio first: 10 ÷ 5 = 2.0 is very high for a typical grid-tied home design, causing significant midday clipping; the string voltage window and inverter limits may also be exceeded. A more balanced arrangement (for example around 6–7 kWp on a 5 kW inverter, ratio 1.2–1.4) may serve the load better. The exact answer depends on load profile, orientation and why the system is being installed.</p>
+
+                    <h2>What to send for a review</h2>
+                    <ul>
+                        <li>Recent electricity bills or a 12-month consumption summary.</li>
+                        <li>The installer's quote, system size, equipment models and single-line drawing (if any).</li>
+                        <li>Module and inverter datasheets or model numbers.</li>
+                        <li>Roof or site photos, dimensions, orientation and any shading notes.</li>
+                        <li>Your goals: lower bills, backup during outages, off-grid supply, or business ROI.</li>
+                    </ul>
+
+                    <h2>What you receive</h2>
+                    <p>A clear written findings note grouped as:</p>
+                    <ul>
+                        <li><strong>Looks sound:</strong> checks that pass and assumptions to keep on record.</li>
+                        <li><strong>Needs clarification:</strong> numbers or statements the installer should explain or revise.</li>
+                        <li><strong>Red flags:</strong> mismatches or safety questions to resolve before purchase or commissioning.</li>
+                        <li><strong>Optional discussion:</strong> a short call or message follow-up to walk through the findings.</li>
+                    </ul>
+
+                    <div class="callout callout-warning">
+                        <strong class="callout-title">Scope and responsibility</strong>
+                        <p>PVDesk provides an independent planning and educational review. It is not a licensed structural, electrical or utility engineering stamp. Final designs, permits and grid approvals must be completed by qualified local professionals under the rules of your jurisdiction.</p>
+                    </div>
+
+                    <h2>Common red flags in solar proposals</h2>
+                    <table>
+                        <thead>
+                            <tr><th>Red flag</th><th>Why it matters</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>System size picked from budget only, without a load audit</td><td>May undersize or oversize relative to actual daily units</td></tr>
+                            <tr><td>No string voltage calculation shown</td><td>Cold-weather Voc could exceed inverter maximum input voltage</td></tr>
+                            <tr><td>DC/AC ratio far above typical without explanation</td><td>High clipping may waste midday generation</td></tr>
+                            <tr><td>No cable sizes, lengths or voltage drop</td><td>Hidden losses, heat or poor inverter operation</td></tr>
+                            <tr><td>Guaranteed daily units without assumptions</td><td>Weather, soiling and losses are not fixed</td></tr>
+                            <tr><td>Battery size with no backup-load list</td><td>Battery may not cover the circuits you expect during a cut</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h2>Remote or local?</h2>
+                    <p>Design reviews are usually completed remotely from the documents you send. If you need an on-site measurement, structural inspection or installation check, ask and PVDesk will explain what can be arranged through the local network.</p>
+
+                    <h2 id="faq" class="mt-5">Frequently asked questions</h2>
+                    <div class="accordion faq-accordion" id="faq-solar-design-review">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-solar-design-review-1" aria-expanded="true">
+                                    Is a design review the same as a full engineering design?
+                                </button>
+                            </h3>
+                            <div id="faq-solar-design-review-1" class="accordion-collapse collapse show" data-bs-parent="#faq-solar-design-review">
+                                <div class="accordion-body">No. A review checks an existing proposal or design for consistency and obvious issues. A full engineering design prepares calculations, drawings and equipment selection for construction, usually by a licensed local engineer; PVDesk can connect you with design support if you need that separately.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-solar-design-review-2" aria-expanded="false">
+                                    Will you tell me whether to accept my quote?
+                                </button>
+                            </h3>
+                            <div id="faq-solar-design-review-2" class="accordion-collapse collapse" data-bs-parent="#faq-solar-design-review">
+                                <div class="accordion-body">The review highlights what is sound, what needs clarification and what needs fixing. It gives you questions to ask and a clear technical opinion, but the final commercial decision remains yours.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-solar-design-review-3" aria-expanded="false">
+                                    What documents are most useful?
+                                </button>
+                            </h3>
+                            <div id="faq-solar-design-review-3" class="accordion-collapse collapse" data-bs-parent="#faq-solar-design-review">
+                                <div class="accordion-body">The installation quote, equipment model numbers, a roof plan or photos, recent electricity bills and any monitoring assumptions. Missing documents are listed in the review as open items.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-solar-design-review-4" aria-expanded="false">
+                                    Can you review a system that is already installed?
+                                </button>
+                            </h3>
+                            <div id="faq-solar-design-review-4" class="accordion-collapse collapse" data-bs-parent="#faq-solar-design-review">
+                                <div class="accordion-body">Yes. Provide the installed equipment, monitoring data and any drawings or commissioning documents. An installed-system review may also recommend a site maintenance or fault visit if readings suggest a physical problem.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="col-lg-4">
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Get an independent second opinion</h4>
+                        <p>Send your bill summary, quote, design drawings or datasheets. We confirm scope and fee before starting the review.</p>
+                        <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20would%20like%20an%20independent%20solar%20design%20review.%20System%20size%3A%20____.%20Stage%20%28quote/design/installed%29%3A%20____.%20City%3A%20____." target="_blank" rel="noopener" class="btn btn-accent w-100 mb-2">
+                            <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>WhatsApp PVDesk
+                        </a>
+                        <a href="/contact/#get-quote" class="btn btn-outline-accent w-100">Use the contact form</a>
+                        <p class="mt-3 mb-0 small">Phone: <a href="tel:+923171084016">0317 1084016</a><br>
+                            Email: <a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></p>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Related reading</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/guides/solar-design-basics.html">How to design a grid-tied PV system</a></li>
+                            <li><a href="/guides/solar-string-sizing-guide.html">String sizing and MPPT limits</a></li>
+                            <li><a href="/guides/solar-cable-sizing-guide.html">Cable sizing and voltage drop</a></li>
+                            <li><a href="/blogs/solar-system-sizes-1kw-to-10mw.html">Solar system sizes from 1 kW to 10 MW</a></li>
+                            <li><a href="/services/work-with-us.html">Work with PVDesk</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>All services</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/services/">Services hub</a></li>
+                            <li><a href="/services/solar-design-review.html">Design review</a></li>
+                            <li><a href="/services/solar-panel-cleaning.html">Panel cleaning</a></li>
+                            <li><a href="/services/inverter-cleaning.html">Inverter cleaning</a></li>
+                            <li><a href="/services/mc4-connector-replacement.html">MC4 replacement</a></li>
+                            <li><a href="/services/solar-fault-diagnosis.html">Fault diagnosis</a></li>
+                            <li><a href="/services/solar-maintenance-plan.html">Annual maintenance plan</a></li>
+                            <li><a href="/services/work-with-us.html">Design &amp; engineering support</a></li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Service End -->
+
+    <!-- CTA Start -->
+    <div class="container-xxl pb-5">
+        <div class="container">
+            <div class="cta-band p-4 p-lg-5">
+                <div class="row align-items-center g-4 position-relative" style="z-index: 2;">
+                    <div class="col-lg-8">
+                        <h2 class="mb-3">Check the design before spending on equipment</h2>
+                        <p class="mb-0">Fixing a wrong size, string layout or cable run after installation is expensive. Share the proposal early and get a clear, independent review with questions to ask.</p>
+                    </div>
+                    <div class="col-lg-4 d-flex flex-column flex-sm-row flex-lg-column gap-2 justify-content-lg-end">
+                        <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20would%20like%20an%20independent%20solar%20design%20review.%20System%20size%3A%20____.%20Stage%20%28quote/design/installed%29%3A%20____.%20City%3A%20____." target="_blank" rel="noopener" class="btn btn-accent py-3 px-4 text-nowrap">
+                            <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>WhatsApp 0317 1084016
+                        </a>
+                        <a href="/contact/#get-quote" class="btn btn-outline-accent py-3 px-4 text-nowrap">Contact form</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- CTA End -->
+    </main>
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="container footer-main">
+            <div class="footer-top">
+                <div class="footer-brand-block">
+                    <a href="/" class="footer-brand" aria-label="PVDesk home">
+                        <img src="/img/logo-mark.svg" alt="" width="44" height="44">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="footer-statement">Solar design, structures and calculators.</p>
+                    <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
+                        installers, students and EPC teams, worldwide.</p>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></li>
+                    </ul>
+                </div>
+                <nav class="footer-index" aria-label="PVDesk site index">
+                    <p class="footer-index-title">Explore PVDesk</p>
+                    <div class="footer-all-links">
+                        <a href="/services/">Solar services hub</a>
+                        <a href="/services/solar-panel-cleaning.html">Solar panel cleaning</a>
+                        <a href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                        <a href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                        <a href="/services/solar-fault-diagnosis.html">Solar fault diagnosis</a>
+                        <a href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                        <a href="/services/solar-design-review.html">Solar design review</a>
+                        <a href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        <a href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                        <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                        <a href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                        <a href="/calculators/">All calculators</a>
+                        <a href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                        <a href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                        <a href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                        <a href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                        <a href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                        <a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        <a href="/guides/battery-bank-sizing-guide.html">Battery Bank Sizing Guide</a>
+                        <a href="/guides/solar-site-survey-checklist.html">Site Survey Checklist</a>
+                        <a href="/guides/">All design guides</a>
+                        <a href="/blogs/">PVDesk Blog</a>
+                        <a href="/glossary/">Solar Glossary</a>
+                        <a href="/feed.xml">Blog RSS feed</a>
+                        <a href="/about/">About PVDesk</a>
+                        <a href="/contact/">Contact</a>
+                        <a href="/privacy-policy/">Privacy Policy</a>
+                        <a href="/terms/">Terms of Use</a>
+                        <a href="/disclaimer/">Engineering Disclaimer</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
+                    <p class="mb-0 footer-note">Independent solar engineering resource / English / Worldwide</p>
+                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <nav class="mobile-action-bar" aria-label="Quick actions">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="/calculators/"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="/guides/"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+    </nav>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/enquiry-form.js"></script>
+</body>
+
+</html>

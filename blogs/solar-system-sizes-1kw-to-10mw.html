@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System Sizes: From 1 kW at Home to 10 MW Power Plants | PVDesk</title>
+    <meta name="description" content="Understand kW and kWh and the solar size ladder from a 1 kW rooftop to a 10 MW plant: panel counts, daily units and how to estimate the size you need.">
+    <meta name="keywords" content="solar system size, 1 kw solar system, 10 mw solar plant, solar panel count per kw, kw vs kwh, solar system sizing from bill, solar plant scale">
+    <meta name="author" content="PVDesk Engineering">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#061A33">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://pvdesk.website/blogs/solar-system-sizes-1kw-to-10mw.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="Solar System Sizes: From 1 kW at Home to 10 MW Power Plants | PVDesk">
+    <meta property="og:description" content="Understand kW and kWh and the solar size ladder from a 1 kW rooftop to a 10 MW plant: panel counts, daily units and how to estimate the size you need.">
+    <meta property="og:url" content="https://pvdesk.website/blogs/solar-system-sizes-1kw-to-10mw.html">
+    <meta property="og:image" content="https://pvdesk.website/img/og/planning.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PVDesk blog, System Planning: Solar System Sizes: From 1 kW at Home to 10 MW Power Plants">
+    <meta property="og:locale" content="en_US">
+    <meta property="article:published_time" content="2026-12-18">
+    <meta property="article:modified_time" content="2026-12-18">
+    <meta property="article:section" content="System Planning">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Solar System Sizes: From 1 kW at Home to 10 MW Power Plants | PVDesk">
+    <meta name="twitter:description" content="Understand kW and kWh and the solar size ladder from a 1 kW rooftop to a 10 MW plant: panel counts, daily units and how to estimate the size you need.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/og/planning.png">
+    <meta name="twitter:image:alt" content="PVDesk blog, System Planning: Solar System Sizes: From 1 kW at Home to 10 MW Power Plants">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/img/logo-192.png">
+
+    <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="https://pvdesk.website/feed.xml">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "alternateName": "PVDesk Solar Engineering",
+          "url": "https://pvdesk.website/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pvdesk.website/img/logo-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Independent solar engineering desk publishing practical PV design guides, mounting structure explainers and free browser-based calculators.",
+          "slogan": "Solar design, structures and calculators",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "email": "hello@pvdesk.website",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          },
+          "areaServed": "Worldwide",
+          "knowsAbout": [
+            "Solar photovoltaic system design",
+            "PV array sizing",
+            "Solar mounting structures",
+            "Wind loading on solar arrays",
+            "Solar battery bank sizing",
+            "Solar cable sizing and protection",
+            "Solar panel cleaning and maintenance",
+            "Solar inverter cooling maintenance",
+            "MC4 connector replacement and DC fault diagnosis"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": {
+            "@id": "https://pvdesk.website/#organization"
+          },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": "https://pvdesk.website/blogs/solar-system-sizes-1kw-to-10mw.html#article",
+      "headline": "Solar System Sizes: From 1 kW at Home to 10 MW Power Plants",
+      "description": "Understand kW and kWh and the solar size ladder from a 1 kW rooftop to a 10 MW plant: panel counts, daily units and how to estimate the size you need.",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "inLanguage": "en",
+      "articleSection": "System Planning",
+      "keywords": "solar system size, 1 kw solar system, 10 mw solar plant, solar panel count per kw, kw vs kwh, solar system sizing from bill, solar plant scale",
+      "wordCount": 1249,
+      "timeRequired": "PT9M",
+      "author": {
+        "@type": "Organization",
+        "name": "PVDesk Engineering",
+        "url": "https://pvdesk.website/about/#editorial-standards"
+      },
+      "publisher": {
+        "@id": "https://pvdesk.website/#organization"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://pvdesk.website/blogs/#blog",
+        "name": "PVDesk Blog",
+        "url": "https://pvdesk.website/blogs/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pvdesk.website/blogs/solar-system-sizes-1kw-to-10mw.html"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://pvdesk.website/img/og/planning.png",
+        "width": 1200,
+        "height": 630
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pvdesk.website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://pvdesk.website/blogs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Solar System Sizes: From 1 kW at Home to 10 MW Power Plants",
+          "item": "https://pvdesk.website/blogs/solar-system-sizes-1kw-to-10mw.html"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a 10 kW solar system big or small?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For most homes it is large; for a small shop, clinic or large family home it can be appropriate. It needs roughly 18 panels of 580 W each and around 50–55 m² of suitable area (more with row spacing and access)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many units does a 1 MW solar plant produce per day?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A rough estimate is 4,000–5,000 units (kWh) per day in many sunny regions. Seasonal variation, soiling, temperature and design quality matter; the true figure comes from a site-specific yield study."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is kW the same as kWh?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. kW is power (the rate at that moment); kWh is energy (power multiplied by time). A 5 kW system running for four equivalent peak hours produces about 20 kWh of energy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does a power plant need a transformer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For utility-scale projects, a transformer raises the inverter output voltage to the utility connection or transmission voltage. This reduces current over long distances and enables the plant to connect at the required voltage level."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="/" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="/img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="/calculators/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="/calculators/pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/calculators/">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/guides/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Guides</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/guides/">All design guides</a>
+                            <a class="dropdown-item" href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                            <a class="dropdown-item" href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                            <a class="dropdown-item" href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                            <a class="dropdown-item" href="/glossary/">Solar Glossary</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/services/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/services/">All services</a>
+                            <a class="dropdown-item" href="/services/solar-design-review.html">Solar design review</a>
+                            <a class="dropdown-item" href="/services/solar-panel-cleaning.html">Panel cleaning &amp; washing</a>
+                            <a class="dropdown-item" href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                            <a class="dropdown-item" href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                            <a class="dropdown-item" href="/services/solar-fault-diagnosis.html">Fault diagnosis &amp; clearing</a>
+                            <a class="dropdown-item" href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                            <a class="dropdown-item" href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="/blogs/" class="nav-link active">Blog</a></li>
+                    <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="/contact/#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Quote<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                <div class="navbar-extra">
+                    <p class="navbar-extra-title">Talk to PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="/services/">
+                        <i class="fas fa-tools"></i><span>Services &amp; maintenance</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <main id="main-content" tabindex="-1">
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="/img/header-calculator.svg" class="page-header-bg" alt="" width="800" height="520">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/blogs/" class="text-white-50">Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">System Planning</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">Solar System Sizes: From 1 kW at Home to 10 MW Power Plants</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i><a href="/blogs/?category=planning" class="text-white-50">System Planning</a></span>
+                    <span><i class="fas fa-clock"></i>9 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published 18 Dec 2026</span>
+                    <span><i class="fas fa-check-circle"></i>Reviewed by <a href="/about/#editorial-standards" class="text-white-50">PVDesk Engineering</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">A rough rule for many sunny regions is <strong>4 to 5 units (kWh) per kW of solar per day</strong>. A typical home needs about 5 to 10 kW, a school or small factory around 100 kW, a large factory 1 MW or more, and a power plant 10 MW upwards. Divide your monthly units by 30 and then by about 4.5 to get a starting size in kW, then confirm with a proper design and your local net-metering rules.</p>
+                    </div>
+
+                    <nav class="toc" aria-label="Table of contents">
+                        <p class="toc-title">In this article</p>
+                        <ol><li><a href="#kw-and-kwh-the-simple-difference">kW and kWh: the simple difference</a></li><li><a href="#the-solar-size-ladder">The solar size ladder</a></li><li><a href="#what-changes-as-the-system-gets-bigger">What changes as the system gets bigger</a></li><li><a href="#how-to-estimate-the-right-size-for-a-home-or-shop">How to estimate the right size for a home or shop</a></li><li><a href="#what-size-does-each-load-typically-need">What size does each load typically need?</a></li><li><a href="#what-actually-changes-at-large-scale">What actually changes at large scale</a></li><li><a href="#common-mistakes-when-choosing-a-size">Common mistakes when choosing a size</a></li><li><a href="#bottom-line">Bottom line</a></li></ol>
+                    </nav>
+                    <article class="article-body">
+                        <figure>
+                            <img src="/img/blog/solar-system-sizes-cover.png" alt="Diagram showing how a solar cell becomes a module, string, array, inverter and transformer in a utility-scale power plant" loading="lazy" decoding="async" width="1200" height="800">
+                            <figcaption>The same building blocks scale from one cell to a power plant; what changes is voltage, protection, civil works and grid connection.</figcaption>
+                        </figure>
+
+<h2 id="kw-and-kwh-the-simple-difference">kW and kWh: the simple difference</h2>
+<p>Two units are easy to mix up:</p>
+<ul><li><strong>kW (kilowatt)</strong> is power. It describes how fast electricity is produced or used at a moment, like the speed of a car.</li><li><strong>kWh (kilowatt-hour)</strong> is energy. It describes how much has been produced or used over time, like the distance covered. Your electricity bill counts units, and one unit is one kWh.</li></ul>
+<p>Worked example: a 1,000 W heater running for one hour uses <strong>1 kWh (1 unit)</strong>.</p>
+<p>So a 580 W panel is a power rating, while “2 units per day” is energy output. Systems are named by their power capacity in kW or MW, and their daily output is measured in kWh or “units”.</p>
+<h2 id="the-solar-size-ladder">The solar size ladder</h2>
+<p>As a rough planning guide, 1 kW of solar can generate about <strong>4 to 5 units per day</strong> in many sunny regions. The actual figure depends on location, season, tilt, dust, shade, temperature and system losses.</p>
+<table><thead><tr><th>System size</th><th>Typical user</th><th>Approx. panels at 580 W each</th><th>Approx. panel area</th><th>Rough daily output (units)</th></tr></thead><tbody><tr><td><strong>1 kW</strong></td><td>Small home: a few fans, lights, TV</td><td>2</td><td>5–6 m²</td><td>4–5</td></tr><tr><td><strong>5 kW</strong></td><td>Average home with fridge and a few ACs</td><td>9</td><td>25–30 m²</td><td>20–25</td></tr><tr><td><strong>10 kW</strong></td><td>Large home or small shop</td><td>18</td><td>50–55 m²</td><td>40–50</td></tr><tr><td><strong>100 kW</strong></td><td>School, hospital or small factory</td><td>173</td><td>About 500 m²</td><td>400–500</td></tr><tr><td><strong>1 MW</strong></td><td>Factory, mall or university</td><td>About 1,725</td><td>About 4–6 acres on the ground</td><td>4,000–5,000</td></tr><tr><td><strong>10 MW</strong></td><td>Large industry or power plant</td><td>About 17,250</td><td>About 40–60 acres</td><td>40,000–50,000</td></tr></tbody></table>
+<p>Panel counts are rounded up to whole modules and are based on 580 W panels; wattage and layout change the exact numbers. Rooftop arrays are denser than ground-mounted plants, where row spacing, roads, inverters and substations consume land.</p>
+<figure class="article-figure"><img src="/img/blog/pdf/cell-to-power-plant.png" alt="From a single cell to a power plant" loading="lazy" decoding="async" width="1344" height="490"><figcaption>Figure 1: Each part builds on the last: cell, module, string, array, inverter and transformer. The DC side runs from the panels to the inverter; the AC side runs from the inverter to the grid.</figcaption></figure>
+<h2 id="what-changes-as-the-system-gets-bigger">What changes as the system gets bigger</h2>
+<h3 id="small-systems-about-1-kw-to-10-kw">Small systems: about 1 kW to 10 kW</h3>
+<p>These are mostly rooftop homes and small shops. Typically one inverter, one connection to the home distribution board, and either single-phase or three-phase supply. Wiring is at 230 V or 400 V depending on the country and design. Installation can often be completed in one to three days. Safety and quality depend on correct string voltage, proper DC and AC protection, a sound mounting structure and a clean earthing arrangement.</p>
+<h3 id="commercial-systems-about-10-kw-to-500-kw">Commercial systems: about 10 kW to 500 kW</h3>
+<p>Schools, hospitals, warehouses and factories usually need many strings of panels, multiple larger inverters, a three-phase connection, and more careful protection: breakers, surge protection and isolators. An electrical drawing set — including a single-line diagram (SLD) — becomes important for construction and approval.</p>
+<h3 id="industrial-systems-about-500-kw-to-5-mw">Industrial systems: about 500 kW to 5 MW</h3>
+<p>Many inverters, combiner boxes and a transformer step the voltage up, often to 11 kV or another medium-voltage level required by the utility. Medium-voltage switchgear, monitoring (SCADA) and utility approvals become essential. Civil work also grows in importance: foundations, cable trenches, access roads and drainage can be a large part of the project cost.</p>
+<h3 id="utility-scale-5-mw-to-10-mw-and-above">Utility-scale: 5 MW to 10 MW and above</h3>
+<p>These plants cover large land areas with thousands of panels. They use central inverters or many string inverters, transformers, a substation, protection and control systems, fencing and roads. Detailed studies of shading, energy yield and grid impact are routine. The plant delivers power at medium or high voltage according to the utility's rules.</p>
+<h2 id="how-to-estimate-the-right-size-for-a-home-or-shop">How to estimate the right size for a home or shop</h2>
+<p>A bill-based estimate is a good starting point, not a final design.</p>
+<ol><li>Collect your electricity bills for the last 12 months and find the average monthly units (kWh).</li><li>Divide monthly units by about 30 to get daily units.</li><li>Divide daily units by about 4.5 to get a rough system size in kW.</li><li>Check available roof or land area, budget and the net-metering or net-billing rules in your country.</li></ol>
+<p><strong>Worked example:</strong> a home using 600 units per month uses about 600 ÷ 30 = 20 units per day. Dividing 20 by 4.5 gives about 4.4 kW, so a <strong>5 kW system</strong> is a sensible starting point.</p>
+<p>Why 4.5? It sits in the middle of the 4–5 units/kW/day planning range. A site with poor winter sun, heavy dust or significant shade will produce less and may need a larger array or a different design. A site with excellent sun and low losses may sit higher.</p>
+<div class="callout callout-tip"><strong class="callout-title">Treat the estimate as a starting range</strong><p>The 4–5 units per kW per day figure is a planning shortcut, not a guarantee. An accurate forecast uses local peak sun hours, a performance ratio and system simulation. Check with an engineer before ordering equipment.</p></div>
+<h2 id="what-size-does-each-load-typically-need">What size does each load typically need?</h2>
+<ul><li><strong>Lights, fans, TV and phone charging:</strong> a small 1 kW to 2 kW system can cover a modest daytime load.</li><li><strong>A family home with fridge, washing machine and AC:</strong> 5 kW to 10 kW is common; actual size follows the appliance list and operating hours.</li><li><strong>A shop or clinic with cold storage and a computer room:</strong> 10 kW to 30 kW may be needed, with load and backup requirements confirmed by an energy audit.</li><li><strong>Industrial rooftops:</strong> hundreds of kW are possible when the roof area is large and structurally suitable.</li></ul>
+<p>Use the free <a href="/calculators/load-calculator.html">Solar Load Calculator</a> to build a load list, and the <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a> to turn a daily energy target into kWp, panel count and roof area.</p>
+<h2 id="what-actually-changes-at-large-scale">What actually changes at large scale</h2>
+<p>The physics stays the same: panels make DC and an inverter makes AC. What grows is complexity:</p>
+<ul><li>String voltages might reach 1,000 V or 1,500 V DC instead of a few hundred volts at home.</li><li>Protection includes DC fuses and combiners, surge protection, insulation monitoring and arc-fault protection where required.</li><li>The earthing system must cover the mounting structure, inverter and transformer correctly.</li><li>Metering and monitoring need to measure generation and export accurately.</li><li>A utility connection study, permits and a competent contractor become critical.</li></ul>
+<h2 id="common-mistakes-when-choosing-a-size">Common mistakes when choosing a size</h2>
+<ul><li>Choosing by price alone, without checking actual consumption from bills.</li><li>Ignoring shading from trees, water tanks, nearby buildings or future construction.</li><li>Forgetting that heat, dust and wiring losses reduce real output.</li><li>Oversizing a system for a connection limit or transformer capacity that cannot accept the export.</li><li>Assuming a battery solves every outage without checking inverter and load requirements.</li></ul>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="is-a-10-kw-solar-system-big-or-small">Is a 10 kW solar system big or small?</h3>
+<p>For most homes it is large; for a small shop, clinic or large family home it can be appropriate. It needs roughly 18 panels of 580 W each and around 50–55 m² of suitable area (more with row spacing and access).</p>
+<h3 id="how-many-units-does-a-1-mw-solar-plant-produce-per-day">How many units does a 1 MW solar plant produce per day?</h3>
+<p>A rough estimate is 4,000–5,000 units (kWh) per day in many sunny regions. Seasonal variation, soiling, temperature and design quality matter; the true figure comes from a site-specific yield study.</p>
+<h3 id="is-kw-the-same-as-kwh">Is kW the same as kWh?</h3>
+<p>No. kW is power (the rate at that moment); kWh is energy (power multiplied by time). A 5 kW system running for four equivalent peak hours produces about 20 kWh of energy.</p>
+<h3 id="why-does-a-power-plant-need-a-transformer">Why does a power plant need a transformer?</h3>
+<p>For utility-scale projects, a transformer raises the inverter output voltage to the utility connection or transmission voltage. This reduces current over long distances and enables the plant to connect at the required voltage level.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p>Solar systems scale from two panels to tens of thousands. The sizing principle stays the same everywhere: understand the load in kWh, estimate local generation per kW, and leave margin for real-world losses. To start, check your bill, use the <a href="/calculators/">calculators</a>, and confirm the final size with a qualified engineer.</p>
+                    </article>
+
+                    <div class="blog-author-box">
+                        <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                        <div>
+                            <p class="blog-author-name mb-1">PVDesk Engineering</p>
+                            <p class="mb-0">Practical solar design, mounting structure and battery engineering notes,
+                                checked against the formulas and assumptions in our <a href="/about/#editorial-standards">editorial standards</a>.
+                                Spotted an error or have a question? <a href="/contact/">Get in touch</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="blog-related mt-5">
+                        <h2 class="mb-4">Related articles</h2>
+                        <div class="row g-4">
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-load-audit-worksheet.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-1.jpg" alt="Notebook and calculator on a table beside a home appliance energy worksheet" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-load-audit-worksheet.html">Solar Load Audit: Building a Daily kWh Worksheet</a></h3>
+                                    <p>Build an appliance-level solar load audit: watts, hours, duty cycles, standby loads, seasonal variation and diversity, with a worked daily kWh table.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">System Planning / 7 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-load-audit-worksheet.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-system-size-kwh-to-kwp.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-2.jpg" alt="Rooftop solar array sized from a daily household electricity consumption figure" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-system-size-kwh-to-kwp.html">How to Convert Daily kWh Needs into a Solar System Size</a></h3>
+                                    <p>Turn daily kWh into a solar array size in kWp: the formula, performance ratio, worked example, module count, roof area, DC/AC ratio and seasonal checks.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">System Planning / 7 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-system-size-kwh-to-kwp.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/off-grid-solar-system-sizing.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-3.jpg" alt="Off-grid solar power installation with battery bank, charge controller and inverter" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/off-grid-solar-system-sizing.html">Off-Grid Solar System Sizing: Generation, Storage and Backup</a></h3>
+                                    <p>Size an off-grid solar system: daily load, autonomy, LFP battery bank, worst-month array, inverter surge, charge controller limits and generator backup.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">System Planning / 8 min read</span>
+                                        <a class="guide-more" href="/blogs/off-grid-solar-system-sizing.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        </div>
+                    </div>
+
+                    <nav class="blog-pager" aria-label="More articles">
+                        <a class="blog-pager-link" href="/blogs/how-a-solar-system-works.html"><span><i class="fas fa-arrow-left me-2"></i>Previous</span>How a Solar System Works: From Sunlight to Your Ceiling Fan</a>
+                        <a class="blog-pager-link text-md-end" href="/blogs/solar-mounting-structures-types-installation.html"><span>Next<i class="fas fa-arrow-right ms-2"></i></span>Solar Mounting Structures: Types, Materials and Installation</a>
+                    </nav>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="blog-sidebar">
+                    <div class="sidebar-box">
+                        <h4>Free Solar Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/calculators/load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="/calculators/battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="/calculators/">All calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>More in System Planning</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/blogs/solar-load-audit-worksheet.html">Solar Load Audit: Building a Daily kWh Worksheet</a></li>
+                            <li><a href="/blogs/solar-system-size-kwh-to-kwp.html">How to Convert Daily kWh Needs into a Solar System Size</a></li>
+                            <li><a href="/blogs/off-grid-solar-system-sizing.html">Off-Grid Solar System Sizing: Generation, Storage and Backup</a></li>
+                            <li><a href="/blogs/solar-payback-period-calculation.html">Solar Payback Period Calculation with Tariffs and Degradation</a></li>
+                            <li><a href="/blogs/solar-panel-count-roof-area.html">How Many Solar Panels Fit Your Roof? Area, Layout and Wattage</a></li>
+                            <li><a href="/blogs/grid-tied-vs-hybrid-vs-off-grid.html">Grid-Tied vs Hybrid vs Off-Grid Solar: Which Fits Your Site?</a></li>
+                        </ul>
+                        <a class="guide-more d-inline-block mt-3" href="/blogs/?category=planning">View all System Planning<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Core Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/guides/solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="/guides/solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="/guides/solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
+                            <li><a href="/guides/solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
+                            <li><a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                            <li><a href="/glossary/">Solar Glossary: 50 terms</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Need a design review?</h4>
+                        <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
+                        <a href="/services/work-with-us.html" class="btn btn-accent px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+
+    </main>
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="container footer-main">
+            <div class="footer-top">
+                <div class="footer-brand-block">
+                    <a href="/" class="footer-brand" aria-label="PVDesk home">
+                        <img src="/img/logo-mark.svg" alt="" width="44" height="44">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="footer-statement">Solar design, structures and calculators.</p>
+                    <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
+                        installers, students and EPC teams, worldwide.</p>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></li>
+                    </ul>
+                </div>
+                <nav class="footer-index" aria-label="PVDesk site index">
+                    <p class="footer-index-title">Explore PVDesk</p>
+                    <div class="footer-all-links">
+                        <a href="/services/">Solar services hub</a>
+                        <a href="/services/solar-panel-cleaning.html">Solar panel cleaning</a>
+                        <a href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                        <a href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                        <a href="/services/solar-fault-diagnosis.html">Solar fault diagnosis</a>
+                        <a href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                        <a href="/services/solar-design-review.html">Solar design review</a>
+                        <a href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        <a href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                        <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                        <a href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                        <a href="/calculators/">All calculators</a>
+                        <a href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                        <a href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                        <a href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                        <a href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                        <a href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                        <a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        <a href="/guides/battery-bank-sizing-guide.html">Battery Bank Sizing Guide</a>
+                        <a href="/guides/solar-site-survey-checklist.html">Site Survey Checklist</a>
+                        <a href="/guides/">All design guides</a>
+                        <a href="/blogs/">PVDesk Blog</a>
+                        <a href="/glossary/">Solar Glossary</a>
+                        <a href="/feed.xml">Blog RSS feed</a>
+                        <a href="/about/">About PVDesk</a>
+                        <a href="/contact/">Contact</a>
+                        <a href="/privacy-policy/">Privacy Policy</a>
+                        <a href="/terms/">Terms of Use</a>
+                        <a href="/disclaimer/">Engineering Disclaimer</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
+                    <p class="mb-0 footer-note">Independent solar engineering resource / English / Worldwide</p>
+                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <nav class="mobile-action-bar" aria-label="Quick actions">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="/calculators/"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="/guides/"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+    </nav>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/enquiry-form.js"></script>
+</body>
+
+</html>

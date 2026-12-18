@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Convert Daily kWh Needs into a Solar System Size | PVDesk</title>
+    <meta name="description" content="Turn daily kWh into a solar array size in kWp: the formula, performance ratio, worked example, module count, roof area, DC/AC ratio and seasonal checks.">
+    <meta name="keywords" content="kwh to kwp, solar system size calculator, kwp calculation, daily kwh solar array, performance ratio, solar dc ac ratio, panels needed">
+    <meta name="author" content="PVDesk Engineering">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#061A33">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://pvdesk.website/blogs/solar-system-size-kwh-to-kwp.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="How to Convert Daily kWh Needs into a Solar System Size | PVDesk">
+    <meta property="og:description" content="Turn daily kWh into a solar array size in kWp: the formula, performance ratio, worked example, module count, roof area, DC/AC ratio and seasonal checks.">
+    <meta property="og:url" content="https://pvdesk.website/blogs/solar-system-size-kwh-to-kwp.html">
+    <meta property="og:image" content="https://pvdesk.website/img/og/planning.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PVDesk blog, System Planning: How to Convert Daily kWh Needs into a Solar System Size">
+    <meta property="og:locale" content="en_US">
+    <meta property="article:published_time" content="2026-12-16">
+    <meta property="article:modified_time" content="2026-12-16">
+    <meta property="article:section" content="System Planning">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Convert Daily kWh Needs into a Solar System Size | PVDesk">
+    <meta name="twitter:description" content="Turn daily kWh into a solar array size in kWp: the formula, performance ratio, worked example, module count, roof area, DC/AC ratio and seasonal checks.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/og/planning.png">
+    <meta name="twitter:image:alt" content="PVDesk blog, System Planning: How to Convert Daily kWh Needs into a Solar System Size">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/img/logo-192.png">
+
+    <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="https://pvdesk.website/feed.xml">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "alternateName": "PVDesk Solar Engineering",
+          "url": "https://pvdesk.website/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pvdesk.website/img/logo-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Independent solar engineering desk publishing practical PV design guides, mounting structure explainers and free browser-based calculators.",
+          "slogan": "Solar design, structures and calculators",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "email": "hello@pvdesk.website",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          },
+          "areaServed": "Worldwide",
+          "knowsAbout": [
+            "Solar photovoltaic system design",
+            "PV array sizing",
+            "Solar mounting structures",
+            "Wind loading on solar arrays",
+            "Solar battery bank sizing",
+            "Solar cable sizing and protection",
+            "Solar panel cleaning and maintenance",
+            "Solar inverter cooling maintenance",
+            "MC4 connector replacement and DC fault diagnosis"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": {
+            "@id": "https://pvdesk.website/#organization"
+          },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": "https://pvdesk.website/blogs/solar-system-size-kwh-to-kwp.html#article",
+      "headline": "How to Convert Daily kWh Needs into a Solar System Size",
+      "description": "Turn daily kWh into a solar array size in kWp: the formula, performance ratio, worked example, module count, roof area, DC/AC ratio and seasonal checks.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "System Planning",
+      "keywords": "kwh to kwp, solar system size calculator, kwp calculation, daily kwh solar array, performance ratio, solar dc ac ratio, panels needed",
+      "wordCount": 1253,
+      "timeRequired": "PT7M",
+      "author": {
+        "@type": "Organization",
+        "name": "PVDesk Engineering",
+        "url": "https://pvdesk.website/about/#editorial-standards"
+      },
+      "publisher": {
+        "@id": "https://pvdesk.website/#organization"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://pvdesk.website/blogs/#blog",
+        "name": "PVDesk Blog",
+        "url": "https://pvdesk.website/blogs/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pvdesk.website/blogs/solar-system-size-kwh-to-kwp.html"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://pvdesk.website/img/og/planning.png",
+        "width": 1200,
+        "height": 630
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pvdesk.website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://pvdesk.website/blogs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Convert Daily kWh Needs into a Solar System Size",
+          "item": "https://pvdesk.website/blogs/solar-system-size-kwh-to-kwp.html"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is kWp the same as kW of inverter output?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. kWp is the DC rating of the modules at standard test conditions. The inverter is rated in AC kW and is usually slightly smaller; their ratio is the DC/AC ratio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What PR should I use for a first estimate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "0.78 to 0.80 is a sensible starting point for a well-oriented, unshaded grid-tied array in a temperate climate. Use 0.75 in hot or dusty locations and 0.82 to 0.85 for cool, clean, well-ventilated sites."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert monthly kWh from a bill to daily kWh?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the monthly figure by 30.4, or divide the annual figure by 365. Check that the month you pick is representative; December and July can differ by a factor of two or more."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my 3.42 kWp target need 3.85 kWp of panels?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Panels come in fixed sizes. Rounding 6.22 panels up to 7 adds about 12% more DC capacity, which is generally helpful and only becomes a problem if the inverter's maximum DC input is exceeded or the roof is too small."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="/" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="/img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="/calculators/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="/calculators/pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/calculators/">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/guides/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Guides</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/guides/">All design guides</a>
+                            <a class="dropdown-item" href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                            <a class="dropdown-item" href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                            <a class="dropdown-item" href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                            <a class="dropdown-item" href="/glossary/">Solar Glossary</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/services/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/services/">All services</a>
+                            <a class="dropdown-item" href="/services/solar-design-review.html">Solar design review</a>
+                            <a class="dropdown-item" href="/services/solar-panel-cleaning.html">Panel cleaning &amp; washing</a>
+                            <a class="dropdown-item" href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                            <a class="dropdown-item" href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                            <a class="dropdown-item" href="/services/solar-fault-diagnosis.html">Fault diagnosis &amp; clearing</a>
+                            <a class="dropdown-item" href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                            <a class="dropdown-item" href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="/blogs/" class="nav-link active">Blog</a></li>
+                    <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="/contact/#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Quote<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                <div class="navbar-extra">
+                    <p class="navbar-extra-title">Talk to PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="/services/">
+                        <i class="fas fa-tools"></i><span>Services &amp; maintenance</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <main id="main-content" tabindex="-1">
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="/img/header-calculator.svg" class="page-header-bg" alt="" width="800" height="520">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/blogs/" class="text-white-50">Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">System Planning</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">How to Convert Daily kWh Needs into a Solar System Size</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i><a href="/blogs/?category=planning" class="text-white-50">System Planning</a></span>
+                    <span><i class="fas fa-clock"></i>7 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published 16 Dec 2026</span>
+                    <span><i class="fas fa-check-circle"></i>Reviewed by <a href="/about/#editorial-standards" class="text-white-50">PVDesk Engineering</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">Divide your <strong>daily energy need in kWh</strong> by the product of <strong>peak sun hours</strong> and the <strong>performance ratio</strong>: kWp = daily kWh / (PSH × PR). For 12 kWh per day at 4.5 peak sun hours and PR 0.78, that gives <strong>12 / 3.51 ≈ 3.42 kWp</strong>, which is about <strong>7 panels of 550 W</strong> and roughly 18 m² of module area.</p>
+                    </div>
+
+                    <nav class="toc" aria-label="Table of contents">
+                        <p class="toc-title">In this article</p>
+                        <ol><li><a href="#the-formula-from-daily-kwh-to-kwp">The formula: from daily kWh to kWp</a></li><li><a href="#worked-example-12-kwh-per-day">Worked example: 12 kWh per day</a></li><li><a href="#from-kwp-to-panel-count-and-roof-area">From kWp to panel count and roof area</a></li><li><a href="#losses-performance-ratio-and-dc-ac-ratio">Losses, performance ratio and DC/AC ratio</a></li><li><a href="#seasonal-check-and-grid-versus-off-grid">Seasonal check and grid versus off-grid</a></li><li><a href="#bottom-line">Bottom line</a></li></ol>
+                    </nav>
+                    <article class="article-body">
+                        <figure>
+                            <img src="/img/img-600x400-2.jpg" alt="Rooftop solar array sized from a daily household electricity consumption figure" loading="lazy" decoding="async" width="1200" height="800">
+                            <figcaption>Daily kWh, peak sun hours and performance ratio are the three numbers behind every array size estimate.</figcaption>
+                        </figure>
+
+<h2 id="the-formula-from-daily-kwh-to-kwp">The formula: from daily kWh to kWp</h2>
+<p>Three quantities connect a household's energy use to an array size:</p>
+<ul><li><strong>Daily energy need (kWh per day).</strong> For a grid-tied house, take the annual consumption from bills and divide by 365. For an off-grid or backup design, use the load audit and pick the right season.</li><li><strong>Peak sun hours (PSH).</strong> The daily solar irradiation on the array plane, measured in kWh/m² per day. Because standard irradiance is 1 kW/m², the number is also the equivalent number of hours at full rated output. It is a property of location, tilt and orientation.</li><li><strong>Performance ratio (PR).</strong> The fraction of the array's nominal energy that actually reaches the load or meter after temperature, soiling, mismatch, cabling and inverter losses. A well-designed grid-tied system typically lands between 0.75 and 0.85.</li></ul>
+<p>The array's nominal rating follows directly:</p>
+<div class="formula-box">kWp = daily kWh / (PSH × PR)<br>Panels = kWp / module rating in kW, rounded up to a whole number</div>
+<p>The formula assumes the array is oriented and tilted near its optimum and is not heavily shaded. If either condition is false, adjust the PSH for the real plane, not the horizontal weather data. The <a href="/blogs/solar-irradiance-vs-peak-sun-hours.html">irradiance and peak sun hours guide</a> explains how to get plane-of-array values from horizontal data.</p>
+<h2 id="worked-example-12-kwh-per-day">Worked example: 12 kWh per day</h2>
+<p>Suppose a home uses 4,380 kWh per year, which is 4,380 / 365 = 12 kWh per day. The site receives 4.5 peak sun hours on the planned roof plane, and the design uses PR = 0.78.</p>
+<ol><li>Site yield per kWp: 4.5 × 0.78 = 3.51 kWh per kWp per day.</li><li>Array size: 12 / 3.51 = 3.419 kWp, rounded to <strong>3.42 kWp</strong>.</li><li>Cross-check by year: 3.42 × 4.5 × 0.78 × 365 ≈ 4,381 kWh, which matches the annual consumption.</li><li>Panel count with 550 W modules: 3.42 / 0.55 = 6.22, rounded up to <strong>7 panels</strong>.</li><li>Installed DC capacity: 7 × 0.55 = <strong>3.85 kWp</strong>.</li></ol>
+<p>Rounding up to whole panels is normal, and it means the array is slightly larger than the target. That extra capacity is useful for covering soiling, ageing and the days when consumption is higher than average.</p>
+<h2 id="from-kwp-to-panel-count-and-roof-area">From kWp to panel count and roof area</h2>
+<p>A 550 W module is commonly around 1.13 m wide and 2.28 m long, giving an area of 2.58 m². Seven modules therefore need about 18.0 m² of active module area. With gaps between rows, clamps and edge set-backs, allow roughly 22 m² to 26 m² of usable roof.</p>
+<table><thead><tr><th>Check</th><th>Calculation</th><th>Result</th></tr></thead><tbody><tr><td>Target array</td><td>12 / (4.5 × 0.78)</td><td>3.42 kWp</td></tr><tr><td>Panels at 550 W</td><td>3.42 / 0.55 = 6.22, round up</td><td>7 panels</td></tr><tr><td>Installed DC rating</td><td>7 × 0.55</td><td>3.85 kWp</td></tr><tr><td>Module area</td><td>7 × 1.13 × 2.28</td><td>18.0 m²</td></tr><tr><td>Roof area with spacing and set-backs</td><td>about 1.2 to 1.4 × module area</td><td>22 to 25 m²</td></tr><tr><td>DC/AC ratio with a 3 kW inverter</td><td>3.85 / 3.0</td><td>1.28</td></tr></tbody></table>
+<p>If the roof can only hold five modules, the array drops to 2.75 kWp and covers about 10.7 kWh per day at the same site, leaving a shortfall that has to come from the grid, export, or a change in consumption. The reverse situation, a large roof with a small budget, is usually handled by choosing a higher-wattage module and adding panels in stages with a larger inverter.</p>
+<h2 id="losses-performance-ratio-and-dc-ac-ratio">Losses, performance ratio and DC/AC ratio</h2>
+<p>The PR of 0.78 is not a fudge factor. It is the product of several independent losses, each of which can be estimated from the design.</p>
+<table><thead><tr><th>Loss component</th><th>Typical range</th><th>Comment</th></tr></thead><tbody><tr><td>Module temperature</td><td>4% to 12%</td><td>Higher for hot climates and flush-mounted arrays with little rear ventilation</td></tr><tr><td>Soiling</td><td>1% to 5%</td><td>Dust, pollen, bird droppings; depends on rain and cleaning</td></tr><tr><td>Module mismatch and light-induced loss</td><td>1% to 2%</td><td>Larger in partly shaded or mixed-orientation strings</td></tr><tr><td>DC cabling and connectors</td><td>1% to 2%</td><td>Keep DC voltage drop around 1%</td></tr><tr><td>Inverter conversion</td><td>2% to 4%</td><td>Weighted efficiency at the site's annual irradiance profile</td></tr><tr><td>AC cabling, availability and degradation in year one</td><td>1% to 3%</td><td>Includes maintenance downtime and first-year module loss</td></tr></tbody></table>
+<p>For the example, 0.88 × 0.97 × 0.98 × 0.985 × 0.97 × 0.98 ≈ 0.78, where the factors represent 12% temperature loss, 3% soiling, 2% mismatch, 1.5% DC cabling, 3% inverter and 2% AC plus availability. A cool, coastal site with a ventilated array could sit near 0.84, while a hot inland roof with dust could be closer to 0.75.</p>
+<p>The DC/AC ratio compares array kWp to inverter AC kW. A ratio of 1.1 to 1.3 is common for fixed, south-facing arrays: the inverter is slightly undersized relative to the array, so it clips a little energy at midday but runs nearer full output for more of the day, which improves conversion efficiency. In this example a 3 kW inverter gives 1.28, a reasonable pairing. East-west arrays and sites with frequent clouds can justify higher ratios; heavily constrained cooling or battery-charge limits argue for lower ones. More detail is in the <a href="/blogs/dc-ac-ratio-solar-design.html">DC/AC ratio article</a>.</p>
+<h2 id="seasonal-check-and-grid-versus-off-grid">Seasonal check and grid versus off-grid</h2>
+<p>A year-round average can hide a winter shortfall. Multiplying the array by monthly peak sun hours shows the spread for the 3.42 kWp target at PR 0.78.</p>
+<table><thead><tr><th>Month (illustrative)</th><th>PSH</th><th>Average daily output</th></tr></thead><tbody><tr><td>January</td><td>2.5</td><td>6.7 kWh</td></tr><tr><td>April</td><td>4.8</td><td>12.8 kWh</td></tr><tr><td>July</td><td>6.0</td><td>16.0 kWh</td></tr><tr><td>October</td><td>3.5</td><td>9.3 kWh</td></tr></tbody></table>
+<p>For a grid-tied system, the January shortfall is supplied by the grid and the July surplus is exported, so the annual matching is what matters. For an off-grid system the array must cover the worst month without relying on the grid. Using January PSH of 2.5 and a system PR of about 0.68, which includes battery round-trip losses and charge controller inefficiency:</p>
+<div class="formula-box">Off-grid array = 12 / (2.5 × 0.68) = 7.06 kWp</div>
+<p>That is roughly double the grid-tied figure for the same daily load. Off-grid systems also need storage, a larger inverter for motor starting and a backup source for cloudy weeks. The <a href="/blogs/off-grid-solar-system-sizing.html">off-grid sizing guide</a> walks through those steps.</p>
+<div class="callout callout-warning"><strong class="callout-title">Match the PSH to the right plane and season</strong><p>Using the horizontal annual average for a steep east-facing roof, or using the sunniest month for an off-grid cabin, underestimates the array. Use plane-of-array data at the real tilt and orientation, and for off-grid design use the worst month, not the annual mean.</p></div>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="is-kwp-the-same-as-kw-of-inverter-output">Is kWp the same as kW of inverter output?</h3>
+<p>No. kWp is the DC rating of the modules at standard test conditions. The inverter is rated in AC kW and is usually slightly smaller; their ratio is the DC/AC ratio.</p>
+<h3 id="what-pr-should-i-use-for-a-first-estimate">What PR should I use for a first estimate?</h3>
+<p>0.78 to 0.80 is a sensible starting point for a well-oriented, unshaded grid-tied array in a temperate climate. Use 0.75 in hot or dusty locations and 0.82 to 0.85 for cool, clean, well-ventilated sites.</p>
+<h3 id="how-do-i-convert-monthly-kwh-from-a-bill-to-daily-kwh">How do I convert monthly kWh from a bill to daily kWh?</h3>
+<p>Divide the monthly figure by 30.4, or divide the annual figure by 365. Check that the month you pick is representative; December and July can differ by a factor of two or more.</p>
+<h3 id="why-does-my-3-42-kwp-target-need-3-85-kwp-of-panels">Why does my 3.42 kWp target need 3.85 kWp of panels?</h3>
+<p>Panels come in fixed sizes. Rounding 6.22 panels up to 7 adds about 12% more DC capacity, which is generally helpful and only becomes a problem if the inverter's maximum DC input is exceeded or the roof is too small.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p>Divide daily kWh by peak sun hours times performance ratio, round up to whole panels, and check the result against roof area, inverter input limits and the worst month. For 12 kWh per day at 4.5 PSH and PR 0.78, expect about 3.42 kWp, or seven 550 W panels. Grid-tied systems can use the annual average; off-grid systems must be sized on the worst month with battery losses included. Run your own numbers in the <a href="/calculators/pv-sizing-calculator.html">PV array sizing calculator</a>.</p>
+                    </article>
+
+                    <div class="blog-author-box">
+                        <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                        <div>
+                            <p class="blog-author-name mb-1">PVDesk Engineering</p>
+                            <p class="mb-0">Practical solar design, mounting structure and battery engineering notes,
+                                checked against the formulas and assumptions in our <a href="/about/#editorial-standards">editorial standards</a>.
+                                Spotted an error or have a question? <a href="/contact/">Get in touch</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="blog-related mt-5">
+                        <h2 class="mb-4">Related articles</h2>
+                        <div class="row g-4">
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-system-sizes-1kw-to-10mw.html" class="guide-card-media">
+                                    <img src="/img/blog/solar-system-sizes-cover.png" alt="Diagram showing how a solar cell becomes a module, string, array, inverter and transformer in a utility-scale power plant" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-system-sizes-1kw-to-10mw.html">Solar System Sizes: From 1 kW at Home to 10 MW Power Plants</a></h3>
+                                    <p>Understand kW and kWh and the solar size ladder from a 1 kW rooftop to a 10 MW plant: panel counts, daily units and how to estimate the size you need.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">System Planning / 9 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-system-sizes-1kw-to-10mw.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-load-audit-worksheet.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-1.jpg" alt="Notebook and calculator on a table beside a home appliance energy worksheet" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-load-audit-worksheet.html">Solar Load Audit: Building a Daily kWh Worksheet</a></h3>
+                                    <p>Build an appliance-level solar load audit: watts, hours, duty cycles, standby loads, seasonal variation and diversity, with a worked daily kWh table.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">System Planning / 7 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-load-audit-worksheet.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/off-grid-solar-system-sizing.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-3.jpg" alt="Off-grid solar power installation with battery bank, charge controller and inverter" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/off-grid-solar-system-sizing.html">Off-Grid Solar System Sizing: Generation, Storage and Backup</a></h3>
+                                    <p>Size an off-grid solar system: daily load, autonomy, LFP battery bank, worst-month array, inverter surge, charge controller limits and generator backup.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">System Planning / 8 min read</span>
+                                        <a class="guide-more" href="/blogs/off-grid-solar-system-sizing.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        </div>
+                    </div>
+
+                    <nav class="blog-pager" aria-label="More articles">
+                        <a class="blog-pager-link" href="/blogs/solar-load-audit-worksheet.html"><span><i class="fas fa-arrow-left me-2"></i>Previous</span>Solar Load Audit: Building a Daily kWh Worksheet</a>
+                        <a class="blog-pager-link text-md-end" href="/blogs/off-grid-solar-system-sizing.html"><span>Next<i class="fas fa-arrow-right ms-2"></i></span>Off-Grid Solar System Sizing: Generation, Storage and Backup</a>
+                    </nav>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="blog-sidebar">
+                    <div class="sidebar-box">
+                        <h4>Free Solar Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/calculators/load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="/calculators/battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="/calculators/">All calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>More in System Planning</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/blogs/solar-system-sizes-1kw-to-10mw.html">Solar System Sizes: From 1 kW at Home to 10 MW Power Plants</a></li>
+                            <li><a href="/blogs/solar-load-audit-worksheet.html">Solar Load Audit: Building a Daily kWh Worksheet</a></li>
+                            <li><a href="/blogs/off-grid-solar-system-sizing.html">Off-Grid Solar System Sizing: Generation, Storage and Backup</a></li>
+                            <li><a href="/blogs/solar-payback-period-calculation.html">Solar Payback Period Calculation with Tariffs and Degradation</a></li>
+                            <li><a href="/blogs/solar-panel-count-roof-area.html">How Many Solar Panels Fit Your Roof? Area, Layout and Wattage</a></li>
+                            <li><a href="/blogs/grid-tied-vs-hybrid-vs-off-grid.html">Grid-Tied vs Hybrid vs Off-Grid Solar: Which Fits Your Site?</a></li>
+                        </ul>
+                        <a class="guide-more d-inline-block mt-3" href="/blogs/?category=planning">View all System Planning<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Core Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/guides/solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="/guides/solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="/guides/solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
+                            <li><a href="/guides/solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
+                            <li><a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                            <li><a href="/glossary/">Solar Glossary: 50 terms</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Need a design review?</h4>
+                        <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
+                        <a href="/services/work-with-us.html" class="btn btn-accent px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+
+    </main>
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="container footer-main">
+            <div class="footer-top">
+                <div class="footer-brand-block">
+                    <a href="/" class="footer-brand" aria-label="PVDesk home">
+                        <img src="/img/logo-mark.svg" alt="" width="44" height="44">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="footer-statement">Solar design, structures and calculators.</p>
+                    <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
+                        installers, students and EPC teams, worldwide.</p>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></li>
+                    </ul>
+                </div>
+                <nav class="footer-index" aria-label="PVDesk site index">
+                    <p class="footer-index-title">Explore PVDesk</p>
+                    <div class="footer-all-links">
+                        <a href="/services/">Solar services hub</a>
+                        <a href="/services/solar-panel-cleaning.html">Solar panel cleaning</a>
+                        <a href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                        <a href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                        <a href="/services/solar-fault-diagnosis.html">Solar fault diagnosis</a>
+                        <a href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                        <a href="/services/solar-design-review.html">Solar design review</a>
+                        <a href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        <a href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                        <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                        <a href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                        <a href="/calculators/">All calculators</a>
+                        <a href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                        <a href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                        <a href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                        <a href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                        <a href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                        <a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        <a href="/guides/battery-bank-sizing-guide.html">Battery Bank Sizing Guide</a>
+                        <a href="/guides/solar-site-survey-checklist.html">Site Survey Checklist</a>
+                        <a href="/guides/">All design guides</a>
+                        <a href="/blogs/">PVDesk Blog</a>
+                        <a href="/glossary/">Solar Glossary</a>
+                        <a href="/feed.xml">Blog RSS feed</a>
+                        <a href="/about/">About PVDesk</a>
+                        <a href="/contact/">Contact</a>
+                        <a href="/privacy-policy/">Privacy Policy</a>
+                        <a href="/terms/">Terms of Use</a>
+                        <a href="/disclaimer/">Engineering Disclaimer</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
+                    <p class="mb-0 footer-note">Independent solar engineering resource / English / Worldwide</p>
+                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <nav class="mobile-action-bar" aria-label="Quick actions">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="/calculators/"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="/guides/"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+    </nav>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/enquiry-form.js"></script>
+</body>
+
+</html>

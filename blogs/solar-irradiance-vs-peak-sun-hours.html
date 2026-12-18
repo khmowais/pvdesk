@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Irradiance vs Peak Sun Hours: What the Numbers Mean | PVDesk</title>
+    <meta name="description" content="Irradiance, irradiation and peak sun hours are three different things. Learn the conversions, typical ranges and why 4.5 PSH is not 4.5 hours of sun.">
+    <meta name="keywords" content="peak sun hours, solar irradiance, solar insolation, kwh m2 per day solar, peak sun hours vs hours of sunlight, plane of array irradiance">
+    <meta name="author" content="PVDesk Engineering">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#061A33">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://pvdesk.website/blogs/solar-irradiance-vs-peak-sun-hours.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="Solar Irradiance vs Peak Sun Hours: What the Numbers Mean | PVDesk">
+    <meta property="og:description" content="Irradiance, irradiation and peak sun hours are three different things. Learn the conversions, typical ranges and why 4.5 PSH is not 4.5 hours of sun.">
+    <meta property="og:url" content="https://pvdesk.website/blogs/solar-irradiance-vs-peak-sun-hours.html">
+    <meta property="og:image" content="https://pvdesk.website/img/og/design.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PVDesk blog, Design &amp; Sizing: Solar Irradiance vs Peak Sun Hours: What the Numbers Mean">
+    <meta property="og:locale" content="en_US">
+    <meta property="article:published_time" content="2026-12-16">
+    <meta property="article:modified_time" content="2026-12-16">
+    <meta property="article:section" content="Design &amp; Sizing">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Solar Irradiance vs Peak Sun Hours: What the Numbers Mean | PVDesk">
+    <meta name="twitter:description" content="Irradiance, irradiation and peak sun hours are three different things. Learn the conversions, typical ranges and why 4.5 PSH is not 4.5 hours of sun.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/og/design.png">
+    <meta name="twitter:image:alt" content="PVDesk blog, Design &amp; Sizing: Solar Irradiance vs Peak Sun Hours: What the Numbers Mean">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/img/logo-192.png">
+
+    <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="https://pvdesk.website/feed.xml">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "alternateName": "PVDesk Solar Engineering",
+          "url": "https://pvdesk.website/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pvdesk.website/img/logo-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Independent solar engineering desk publishing practical PV design guides, mounting structure explainers and free browser-based calculators.",
+          "slogan": "Solar design, structures and calculators",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "email": "hello@pvdesk.website",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          },
+          "areaServed": "Worldwide",
+          "knowsAbout": [
+            "Solar photovoltaic system design",
+            "PV array sizing",
+            "Solar mounting structures",
+            "Wind loading on solar arrays",
+            "Solar battery bank sizing",
+            "Solar cable sizing and protection",
+            "Solar panel cleaning and maintenance",
+            "Solar inverter cooling maintenance",
+            "MC4 connector replacement and DC fault diagnosis"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": {
+            "@id": "https://pvdesk.website/#organization"
+          },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": "https://pvdesk.website/blogs/solar-irradiance-vs-peak-sun-hours.html#article",
+      "headline": "Solar Irradiance vs Peak Sun Hours: What the Numbers Mean",
+      "description": "Irradiance, irradiation and peak sun hours are three different things. Learn the conversions, typical ranges and why 4.5 PSH is not 4.5 hours of sun.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "Design & Sizing",
+      "keywords": "peak sun hours, solar irradiance, solar insolation, kwh m2 per day solar, peak sun hours vs hours of sunlight, plane of array irradiance",
+      "wordCount": 1132,
+      "timeRequired": "PT7M",
+      "author": {
+        "@type": "Organization",
+        "name": "PVDesk Engineering",
+        "url": "https://pvdesk.website/about/#editorial-standards"
+      },
+      "publisher": {
+        "@id": "https://pvdesk.website/#organization"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://pvdesk.website/blogs/#blog",
+        "name": "PVDesk Blog",
+        "url": "https://pvdesk.website/blogs/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pvdesk.website/blogs/solar-irradiance-vs-peak-sun-hours.html"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://pvdesk.website/img/og/design.png",
+        "width": 1200,
+        "height": 630
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pvdesk.website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://pvdesk.website/blogs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Solar Irradiance vs Peak Sun Hours: What the Numbers Mean",
+          "item": "https://pvdesk.website/blogs/solar-irradiance-vs-peak-sun-hours.html"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are peak sun hours the same as daylight hours?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Daylight hours count time between sunrise and sunset. Peak sun hours count energy, normalised to 1000 W/m². A 14-hour winter day in a cloudy climate might deliver only 1.5 peak sun hours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my system produce less than kWp × peak sun hours?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because peak sun hours ignore temperature, inverter conversion, soiling, cabling and shading losses. Multiply by a performance ratio of roughly 0.75 to 0.85 to get a realistic daily energy figure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do peak sun hours change with array tilt and orientation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Peak sun hours are always measured on a stated plane. A tilted array at a good azimuth sees more peak sun hours per day than a horizontal surface at the same site, while an east-facing array sees fewer than a south-facing one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do I find reliable irradiation data for my site?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "National meteorological services, satellite-derived datasets and PV design tools all publish long-term averages. Prefer at least ten years of data, check the plane and the uncertainty, and confirm with a local irradiance measurement for large projects."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="/" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="/img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="/calculators/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="/calculators/pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/calculators/">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/guides/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Guides</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/guides/">All design guides</a>
+                            <a class="dropdown-item" href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                            <a class="dropdown-item" href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                            <a class="dropdown-item" href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                            <a class="dropdown-item" href="/glossary/">Solar Glossary</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/services/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/services/">All services</a>
+                            <a class="dropdown-item" href="/services/solar-design-review.html">Solar design review</a>
+                            <a class="dropdown-item" href="/services/solar-panel-cleaning.html">Panel cleaning &amp; washing</a>
+                            <a class="dropdown-item" href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                            <a class="dropdown-item" href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                            <a class="dropdown-item" href="/services/solar-fault-diagnosis.html">Fault diagnosis &amp; clearing</a>
+                            <a class="dropdown-item" href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                            <a class="dropdown-item" href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="/blogs/" class="nav-link active">Blog</a></li>
+                    <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="/contact/#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Quote<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                <div class="navbar-extra">
+                    <p class="navbar-extra-title">Talk to PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="/services/">
+                        <i class="fas fa-tools"></i><span>Services &amp; maintenance</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <main id="main-content" tabindex="-1">
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="/img/header-array.svg" class="page-header-bg" alt="" width="800" height="520">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/blogs/" class="text-white-50">Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Design &amp; Sizing</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">Solar Irradiance vs Peak Sun Hours: What the Numbers Mean</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i><a href="/blogs/?category=design" class="text-white-50">Design &amp; Sizing</a></span>
+                    <span><i class="fas fa-clock"></i>7 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published 16 Dec 2026</span>
+                    <span><i class="fas fa-check-circle"></i>Reviewed by <a href="/about/#editorial-standards" class="text-white-50">PVDesk Engineering</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0"><strong>Irradiance</strong> is instantaneous power per area in W/m². <strong>Irradiation</strong> is energy per area over a day in kWh/m². <strong>Peak sun hours</strong> are daily irradiation divided by 1 kW/m², so 5.4 kWh/m²/day equals <strong>5.4 PSH</strong> — not 5.4 hours of sunshine.</p>
+                    </div>
+
+                    <nav class="toc" aria-label="Table of contents">
+                        <p class="toc-title">In this article</p>
+                        <ol><li><a href="#irradiance-irradiation-and-peak-sun-hours">Irradiance, irradiation and peak sun hours</a></li><li><a href="#converting-between-the-units">Converting between the units</a></li><li><a href="#why-4-5-peak-sun-hours-is-not-4-5-hours-of-sun">Why 4.5 peak sun hours is not 4.5 hours of sun</a></li><li><a href="#typical-ranges-around-the-world">Typical ranges around the world</a></li><li><a href="#horizontal-versus-plane-of-array">Horizontal versus plane-of-array</a></li><li><a href="#bottom-line">Bottom line</a></li></ol>
+                    </nav>
+                    <article class="article-body">
+                        <figure>
+                            <img src="/img/img-600x400-4.jpg" alt="Pyrheliometer and irradiance sensors mounted beside a solar array on a clear day" loading="lazy" decoding="async" width="1200" height="800">
+                            <figcaption>Irradiance is a power measurement taken at an instant; peak sun hours compress a whole day of energy into an equivalent number of hours.</figcaption>
+                        </figure>
+
+<h2 id="irradiance-irradiation-and-peak-sun-hours">Irradiance, irradiation and peak sun hours</h2>
+<p>The three terms describe the same sunlight at different levels of aggregation, and mixing them up is the most common source of errors in yield estimates.</p>
+<ul><li><strong>Irradiance</strong> is a power density, measured in watts per square metre. It changes minute by minute as clouds pass and as the sun moves. A clear midday at sea level might read 850 W/m² to 950 W/m².</li><li><strong>Irradiation</strong>, also called insolation, is energy density over a period, measured in kilowatt-hours per square metre per day, or in megajoules per square metre per day. It is the integral of irradiance over time.</li><li><strong>Peak sun hours</strong> express daily irradiation as the number of hours the sun would need to shine at exactly 1000 W/m² to deliver the same energy.</li></ul>
+<div class="formula-box">Peak sun hours = daily irradiation (kWh/m²) ÷ 1 kW/m²<br>Daily energy = array kWp × peak sun hours × performance ratio</div>
+<p>The 1000 W/m² reference is not arbitrary. It is the irradiance used for standard test conditions, together with a 25 °C cell temperature and the AM1.5 spectrum. Peak sun hours therefore convert directly into the units that module ratings use.</p>
+<h2 id="converting-between-the-units">Converting between the units</h2>
+<p>Most confusion comes from unit conversions rather than physics. One kilowatt-hour equals 3.6 megajoules, so a site reporting 19.4 MJ/m²/day is reporting 5.4 kWh/m²/day.</p>
+<table><thead><tr><th>Quantity</th><th>Common unit</th><th>What it describes</th></tr></thead><tbody><tr><td>Irradiance</td><td>W/m²</td><td>Instantaneous power density</td></tr><tr><td>Irradiation, daily</td><td>kWh/m²/day</td><td>Energy density over one day</td></tr><tr><td>Irradiation, daily</td><td>MJ/m²/day</td><td>Same energy, SI unit (divide by 3.6)</td></tr><tr><td>Peak sun hours</td><td>h/day</td><td>Daily irradiation divided by 1 kW/m²</td></tr><tr><td>Standard test conditions</td><td>1000 W/m², 25 °C, AM1.5</td><td>Module nameplate reference</td></tr></tbody></table>
+<p>Three worked conversions:</p>
+<ol><li>A site with 5.4 kWh/m²/day on the array plane has <strong>5.4 peak sun hours</strong>.</li><li>A dataset in MJ gives 19.4 MJ/m²/day. Divide by 3.6 to get 5.39 kWh/m²/day, so <strong>5.4 PSH</strong>.</li><li>An irradiance logger records 850 W/m² for six hours and nothing otherwise. Energy is 0.85 kW/m² × 6 h = 5.1 kWh/m², so <strong>5.1 PSH</strong>.</li></ol>
+<p>That third example already shows why peak sun hours are an equivalent, not a clock.</p>
+<h2 id="why-4-5-peak-sun-hours-is-not-4-5-hours-of-sun">Why 4.5 peak sun hours is not 4.5 hours of sun</h2>
+<p>A day with 4.5 peak sun hours might have 13 hours between sunrise and sunset. Divide 4.5 kWh/m² by 13 hours and the average irradiance is 346 W/m². The sun was up for 13 hours, but it only delivered the energy of 4.5 hours at full standard irradiance.</p>
+<p>This matters in three places:</p>
+<ul><li><strong>Power sizing.</strong> Inverter and cable ratings follow instantaneous power, which peaks near midday. Peak sun hours say nothing about that peak.</li><li><strong>Thermal behaviour.</strong> A long day at moderate irradiance heats the module differently from a short day at high irradiance.</li><li><strong>Clipping and curtailment.</strong> Two sites with identical daily irradiation can have very different peak power, so the same DC/AC ratio behaves differently.</li></ul>
+<p>Peak sun hours also cannot exceed the daylight length, but they can come close on a high-altitude tropical day where irradiance stays near 1000 W/m² for several hours. Conversely, a hot desert day with 7 PSH still has a lower instantaneous peak than the nameplate suggests, because the 1000 W/m² reference is rarely sustained for long.</p>
+<div class="callout"><strong class="callout-title">Nameplate power is not a field expectation</strong><p>A 400 W module does not produce 400 W for every peak sun hour. It produces 400 W only at 1000 W/m² and 25 °C cell temperature. Real modules run hotter and often see less than 1000 W/m², which is why the performance ratio sits around 0.75 to 0.85 rather than 1.0.</p></div>
+<h2 id="typical-ranges-around-the-world">Typical ranges around the world</h2>
+<p>The values below are indicative annual averages on a horizontal plane. They are useful for early planning and useless for a final design, because monthly variation and local terrain matter more than the regional average.</p>
+<table><thead><tr><th>Location type</th><th>Indicative daily irradiation (kWh/m²/day)</th><th>Peak sun hours</th></tr></thead><tbody><tr><td>Hot desert, high altitude</td><td>6.0–7.5</td><td>6.0–7.5</td></tr><tr><td>Mediterranean and semi-arid</td><td>4.5–5.5</td><td>4.5–5.5</td></tr><tr><td>Continental temperate</td><td>3.5–4.5</td><td>3.5–4.5</td></tr><tr><td>Tropical, humid</td><td>4.0–5.5</td><td>4.0–5.5</td></tr><tr><td>Temperate maritime, northwest Europe</td><td>2.5–3.5</td><td>2.5–3.5</td></tr><tr><td>Polar, strong seasonal swing</td><td>0.3–6.0</td><td>0.3–6.0</td></tr></tbody></table>
+<p>Seasonal spread is larger than the table suggests. A site averaging 3.0 kWh/m²/day across the year might see 0.6 in December and 5.5 in June. Off-grid systems should be sized on the worst month, not the annual average, or the battery will be empty every winter. Grid-tied systems usually use the annual figure because the grid absorbs the seasonal mismatch.</p>
+<h2 id="horizontal-versus-plane-of-array">Horizontal versus plane-of-array</h2>
+<p>Weather datasets usually report <strong>global horizontal irradiance</strong>, the energy falling on a flat surface. Modules are almost never flat. Tilting them toward the equator raises the annual energy received at mid and high latitudes because the array faces the sun more directly and intercepts more of the direct beam.</p>
+<p>The difference is called the tilt or transposition gain. At latitude 40°, a 30° tilt typically collects 8% to 15% more annual energy than a horizontal surface, with the gain concentrated in winter when the sun is low. Near the equator the gain is small, and in the tropics a tilt chosen for self-cleaning may matter more than yield.</p>
+<p>Diffuse conditions change the picture. Under heavy overcast, a tilted plane can collect slightly less than a horizontal one because it sees more sky and less ground-reflected light. Sites with a high diffuse fraction therefore gain less from tilt than clear sites.</p>
+<p>Use plane-of-array irradiation for every yield calculation, and state which plane you used. A yield estimate built on horizontal data and applied to a 35° array will understate production by around a tenth at mid latitudes.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="are-peak-sun-hours-the-same-as-daylight-hours">Are peak sun hours the same as daylight hours?</h3>
+<p>No. Daylight hours count time between sunrise and sunset. Peak sun hours count energy, normalised to 1000 W/m². A 14-hour winter day in a cloudy climate might deliver only 1.5 peak sun hours.</p>
+<h3 id="why-does-my-system-produce-less-than-kwp-peak-sun-hours">Why does my system produce less than kWp × peak sun hours?</h3>
+<p>Because peak sun hours ignore temperature, inverter conversion, soiling, cabling and shading losses. Multiply by a performance ratio of roughly 0.75 to 0.85 to get a realistic daily energy figure.</p>
+<h3 id="do-peak-sun-hours-change-with-array-tilt-and-orientation">Do peak sun hours change with array tilt and orientation?</h3>
+<p>Yes. Peak sun hours are always measured on a stated plane. A tilted array at a good azimuth sees more peak sun hours per day than a horizontal surface at the same site, while an east-facing array sees fewer than a south-facing one.</p>
+<h3 id="where-do-i-find-reliable-irradiation-data-for-my-site">Where do I find reliable irradiation data for my site?</h3>
+<p>National meteorological services, satellite-derived datasets and PV design tools all publish long-term averages. Prefer at least ten years of data, check the plane and the uncertainty, and confirm with a local irradiance measurement for large projects.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p>Treat irradiance as power, irradiation as daily energy, and peak sun hours as energy expressed in standard-test units. Multiply array kWp by peak sun hours and a realistic performance ratio to get daily energy, and never read peak sun hours as a count of sunny clock hours. For a first estimate, the <a href="/calculators/pv-sizing-calculator.html">PV sizing calculator</a> applies these conversions for you; for the tilt angle that maximises plane-of-array irradiation at your latitude, see the <a href="/guides/solar-tilt-angle-guide.html">tilt angle guide</a>.</p>
+                    </article>
+
+                    <div class="blog-author-box">
+                        <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                        <div>
+                            <p class="blog-author-name mb-1">PVDesk Engineering</p>
+                            <p class="mb-0">Practical solar design, mounting structure and battery engineering notes,
+                                checked against the formulas and assumptions in our <a href="/about/#editorial-standards">editorial standards</a>.
+                                Spotted an error or have a question? <a href="/contact/">Get in touch</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="blog-related mt-5">
+                        <h2 class="mb-4">Related articles</h2>
+                        <div class="row g-4">
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-panel-degradation-rate-guide.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-1.jpg" alt="Rooftop solar array showing the long-term output of modules over 25 years" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-panel-degradation-rate-guide.html">Solar Panel Degradation Rate: What 0.5% per Year Means</a></h3>
+                                    <p>How solar panel degradation works, typical annual rates, linear vs compounded loss, and how to model 25 years of output in your design and payback calculations.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Design &amp; Sizing / 7 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-panel-degradation-rate-guide.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/dc-ac-ratio-solar-design.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-2.jpg" alt="Ground-mounted solar array with a compact inverter cabinet, showing the DC to AC sizing relationship" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/dc-ac-ratio-solar-design.html">DC/AC Ratio in Solar Design: Clipping and the Right Number</a></h3>
+                                    <p>How the DC/AC ratio works in PV design, why inverters clip, typical overload factors by system type, and a worked hourly example at a ratio of 1.33.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Design &amp; Sizing / 7 min read</span>
+                                        <a class="guide-more" href="/blogs/dc-ac-ratio-solar-design.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-inverter-sizing-guide.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-3.jpg" alt="Wall-mounted string inverter with DC isolator and cable entries below a residential solar array" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-inverter-sizing-guide.html">How to Size a Solar Inverter for a PV Array</a></h3>
+                                    <p>Match a PV array to an inverter using AC power, DC voltage limits, MPPT window and per-MPPT current, with a worked 11 kWp example and topology comparison.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Design &amp; Sizing / 8 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-inverter-sizing-guide.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        </div>
+                    </div>
+
+                    <nav class="blog-pager" aria-label="More articles">
+                        <a class="blog-pager-link" href="/blogs/solar-inverter-sizing-guide.html"><span><i class="fas fa-arrow-left me-2"></i>Previous</span>How to Size a Solar Inverter for a PV Array</a>
+                        <a class="blog-pager-link text-md-end" href="/blogs/solar-performance-ratio-guide.html"><span>Next<i class="fas fa-arrow-right ms-2"></i></span>Solar Performance Ratio: Calculating and Improving PR</a>
+                    </nav>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="blog-sidebar">
+                    <div class="sidebar-box">
+                        <h4>Free Solar Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/calculators/load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="/calculators/battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="/calculators/">All calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>More in Design &amp; Sizing</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/blogs/solar-panel-degradation-rate-guide.html">Solar Panel Degradation Rate: What 0.5% per Year Means</a></li>
+                            <li><a href="/blogs/dc-ac-ratio-solar-design.html">DC/AC Ratio in Solar Design: Clipping and the Right Number</a></li>
+                            <li><a href="/blogs/solar-inverter-sizing-guide.html">How to Size a Solar Inverter for a PV Array</a></li>
+                            <li><a href="/blogs/solar-performance-ratio-guide.html">Solar Performance Ratio: Calculating and Improving PR</a></li>
+                            <li><a href="/blogs/bifacial-solar-panels-design.html">Bifacial Solar Panels: Rear Yield, Height and Albedo</a></li>
+                            <li><a href="/blogs/solar-shading-analysis-guide.html">Solar Shading Analysis: Shadows, Strings and Yield Loss</a></li>
+                        </ul>
+                        <a class="guide-more d-inline-block mt-3" href="/blogs/?category=design">View all Design &amp; Sizing<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Core Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/guides/solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="/guides/solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="/guides/solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
+                            <li><a href="/guides/solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
+                            <li><a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                            <li><a href="/glossary/">Solar Glossary: 50 terms</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Need a design review?</h4>
+                        <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
+                        <a href="/services/work-with-us.html" class="btn btn-accent px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+
+    </main>
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="container footer-main">
+            <div class="footer-top">
+                <div class="footer-brand-block">
+                    <a href="/" class="footer-brand" aria-label="PVDesk home">
+                        <img src="/img/logo-mark.svg" alt="" width="44" height="44">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="footer-statement">Solar design, structures and calculators.</p>
+                    <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
+                        installers, students and EPC teams, worldwide.</p>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></li>
+                    </ul>
+                </div>
+                <nav class="footer-index" aria-label="PVDesk site index">
+                    <p class="footer-index-title">Explore PVDesk</p>
+                    <div class="footer-all-links">
+                        <a href="/services/">Solar services hub</a>
+                        <a href="/services/solar-panel-cleaning.html">Solar panel cleaning</a>
+                        <a href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                        <a href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                        <a href="/services/solar-fault-diagnosis.html">Solar fault diagnosis</a>
+                        <a href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                        <a href="/services/solar-design-review.html">Solar design review</a>
+                        <a href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        <a href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                        <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                        <a href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                        <a href="/calculators/">All calculators</a>
+                        <a href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                        <a href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                        <a href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                        <a href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                        <a href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                        <a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        <a href="/guides/battery-bank-sizing-guide.html">Battery Bank Sizing Guide</a>
+                        <a href="/guides/solar-site-survey-checklist.html">Site Survey Checklist</a>
+                        <a href="/guides/">All design guides</a>
+                        <a href="/blogs/">PVDesk Blog</a>
+                        <a href="/glossary/">Solar Glossary</a>
+                        <a href="/feed.xml">Blog RSS feed</a>
+                        <a href="/about/">About PVDesk</a>
+                        <a href="/contact/">Contact</a>
+                        <a href="/privacy-policy/">Privacy Policy</a>
+                        <a href="/terms/">Terms of Use</a>
+                        <a href="/disclaimer/">Engineering Disclaimer</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
+                    <p class="mb-0 footer-note">Independent solar engineering resource / English / Worldwide</p>
+                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <nav class="mobile-action-bar" aria-label="Quick actions">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="/calculators/"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="/guides/"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+    </nav>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/enquiry-form.js"></script>
+</body>
+
+</html>

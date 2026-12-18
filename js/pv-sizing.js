@@ -108,7 +108,7 @@
                 fmt(result.monthlyGen, 0) + " kWh/month, " + fmt(result.annualGen, 0) + " kWh/year",
             "",
             "Indicative estimate only - confirm with a full site-specific design.",
-            "https://pvdesk.website/pv-sizing-calculator.html"
+            "https://pvdesk.website/calculators/pv-sizing-calculator.html"
         ].join("\n");
 
         byId("pv-summary").textContent = summary;

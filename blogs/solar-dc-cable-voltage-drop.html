@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DC Cable Voltage Drop in Solar Systems: Calculation and Limits | PVDesk</title>
+    <meta name="description" content="Calculate DC voltage drop in solar cables with the two-wire formula, a worked 10 A example, copper resistance table and practical 1–2% design limits.">
+    <meta name="keywords" content="solar cable voltage drop, DC voltage drop calculation, solar cable sizing, voltage drop formula, copper resistance, PV string cable">
+    <meta name="author" content="PVDesk Engineering">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#061A33">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://pvdesk.website/blogs/solar-dc-cable-voltage-drop.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="DC Cable Voltage Drop in Solar Systems: Calculation and Limits | PVDesk">
+    <meta property="og:description" content="Calculate DC voltage drop in solar cables with the two-wire formula, a worked 10 A example, copper resistance table and practical 1–2% design limits.">
+    <meta property="og:url" content="https://pvdesk.website/blogs/solar-dc-cable-voltage-drop.html">
+    <meta property="og:image" content="https://pvdesk.website/img/og/cables.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PVDesk blog, Cables &amp; Protection: DC Cable Voltage Drop in Solar Systems: Calculation and Limits">
+    <meta property="og:locale" content="en_US">
+    <meta property="article:published_time" content="2026-12-16">
+    <meta property="article:modified_time" content="2026-12-16">
+    <meta property="article:section" content="Cables &amp; Protection">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DC Cable Voltage Drop in Solar Systems: Calculation and Limits | PVDesk">
+    <meta name="twitter:description" content="Calculate DC voltage drop in solar cables with the two-wire formula, a worked 10 A example, copper resistance table and practical 1–2% design limits.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/og/cables.png">
+    <meta name="twitter:image:alt" content="PVDesk blog, Cables &amp; Protection: DC Cable Voltage Drop in Solar Systems: Calculation and Limits">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/img/logo-192.png">
+
+    <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="https://pvdesk.website/feed.xml">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "alternateName": "PVDesk Solar Engineering",
+          "url": "https://pvdesk.website/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pvdesk.website/img/logo-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Independent solar engineering desk publishing practical PV design guides, mounting structure explainers and free browser-based calculators.",
+          "slogan": "Solar design, structures and calculators",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "email": "hello@pvdesk.website",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          },
+          "areaServed": "Worldwide",
+          "knowsAbout": [
+            "Solar photovoltaic system design",
+            "PV array sizing",
+            "Solar mounting structures",
+            "Wind loading on solar arrays",
+            "Solar battery bank sizing",
+            "Solar cable sizing and protection",
+            "Solar panel cleaning and maintenance",
+            "Solar inverter cooling maintenance",
+            "MC4 connector replacement and DC fault diagnosis"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": {
+            "@id": "https://pvdesk.website/#organization"
+          },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": "https://pvdesk.website/blogs/solar-dc-cable-voltage-drop.html#article",
+      "headline": "DC Cable Voltage Drop in Solar Systems: Calculation and Limits",
+      "description": "Calculate DC voltage drop in solar cables with the two-wire formula, a worked 10 A example, copper resistance table and practical 1–2% design limits.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "Cables & Protection",
+      "keywords": "solar cable voltage drop, DC voltage drop calculation, solar cable sizing, voltage drop formula, copper resistance, PV string cable",
+      "wordCount": 1277,
+      "timeRequired": "PT7M",
+      "author": {
+        "@type": "Organization",
+        "name": "PVDesk Engineering",
+        "url": "https://pvdesk.website/about/#editorial-standards"
+      },
+      "publisher": {
+        "@id": "https://pvdesk.website/#organization"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://pvdesk.website/blogs/#blog",
+        "name": "PVDesk Blog",
+        "url": "https://pvdesk.website/blogs/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pvdesk.website/blogs/solar-dc-cable-voltage-drop.html"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://pvdesk.website/img/og/cables.png",
+        "width": 1200,
+        "height": 630
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pvdesk.website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://pvdesk.website/blogs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "DC Cable Voltage Drop in Solar Systems: Calculation and Limits",
+          "item": "https://pvdesk.website/blogs/solar-dc-cable-voltage-drop.html"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is voltage drop the same on the positive and negative cable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Both conductors carry the full current, so each drops half the total. That is why the formula multiplies by 2. If the negative is bonded to earth at one point, it still carries current and still contributes to the loop drop."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What voltage drop is acceptable for solar DC cables?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most designers aim for 1% to 2% from array to inverter and keep DC plus AC drop under about 3%. For battery circuits, 1% or less at full current is a sensible target because drop affects charge voltage and inverter cut-off."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I calculate voltage drop at 20°C or 70°C?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the conductor temperature expected under load. Cables in free air on a cool day may sit near 30 to 40°C; roof-mounted cables and cables in sun-exposed conduit can reach 60 to 70°C or more. The 70°C column in the table is a reasonable conservative default."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a larger cable always save money?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not always. One or two sizes up often pays back through reduced losses; beyond that, the extra copper cost may exceed the energy saved. Compare the annual kWh saved against the price difference over the system's life, and remember that a larger cable also has lower drop at surge currents and cooler terminals."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="/" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="/img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="/calculators/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="/calculators/pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/calculators/">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/guides/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Guides</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/guides/">All design guides</a>
+                            <a class="dropdown-item" href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                            <a class="dropdown-item" href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                            <a class="dropdown-item" href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                            <a class="dropdown-item" href="/glossary/">Solar Glossary</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/services/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/services/">All services</a>
+                            <a class="dropdown-item" href="/services/solar-design-review.html">Solar design review</a>
+                            <a class="dropdown-item" href="/services/solar-panel-cleaning.html">Panel cleaning &amp; washing</a>
+                            <a class="dropdown-item" href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                            <a class="dropdown-item" href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                            <a class="dropdown-item" href="/services/solar-fault-diagnosis.html">Fault diagnosis &amp; clearing</a>
+                            <a class="dropdown-item" href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                            <a class="dropdown-item" href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="/blogs/" class="nav-link active">Blog</a></li>
+                    <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="/contact/#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Quote<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                <div class="navbar-extra">
+                    <p class="navbar-extra-title">Talk to PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="/services/">
+                        <i class="fas fa-tools"></i><span>Services &amp; maintenance</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <main id="main-content" tabindex="-1">
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="/img/header-electrical.svg" class="page-header-bg" alt="" width="800" height="520">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/blogs/" class="text-white-50">Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Cables &amp; Protection</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">DC Cable Voltage Drop in Solar Systems: Calculation and Limits</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i><a href="/blogs/?category=cables" class="text-white-50">Cables &amp; Protection</a></span>
+                    <span><i class="fas fa-clock"></i>7 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published 16 Dec 2026</span>
+                    <span><i class="fas fa-check-circle"></i>Reviewed by <a href="/about/#editorial-standards" class="text-white-50">PVDesk Engineering</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">For a two-wire DC circuit, <strong>voltage drop is 2 × current × one-way length × resistance per metre</strong>. Keep the DC array-to-inverter drop within about <strong>1–2%</strong> and total DC plus AC drop within roughly <strong>3%</strong>. A 10 A load over 30 m of 4 mm² copper loses about <strong>3.3 V at 70°C</strong>, which is 0.8% of a 400 V string but nearly 7% of a 48 V battery circuit.</p>
+                    </div>
+
+                    <nav class="toc" aria-label="Table of contents">
+                        <p class="toc-title">In this article</p>
+                        <ol><li><a href="#why-dc-voltage-drop-matters">Why DC voltage drop matters</a></li><li><a href="#the-two-wire-formula-and-conductor-resistance">The two-wire formula and conductor resistance</a></li><li><a href="#worked-example-10-a-over-30-m-of-4-mm2-cable">Worked example: 10 A over 30 m of 4 mm² cable</a></li><li><a href="#design-limits-and-the-cost-of-losses">Design limits and the cost of losses</a></li><li><a href="#connectors-string-loops-and-stepping-up-voltage">Connectors, string loops and stepping up voltage</a></li><li><a href="#bottom-line">Bottom line</a></li></ol>
+                    </nav>
+                    <article class="article-body">
+                        <figure>
+                            <img src="/img/img-600x400-5.jpg" alt="Solar DC cables running from a rooftop array to a string combiner box" loading="lazy" decoding="async" width="1200" height="800">
+                            <figcaption>Voltage drop in a two-wire DC circuit depends on current, one-way length and conductor resistance at operating temperature.</figcaption>
+                        </figure>
+
+<h2 id="why-dc-voltage-drop-matters">Why DC voltage drop matters</h2>
+<p>Voltage drop is the difference between the voltage at the source and the voltage at the load. In a PV string it wastes a small share of generation; in a low-voltage battery circuit it can be large enough to affect charging and inverter cut-off. Because the cables carry the same current out and back, the return conductor counts as well. A 30 m one-way run is 60 m of conductor in the loop.</p>
+<p>The effect grows with current, length and resistance, and resistance rises with temperature. PV cables on a sun-baked roof or in a hot roof void run well above the 20°C catalogue value, so using cold resistance underestimates the drop. Low-voltage systems are far more sensitive than high-voltage strings: the same 3 V drop is under 1% of 400 V but over 6% of 48 V. That is why battery cables are short and thick while string cables can be longer and thinner.</p>
+<h2 id="the-two-wire-formula-and-conductor-resistance">The two-wire formula and conductor resistance</h2>
+<div class="formula-box">ΔV = 2 × I × L × R_per_metre<br>R at T: R20 × [1 + 0.00393 × (T − 20)] for copper</div>
+<p>Here I is the current in amps, L is the one-way length in metres, and R is the resistance of one metre of conductor in ohms. Percentage drop is ΔV ÷ system voltage × 100. For PV strings, use the operating current (Imp) when estimating energy loss and the short-circuit current (Isc) when checking the worst-case voltage window.</p>
+<table><thead><tr><th>Copper size (mm²)</th><th>R at 20°C (Ω/km)</th><th>R at 70°C (Ω/km)</th><th>Typical solar use</th></tr></thead><tbody><tr><td>1.5</td><td>12.1</td><td>14.5</td><td>Sensor and signal wiring only</td></tr><tr><td>2.5</td><td>7.41</td><td>8.87</td><td>Short single-string runs</td></tr><tr><td>4</td><td>4.61</td><td>5.52</td><td>Common residential string cable</td></tr><tr><td>6</td><td>3.08</td><td>3.69</td><td>Longer string runs</td></tr><tr><td>10</td><td>1.83</td><td>2.19</td><td>Combiner to inverter, small AC outputs</td></tr><tr><td>16</td><td>1.15</td><td>1.38</td><td>Long DC runs, AC inverter output</td></tr><tr><td>25</td><td>0.727</td><td>0.87</td><td>Battery and main AC feeders</td></tr><tr><td>35</td><td>0.524</td><td>0.63</td><td>Large battery inverters</td></tr></tbody></table>
+<p>Aluminium has a resistivity of about 0.0282 Ω·mm²/m at 20°C against 0.0172 to 0.0175 for copper, so it needs roughly one or two sizes larger for the same resistance. Aluminium also needs suitable bimetallic terminals and antioxidant paste to avoid connection problems, which is why copper dominates residential DC wiring.</p>
+<h2 id="worked-example-10-a-over-30-m-of-4-mm2-cable">Worked example: 10 A over 30 m of 4 mm² cable</h2>
+<p>A string carries 10 A over a 30 m one-way run in 4 mm² copper cable. At 20°C the resistance is 4.61 Ω/km, or 0.00461 Ω/m.</p>
+<ul><li><strong>At 20°C:</strong> ΔV = 2 × 10 × 30 × 0.00461 = <strong>2.77 V</strong>.</li><li><strong>At 70°C:</strong> R = 0.00461 × [1 + 0.00393 × 50] = 0.00552 Ω/m, so ΔV = 2 × 10 × 30 × 0.00552 = <strong>3.31 V</strong>.</li></ul>
+<p>On a 400 V string, 3.31 V is <strong>0.83%</strong> — comfortably inside a 1% to 2% DC budget. On a 48 V battery circuit the same cable gives <strong>6.9%</strong>, which is far too high. The table shows how the drop changes with conductor size for the same 10 A and 30 m run, using the 70°C resistance:</p>
+<table><thead><tr><th>Copper size (mm²)</th><th>Voltage drop at 10 A, 30 m</th><th>% of 400 V</th><th>% of 48 V</th></tr></thead><tbody><tr><td>4</td><td>3.31 V</td><td>0.83%</td><td>6.9%</td></tr><tr><td>6</td><td>2.21 V</td><td>0.55%</td><td>4.6%</td></tr><tr><td>10</td><td>1.31 V</td><td>0.33%</td><td>2.7%</td></tr><tr><td>16</td><td>0.83 V</td><td>0.21%</td><td>1.7%</td></tr><tr><td>25</td><td>0.52 V</td><td>0.13%</td><td>1.1%</td></tr><tr><td>35</td><td>0.38 V</td><td>0.09%</td><td>0.8%</td></tr></tbody></table>
+<p>For the 48 V circuit to reach 1.5%, you would need 25 mm² cable — six times the copper cross-section — or a shorter run, or a higher system voltage. This is the practical reason 48 V battery inverters are mounted close to the battery.</p>
+<h2 id="design-limits-and-the-cost-of-losses">Design limits and the cost of losses</h2>
+<p>Common design budgets are <strong>1% to 2%</strong> voltage drop from the array to the inverter on the DC side, <strong>2% to 3%</strong> on the AC side, and no more than about <strong>3%</strong> in total where the installation is efficiency-sensitive; 5% is often quoted as an upper bound. Many wiring codes treat voltage drop as a design recommendation rather than a mandatory limit, but the inverter's MPPT minimum voltage acts as a hard constraint. At high module temperature, string Vmp falls; subtract the cable drop and confirm the result stays inside the inverter's MPPT window. The <a href="/guides/solar-string-sizing-guide.html">string sizing guide</a> covers that check.</p>
+<p>Energy loss follows the square of current:</p>
+<div class="formula-box">P_loss = I² × R_loop<br>Example: 10² × (60 m × 0.00552 Ω/m) = 33 W</div>
+<p>At 4 kW of string output, 33 W is 0.83%; over an annual equivalent of 1,500 full-power hours that is roughly <strong>50 kWh per year</strong> per string. Stepping up from 4 mm² to 6 mm² cuts the loss by about a third. On a large array with many long strings, that saving adds up over 25 years and is often worth the extra copper. The <a href="/guides/solar-cable-sizing-guide.html">cable sizing guide</a> sets this alongside ampacity and protection checks.</p>
+<h2 id="connectors-string-loops-and-stepping-up-voltage">Connectors, string loops and stepping up voltage</h2>
+<p>Cable is not the only resistance in the circuit. Every mated connector pair, junction box terminal and fuse holder adds a small resistance, and poor crimps or mismatched connector brands add much more. At 10 to 15 A a high-resistance joint becomes a hot spot long before it fails; use matched connectors, the correct crimp tool and a thermal check after commissioning. A string's loop includes the home-run cable plus any array-end jumpers, so count every metre of both poles.</p>
+<p>When voltage drop is too high, the options in order of effectiveness are:</p>
+<ol><li><strong>Shorten the run.</strong> Move the combiner box or inverter closer to the array.</li><li><strong>Increase the conductor size</strong> by one or two standard steps.</li><li><strong>Raise the system voltage.</strong> For the same power, doubling voltage halves current and cuts drop by half for the same cable, while losses fall to a quarter. Series more modules per string within the inverter's maximum input voltage and MPPT window.</li><li><strong>Split the current.</strong> Run separate home runs per string or sub-array instead of combining everything onto one small cable.</li></ol>
+<p>Step 3 is why utility and commercial arrays use 1,000 V or 1,500 V DC strings: the current per kW is small, so modest cable sizes carry the power over long distances with little loss. At the 48 V battery end, the opposite applies: keep cables short, use large cross-sections, and check drop at full inverter current.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="is-voltage-drop-the-same-on-the-positive-and-negative-cable">Is voltage drop the same on the positive and negative cable?</h3>
+<p>Yes. Both conductors carry the full current, so each drops half the total. That is why the formula multiplies by 2. If the negative is bonded to earth at one point, it still carries current and still contributes to the loop drop.</p>
+<h3 id="what-voltage-drop-is-acceptable-for-solar-dc-cables">What voltage drop is acceptable for solar DC cables?</h3>
+<p>Most designers aim for 1% to 2% from array to inverter and keep DC plus AC drop under about 3%. For battery circuits, 1% or less at full current is a sensible target because drop affects charge voltage and inverter cut-off.</p>
+<h3 id="should-i-calculate-voltage-drop-at-20c-or-70c">Should I calculate voltage drop at 20°C or 70°C?</h3>
+<p>Use the conductor temperature expected under load. Cables in free air on a cool day may sit near 30 to 40°C; roof-mounted cables and cables in sun-exposed conduit can reach 60 to 70°C or more. The 70°C column in the table is a reasonable conservative default.</p>
+<h3 id="does-a-larger-cable-always-save-money">Does a larger cable always save money?</h3>
+<p>Not always. One or two sizes up often pays back through reduced losses; beyond that, the extra copper cost may exceed the energy saved. Compare the annual kWh saved against the price difference over the system's life, and remember that a larger cable also has lower drop at surge currents and cooler terminals.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p>Calculate DC voltage drop with the two-wire formula and resistance at the real operating temperature, not the 20°C catalogue figure. Keep array-to-inverter drop near 1% to 2%, watch low-voltage battery circuits closely, and check that the string voltage at high temperature still sits above the MPPT minimum. Use the <a href="/guides/solar-cable-sizing-guide.html">solar cable sizing guide</a> for the full current, ampacity and protection checks, and the <a href="/guides/solar-string-sizing-guide.html">string sizing guide</a> to choose a higher voltage when a long run makes it worthwhile.</p>
+                    </article>
+
+                    <div class="blog-author-box">
+                        <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                        <div>
+                            <p class="blog-author-name mb-1">PVDesk Engineering</p>
+                            <p class="mb-0">Practical solar design, mounting structure and battery engineering notes,
+                                checked against the formulas and assumptions in our <a href="/about/#editorial-standards">editorial standards</a>.
+                                Spotted an error or have a question? <a href="/contact/">Get in touch</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="blog-related mt-5">
+                        <h2 class="mb-4">Related articles</h2>
+                        <div class="row g-4">
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-string-fusing-guide.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-6.jpg" alt="String combiner box with DIN-rail mounted fuses and surge protection on a commercial rooftop" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-string-fusing-guide.html">Solar String Fuses: Sizing, Placement and Fault Protection</a></h3>
+                                    <p>When parallel PV strings need fuses, how to size them against module Isc and maximum series fuse rating, and how to place and inspect string protection.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Cables &amp; Protection / 7 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-string-fusing-guide.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-surge-protection-guide.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-1.jpg" alt="DIN-rail surge protective devices and earthing bar inside a PV combiner and distribution enclosure" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-surge-protection-guide.html">Surge Protection for Solar PV: DC SPD, AC SPD and Earthing</a></h3>
+                                    <p>How to choose and place DC and AC surge protective devices for a solar PV system, including Type 1 and Type 2 SPDs, voltage protection levels and bonding.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Cables &amp; Protection / 8 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-surge-protection-guide.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-earthing-bonding-guide.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-2.jpg" alt="Galvanised solar mounting rails with a copper bonding conductor and earthing lugs" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-earthing-bonding-guide.html">Earthing and Bonding of Solar Mounting Structures</a></h3>
+                                    <p>How protective earthing and equipotential bonding work on solar structures: hardware, conductor sizing, earth resistance, lightning separation and testing.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Cables &amp; Protection / 7 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-earthing-bonding-guide.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        </div>
+                    </div>
+
+                    <nav class="blog-pager" aria-label="More articles">
+                        <a class="blog-pager-link" href="/blogs/lead-acid-vs-lithium-solar-storage.html"><span><i class="fas fa-arrow-left me-2"></i>Previous</span>Lead-Acid vs Lithium Solar Batteries: Real Lifecycle Cost</a>
+                        <a class="blog-pager-link text-md-end" href="/blogs/solar-string-fusing-guide.html"><span>Next<i class="fas fa-arrow-right ms-2"></i></span>Solar String Fuses: Sizing, Placement and Fault Protection</a>
+                    </nav>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="blog-sidebar">
+                    <div class="sidebar-box">
+                        <h4>Free Solar Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/calculators/load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="/calculators/battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="/calculators/">All calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>More in Cables &amp; Protection</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/blogs/solar-string-fusing-guide.html">Solar String Fuses: Sizing, Placement and Fault Protection</a></li>
+                            <li><a href="/blogs/solar-surge-protection-guide.html">Surge Protection for Solar PV: DC SPD, AC SPD and Earthing</a></li>
+                            <li><a href="/blogs/solar-earthing-bonding-guide.html">Earthing and Bonding of Solar Mounting Structures</a></li>
+                            <li><a href="/blogs/solar-mc4-connector-safety.html">MC4 Connectors: Matching, Crimping and Common Failures</a></li>
+                            <li><a href="/blogs/solar-ac-cable-sizing-inverter.html">AC Cable Sizing Between Inverter and Consumer Unit</a></li>
+                            <li><a href="/blogs/solar-rcd-rcbo-selection.html">RCD and RCBO Selection for Solar Inverters and Circuits</a></li>
+                        </ul>
+                        <a class="guide-more d-inline-block mt-3" href="/blogs/?category=cables">View all Cables &amp; Protection<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Core Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/guides/solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="/guides/solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="/guides/solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
+                            <li><a href="/guides/solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
+                            <li><a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                            <li><a href="/glossary/">Solar Glossary: 50 terms</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Need a design review?</h4>
+                        <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
+                        <a href="/services/work-with-us.html" class="btn btn-accent px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+
+    </main>
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="container footer-main">
+            <div class="footer-top">
+                <div class="footer-brand-block">
+                    <a href="/" class="footer-brand" aria-label="PVDesk home">
+                        <img src="/img/logo-mark.svg" alt="" width="44" height="44">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="footer-statement">Solar design, structures and calculators.</p>
+                    <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
+                        installers, students and EPC teams, worldwide.</p>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></li>
+                    </ul>
+                </div>
+                <nav class="footer-index" aria-label="PVDesk site index">
+                    <p class="footer-index-title">Explore PVDesk</p>
+                    <div class="footer-all-links">
+                        <a href="/services/">Solar services hub</a>
+                        <a href="/services/solar-panel-cleaning.html">Solar panel cleaning</a>
+                        <a href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                        <a href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                        <a href="/services/solar-fault-diagnosis.html">Solar fault diagnosis</a>
+                        <a href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                        <a href="/services/solar-design-review.html">Solar design review</a>
+                        <a href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        <a href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                        <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                        <a href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                        <a href="/calculators/">All calculators</a>
+                        <a href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                        <a href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                        <a href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                        <a href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                        <a href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                        <a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        <a href="/guides/battery-bank-sizing-guide.html">Battery Bank Sizing Guide</a>
+                        <a href="/guides/solar-site-survey-checklist.html">Site Survey Checklist</a>
+                        <a href="/guides/">All design guides</a>
+                        <a href="/blogs/">PVDesk Blog</a>
+                        <a href="/glossary/">Solar Glossary</a>
+                        <a href="/feed.xml">Blog RSS feed</a>
+                        <a href="/about/">About PVDesk</a>
+                        <a href="/contact/">Contact</a>
+                        <a href="/privacy-policy/">Privacy Policy</a>
+                        <a href="/terms/">Terms of Use</a>
+                        <a href="/disclaimer/">Engineering Disclaimer</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
+                    <p class="mb-0 footer-note">Independent solar engineering resource / English / Worldwide</p>
+                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <nav class="mobile-action-bar" aria-label="Quick actions">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="/calculators/"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="/guides/"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+    </nav>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/enquiry-form.js"></script>
+</body>
+
+</html>

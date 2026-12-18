@@ -2,8 +2,10 @@
 """PVDesk static site builder.
 
 Wraps HTML body fragments in tools/pages/*.html with the shared head, topbar,
-navigation, footer, floating contact controls and scripts, then writes the
-final .html files to the repository root.
+navigation, footer, floating contact controls and scripts, then writes final
+pages into their section folders (blogs/, guides/, calculators/, services/,
+glossary/, about/, contact/, legal folders), root index/404, and noindex
+redirect stubs at legacy root URLs.
 
 Usage:
     python3 tools/build.py
@@ -13,6 +15,7 @@ from __future__ import annotations
 import datetime as dt
 import html
 import json
+import re
 from pathlib import Path
 
 import blog_lib
@@ -28,7 +31,7 @@ PHONE_TEL = "+923171084016"
 WHATSAPP = "923171084016"
 WHATSAPP_DISPLAY = "+92 317 1084016"
 EMAIL = "hello@pvdesk.website"
-LASTMOD = "2026-12-17"
+LASTMOD = "2026-12-18"
 DEFAULT_OG = "img/og/default.png"
 CATEGORY_OG = {
     "design": "img/og/design.png",
@@ -36,6 +39,7 @@ CATEGORY_OG = {
     "batteries": "img/og/batteries.png",
     "cables": "img/og/cables.png",
     "planning": "img/og/planning.png",
+    "basics": "img/og/basics.png",
     "maintenance": "img/og/maintenance.png",
 }
 CATEGORY_HEADER = {
@@ -44,8 +48,95 @@ CATEGORY_HEADER = {
     "batteries": "img/header-electrical.svg",
     "cables": "img/header-electrical.svg",
     "planning": "img/header-calculator.svg",
+    "basics": "img/header-array.svg",
     "maintenance": "img/header-electrical.svg",
 }
+
+GUIDE_SLUGS = {
+    "solar-design-basics.html",
+    "solar-tilt-angle-guide.html",
+    "solar-string-sizing-guide.html",
+    "solar-cable-sizing-guide.html",
+    "solar-mounting-structures-guide.html",
+    "wind-load-solar-mounting.html",
+    "battery-bank-sizing-guide.html",
+    "solar-site-survey-checklist.html",
+}
+CALC_SLUGS = {
+    "load-calculator.html",
+    "pv-sizing-calculator.html",
+    "battery-calculator.html",
+}
+DIRECTORY_INDEX_SLUGS = {
+    "blog.html": "blogs",
+    "design-guides.html": "guides",
+    "calculators.html": "calculators",
+    "services.html": "services",
+    "solar-glossary.html": "glossary",
+}
+FOLDER_PAGES = {
+    "about.html": "about",
+    "contact.html": "contact",
+    "privacy-policy.html": "privacy-policy",
+    "terms.html": "terms",
+    "disclaimer.html": "disclaimer",
+}
+SERVICE_SLUGS = {
+    "services.html",
+    "solar-design-review.html",
+    "solar-panel-cleaning.html",
+    "inverter-cleaning.html",
+    "mc4-connector-replacement.html",
+    "solar-fault-diagnosis.html",
+    "solar-maintenance-plan.html",
+    "work-with-us.html",
+}
+
+
+def page_out(page: dict) -> str:
+    """Output file path relative to the repository root."""
+    if page.get("out"):
+        return page["out"]
+    slug = page["slug"]
+    if slug == "index.html":
+        return "index.html"
+    if slug == "404.html":
+        return "404.html"
+    if slug in DIRECTORY_INDEX_SLUGS:
+        return f"{DIRECTORY_INDEX_SLUGS[slug]}/index.html"
+    if slug in GUIDE_SLUGS:
+        return f"guides/{slug}"
+    if slug in CALC_SLUGS:
+        return f"calculators/{slug}"
+    if slug in SERVICE_SLUGS:
+        return f"services/{slug}"
+    if slug in FOLDER_PAGES:
+        return f"{FOLDER_PAGES[slug]}/index.html"
+    raise KeyError(f"no output path for {slug}")
+
+
+def page_url(page: dict) -> str:
+    """Canonical site-relative URL (directory URLs end with a slash)."""
+    if page.get("url"):
+        return page["url"]
+    out = page_out(page)
+    if out == "index.html":
+        return "/"
+    if out.endswith("/index.html"):
+        return "/" + out[: -len("index.html")]
+    return "/" + out
+
+
+def page_canonical(page: dict) -> str:
+    return SITE + page_url(page)
+
+
+def post_url(post: dict) -> str:
+    return f"/blogs/{post['slug']}.html"
+
+
+def post_canonical(post: dict) -> str:
+    return SITE + post_url(post)
 
 # slug (file name), title, description, keywords, priority, changefreq, active nav id
 PAGES = [
@@ -197,6 +288,76 @@ PAGES = [
         crumb="Solar Glossary",
     ),
     dict(
+        slug="services.html",
+        title="Solar Design, Maintenance & Repair Services | PVDesk",
+        description="Independent solar design reviews plus panel washing, inverter cleaning, MC4 replacement, fault diagnosis and annual maintenance via local technicians.",
+        keywords="solar services, solar panel cleaning service, inverter cleaning, mc4 connector replacement, solar fault diagnosis, annual solar maintenance, solar design review",
+        priority="0.9",
+        changefreq="monthly",
+        active="services",
+        legacy=False,
+    ),
+    dict(
+        slug="solar-design-review.html",
+        title="Independent Solar Design Review & Sizing Check | PVDesk",
+        description="Get an independent check of a solar quote or design: load estimate, array and inverter sizing, string voltage, cables, protection, structure and yield claims.",
+        keywords="solar design review, solar quote check, pv sizing check, independent solar review, solar second opinion",
+        priority="0.8",
+        changefreq="monthly",
+        active="services",
+        legacy=False,
+    ),
+    dict(
+        slug="solar-panel-cleaning.html",
+        title="Solar Panel Cleaning & Washing Service | PVDesk",
+        description="Professional solar panel washing removes dust, droppings and salt to recover lost output. See what is included, when to schedule and how to request a visit.",
+        keywords="solar panel cleaning, solar panel washing service, clean solar panels, solar panel maintenance, rooftop solar cleaning",
+        priority="0.8",
+        changefreq="monthly",
+        active="services",
+        legacy=False,
+    ),
+    dict(
+        slug="inverter-cleaning.html",
+        title="Solar Inverter Cleaning & Cooling Maintenance | PVDesk",
+        description="Dust and blocked airflow make solar inverters run hot and derate. See what inverter cleaning covers, what is left to a qualified technician and when to book.",
+        keywords="solar inverter cleaning, inverter cooling maintenance, inverter overheating, clean inverter heatsink, inverter derating",
+        priority="0.8",
+        changefreq="monthly",
+        active="services",
+        legacy=False,
+    ),
+    dict(
+        slug="mc4-connector-replacement.html",
+        title="MC4 Connector Replacement & DC Wiring Repair | PVDesk",
+        description="Damaged, mismatched or poorly crimped MC4 connectors cause heat, arcing and insulation faults. See what replacement covers and how to request it safely.",
+        keywords="mc4 connector replacement, solar connector repair, pv dc wiring repair, burnt mc4 connector, solar connector crimping",
+        priority="0.8",
+        changefreq="monthly",
+        active="services",
+        legacy=False,
+    ),
+    dict(
+        slug="solar-fault-diagnosis.html",
+        title="Solar Fault Diagnosis & Clearing Service | PVDesk",
+        description="Inverter alarms, low output, tripped breakers, wet-weather trips and string faults diagnosed systematically. See the checks, process and how to request a visit.",
+        keywords="solar fault diagnosis, solar inverter fault, solar system troubleshooting, solar ground fault repair, solar string fault",
+        priority="0.8",
+        changefreq="monthly",
+        active="services",
+        legacy=False,
+    ),
+    dict(
+        slug="solar-maintenance-plan.html",
+        title="Annual Solar Maintenance Plan & Inspection | PVDesk",
+        description="Yearly solar maintenance covering visual, thermal, electrical, structure, earthing and inverter checks, with an action list before faults become failures.",
+        keywords="annual solar maintenance, solar inspection service, solar preventive maintenance, solar health check, solar system maintenance plan",
+        priority="0.8",
+        changefreq="monthly",
+        active="services",
+        legacy=False,
+    ),
+    dict(
         slug="about.html",
         title="About PVDesk – Solar Design, Structure & Calculators",
         description="PVDesk is an independent solar engineering resource: original design guides, mounting structure explainers and free calculators for a worldwide audience.",
@@ -221,7 +382,7 @@ PAGES = [
         keywords="solar design services, solar engineering consultation, pv design review, solar installation support",
         priority="0.7",
         changefreq="monthly",
-        active="work",
+        active="services",
     ),
     dict(
         slug="privacy-policy.html",
@@ -269,9 +430,80 @@ def esc(value: str) -> str:
     return html.escape(value, quote=True)
 
 
+def _page_link_map(posts: list[dict]) -> dict[str, str]:
+    """Map legacy root filenames to their new canonical URLs."""
+    links = {page["slug"]: page_url(page) for page in PAGES}
+    for post in posts:
+        links[f"{post['slug']}.html"] = post_url(post)
+    return links
+
+
+_ASSET_PREFIXES = ("css/", "js/", "img/", "fonts/")
+_ROOT_FILES = {"feed.xml", "llms.txt", "robots.txt", "sitemap.xml", "favicon.ico"}
+
+
+def finalize_html(doc: str, posts: list[dict]) -> str:
+    """Rewrite links/assets to root-absolute, section-aware PVDesk URLs."""
+    link_map = _page_link_map(posts)
+    # Update absolute internal URLs first (JSON-LD, hard-coded links, breadcrumbs)
+    for old, new in sorted(link_map.items(), key=lambda item: -len(item[0])):
+        doc = doc.replace(f"{SITE}/{old}", f"{SITE}{new}")
+
+    def rewrite_attr(match: re.Match) -> str:
+        attr, url = match.group(1), match.group(2)
+        if url.startswith(("http://", "https://", "mailto:", "tel:", "data:", "javascript:", "#", "//")):
+            return match.group(0)
+        path, hash_sep, fragment = url.partition("#")
+        path_only, query_sep, query = path.partition("?")
+        suffix = (("?" + query) if query_sep else "") + (("#" + fragment) if hash_sep else "")
+        if path_only in link_map:
+            return f'{attr}="{link_map[path_only]}{suffix}"'
+        if path_only.startswith(_ASSET_PREFIXES) or path_only in _ROOT_FILES:
+            return f'{attr}="/{url}"'
+        if path_only.startswith("/") or path_only == "":
+            return match.group(0)
+        return match.group(0)
+
+    return re.sub(r'\b(href|src)="([^"]*)"', rewrite_attr, doc)
+
+
+def build_redirects(posts: list[dict]) -> dict[str, str]:
+    """Legacy root URL -> canonical new URL redirect map."""
+    redirects: dict[str, str] = {}
+    for page in PAGES:
+        if page["slug"] in ("index.html", "404.html"):
+            continue
+        if page.get("legacy", True) and page_url(page) != "/" + page["slug"]:
+            redirects[page["slug"]] = page_url(page)
+    for post in posts:
+        legacy = str(post.get("legacy", "true")).strip().lower() != "false"
+        if legacy:
+            redirects[f"{post['slug']}.html"] = post_url(post)
+    return redirects
+
+
+def build_redirect(old: str, target: str) -> str:
+    canonical = SITE + target
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page moved | PVDesk</title>
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="{esc(canonical)}">
+    <meta http-equiv="refresh" content="0; url={target}">
+    <script>window.location.replace({json.dumps(target)} + window.location.search + window.location.hash);</script>
+</head>
+<body>
+    <p>This page has moved to <a href="{target}">{esc(target)}</a>.</p>
+</body>
+</html>
+"""
+
+
 def head(page: dict, extra_head: str = "") -> str:
-    slug = page["slug"]
-    canonical = f"{SITE}/" + ("" if slug == "index.html" else slug)
+    canonical = page_canonical(page)
     og_image_path = page.get("og_image", DEFAULT_OG).lstrip("/")
     og_image = f"{SITE}/{og_image_path}"
     og_image_alt = esc(
@@ -332,6 +564,9 @@ def head(page: dict, extra_head: str = "") -> str:
                     "Wind loading on solar arrays",
                     "Solar battery bank sizing",
                     "Solar cable sizing and protection",
+                    "Solar panel cleaning and maintenance",
+                    "Solar inverter cooling maintenance",
+                    "MC4 connector replacement and DC fault diagnosis",
                 ],
             },
             {
@@ -458,42 +693,50 @@ def navbar(active: str) -> str:
                             <a class="dropdown-item" href="calculators.html">All Calculators</a>
                         </div>
                     </li>
-                    <li class="nav-item"><a href="design-guides.html" class="nav-link{act({'guides'})}">Guides</a></li>
-                    <li class="nav-item"><a href="blog.html" class="nav-link{act({'blog'})}">Blog</a></li>
                     <li class="nav-item dropdown">
-                        <a href="design-guides.html" class="nav-link dropdown-toggle{act({'design'})}" role="button" data-bs-toggle="dropdown" aria-expanded="false">Design</a>
+                        <a href="design-guides.html" class="nav-link dropdown-toggle{act({'guides', 'design', 'structures'})}" role="button" data-bs-toggle="dropdown" aria-expanded="false">Guides</a>
                         <div class="dropdown-menu bg-light m-0">
-                            <a class="dropdown-item" href="solar-design-basics.html">PV System Design Basics</a>
+                            <a class="dropdown-item" href="design-guides.html">All design guides</a>
+                            <a class="dropdown-item" href="solar-design-basics.html">How to Design a PV System</a>
                             <a class="dropdown-item" href="solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
                             <a class="dropdown-item" href="solar-string-sizing-guide.html">String Sizing</a>
                             <a class="dropdown-item" href="solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="solar-mounting-structures-guide.html">Mounting Structures</a>
+                            <a class="dropdown-item" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
                             <a class="dropdown-item" href="solar-glossary.html">Solar Glossary</a>
                         </div>
                     </li>
                     <li class="nav-item dropdown">
-                        <a href="solar-mounting-structures-guide.html" class="nav-link dropdown-toggle{act({'structures'})}" role="button" data-bs-toggle="dropdown" aria-expanded="false">Structures</a>
+                        <a href="services.html" class="nav-link dropdown-toggle{act({'services', 'work'})}" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
                         <div class="dropdown-menu bg-light m-0">
-                            <a class="dropdown-item" href="solar-mounting-structures-guide.html">Mounting Structures Guide</a>
-                            <a class="dropdown-item" href="wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                            <a class="dropdown-item" href="services.html">All services</a>
+                            <a class="dropdown-item" href="solar-design-review.html">Solar design review</a>
+                            <a class="dropdown-item" href="solar-panel-cleaning.html">Panel cleaning &amp; washing</a>
+                            <a class="dropdown-item" href="inverter-cleaning.html">Inverter cleaning</a>
+                            <a class="dropdown-item" href="mc4-connector-replacement.html">MC4 connector replacement</a>
+                            <a class="dropdown-item" href="solar-fault-diagnosis.html">Fault diagnosis &amp; clearing</a>
+                            <a class="dropdown-item" href="solar-maintenance-plan.html">Annual maintenance plan</a>
+                            <a class="dropdown-item" href="work-with-us.html">Design &amp; engineering support</a>
                         </div>
                     </li>
+                    <li class="nav-item"><a href="blog.html" class="nav-link{act({'blog'})}">Blog</a></li>
                     <li class="nav-item"><a href="about.html" class="nav-link{act({'about'})}">About</a></li>
                     <li class="nav-item"><a href="contact.html" class="nav-link{act({'contact'})}">Contact</a></li>
                 </ul>
-                <a href="contact.html#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Design Quote<i class="fas fa-arrow-right ms-3"></i></a>
+                <a href="contact.html#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Quote<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
                 <div class="navbar-extra">
                     <p class="navbar-extra-title">Talk to PVDesk</p>
                     <a class="navbar-mobile-contact" href="tel:{PHONE_TEL}">
                         <i class="fas fa-phone-alt"></i><span>{PHONE_DISPLAY}</span>
                     </a>
-                    <a class="navbar-mobile-contact" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">
+                    <a class="navbar-mobile-contact" href="https://wa.me/{WHATSAPP}?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
                         <i class="fab fa-whatsapp"></i><span>WhatsApp {WHATSAPP_DISPLAY}</span>
                     </a>
                     <a class="navbar-mobile-contact" href="mailto:{EMAIL}">
                         <i class="fas fa-envelope"></i><span>{EMAIL}</span>
                     </a>
-                    <a class="navbar-mobile-contact" href="work-with-us.html">
-                        <i class="fas fa-drafting-compass"></i><span>Work With Us</span>
+                    <a class="navbar-mobile-contact" href="services.html">
+                        <i class="fas fa-tools"></i><span>Services &amp; maintenance</span>
                     </a>
                 </div>
             </div>
@@ -525,6 +768,14 @@ def footer() -> str:
                 <nav class="footer-index" aria-label="PVDesk site index">
                     <p class="footer-index-title">Explore PVDesk</p>
                     <div class="footer-all-links">
+                        <a href="services.html">Solar services hub</a>
+                        <a href="solar-panel-cleaning.html">Solar panel cleaning</a>
+                        <a href="inverter-cleaning.html">Inverter cleaning</a>
+                        <a href="mc4-connector-replacement.html">MC4 connector replacement</a>
+                        <a href="solar-fault-diagnosis.html">Solar fault diagnosis</a>
+                        <a href="solar-maintenance-plan.html">Annual maintenance plan</a>
+                        <a href="solar-design-review.html">Solar design review</a>
+                        <a href="work-with-us.html">Design &amp; engineering support</a>
                         <a href="load-calculator.html">Solar Load Calculator</a>
                         <a href="pv-sizing-calculator.html">PV Array Sizing Calculator</a>
                         <a href="battery-calculator.html">Battery Bank Sizing</a>
@@ -543,7 +794,6 @@ def footer() -> str:
                         <a href="feed.xml">Blog RSS feed</a>
                         <a href="about.html">About PVDesk</a>
                         <a href="contact.html">Contact</a>
-                        <a href="work-with-us.html">Work With Us</a>
                         <a href="privacy-policy.html">Privacy Policy</a>
                         <a href="terms.html">Terms of Use</a>
                         <a href="disclaimer.html">Engineering Disclaimer</a>
@@ -656,7 +906,6 @@ RELATED_READING = {
 
 def _auto_breadcrumb(page: dict) -> str:
     """Generate BreadcrumbList JSON-LD for pages that do not define one."""
-    slug = page["slug"]
     label = page.get("crumb") or page["title"].split(" | ")[0].split(" – ")[0]
     items = [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
@@ -664,7 +913,7 @@ def _auto_breadcrumb(page: dict) -> str:
             "@type": "ListItem",
             "position": 2,
             "name": label,
-            "item": f"{SITE}/{slug}",
+            "item": page_canonical(page),
         },
     ]
     return _json_ld(
@@ -762,7 +1011,7 @@ def build_sitemap(posts: list[dict]) -> str:
     for page in PAGES:
         if not page.get("sitemap", True):
             continue
-        loc = f"{SITE}/" + ("" if page["slug"] == "index.html" else page["slug"])
+        loc = page_canonical(page)
         lines += [
             "  <url>",
             f"    <loc>{loc}</loc>",
@@ -774,7 +1023,7 @@ def build_sitemap(posts: list[dict]) -> str:
     for post in posts:
         lines += [
             "  <url>",
-            f"    <loc>{SITE}/{post['slug']}.html</loc>",
+            f"    <loc>{post_canonical(post)}</loc>",
             f"    <lastmod>{post.get('modified', post.get('published', LASTMOD))}</lastmod>",
             "    <changefreq>monthly</changefreq>",
             "    <priority>0.7</priority>",
@@ -820,10 +1069,13 @@ def build_post_page(post: dict, posts: list[dict]) -> str:
     """Render one blog article wrapped in the shared PVDesk layout."""
     body_html, toc, faq = blog_lib.render_post_body(post["body"])
     slug = f"{post['slug']}.html"
-    canonical = f"{SITE}/{slug}"
+    canonical = post_canonical(post)
     reading_words = len(blog_lib.strip_tags(body_html).split())
+    image_dims = blog_lib.image_dimensions(post["image"]) or (1200, 800)
     page = {
         "slug": slug,
+        "out": f"blogs/{slug}",
+        "url": post_url(post),
         "title": post["title"] + " | PVDesk",
         "description": post["description"],
         "keywords": post["keywords"],
@@ -857,9 +1109,9 @@ def build_post_page(post: dict, posts: list[dict]) -> str:
             "publisher": {"@id": f"{SITE}/#organization"},
             "isPartOf": {
                 "@type": "Blog",
-                "@id": f"{SITE}/blog.html#blog",
+                "@id": f"{SITE}/blogs/#blog",
                 "name": "PVDesk Blog",
-                "url": f"{SITE}/blog.html",
+                "url": f"{SITE}/blogs/",
             },
             "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
             "image": {
@@ -879,7 +1131,7 @@ def build_post_page(post: dict, posts: list[dict]) -> str:
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Blog",
-                    "item": f"{SITE}/blog.html",
+                    "item": f"{SITE}/blogs/",
                 },
                 {"@type": "ListItem", "position": 3, "name": post["title"], "item": canonical},
             ],
@@ -1014,7 +1266,7 @@ def build_post_page(post: dict, posts: list[dict]) -> str:
 
 {toc_html}                    <article class="article-body">
                         <figure>
-                            <img src="{post['image']}" alt="{esc(post['image_alt'])}" loading="lazy" width="600" height="400">
+                            <img src="{post['image']}" alt="{esc(post['image_alt'])}" loading="lazy" decoding="async" width="{image_dims[0]}" height="{image_dims[1]}">
                             {caption_html}
                         </figure>
 
@@ -1103,7 +1355,7 @@ def build_feed(posts: list[dict]) -> str:
     latest = max((post.get("modified", post["published"]) for post in posts), default=LASTMOD)
     items = []
     for post in posts:
-        link = f"{SITE}/{post['slug']}.html"
+        link = post_canonical(post)
         items.append(
             "    <item>\n"
             f"      <title>{html.escape(post['title'], quote=False)}</title>\n"
@@ -1119,9 +1371,9 @@ def build_feed(posts: list[dict]) -> str:
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
         "  <channel>\n"
         "    <title>PVDesk Blog: Solar Design, Structures &amp; Calculators</title>\n"
-        f"    <link>{SITE}/blog.html</link>\n"
+        f"    <link>{SITE}/blogs/</link>\n"
         f'    <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml" />\n'
-        "    <description>Practical solar engineering articles on PV design, mounting structures, batteries, cable protection, system planning and troubleshooting.</description>\n"
+        "    <description>Practical solar engineering articles on PV design, mounting structures, batteries, cable protection, system planning, solar basics and troubleshooting.</description>\n"
         "    <language>en</language>\n"
         f"    <lastBuildDate>{_rfc822(latest)}</lastBuildDate>\n"
         + "\n".join(items)
@@ -1131,39 +1383,60 @@ def build_feed(posts: list[dict]) -> str:
 
 def build_llms_txt(posts: list[dict]) -> str:
     """Curated Markdown map of PVDesk for AI agents and answer engines."""
+    by_slug = {page["slug"]: page for page in PAGES}
+
+    def ptitle(slug: str) -> str:
+        return by_slug[slug]["title"].split(" | ")[0].split(" – ")[0]
+
     lines = [
         "# PVDesk",
         "",
-        "> Solar design, structures and calculators. Free browser-based solar calculators and original engineering guides for homeowners, solar engineers, installers, students and EPC teams worldwide.",
+        "> Solar design, structures, maintenance and calculators. Free browser-based solar calculators, original engineering guides and practical maintenance services for homeowners, solar engineers, installers, students and EPC teams worldwide.",
         "",
-        "PVDesk is an independent English-language solar engineering resource. Its calculators run entirely in the browser and show the formulas they use. Its guides and blog articles cover PV system sizing, tilt and shading, string and cable sizing, mounting structures, wind loading, battery banks, protection and maintenance.",
+        "PVDesk is an independent English-language solar engineering resource. Its calculators run entirely in the browser and show the formulas they use. Its guides and blog articles cover PV system sizing, solar basics, tilt and shading, string and cable sizing, mounting structures, wind loading, battery banks, protection and maintenance. Its services cover independent design reviews and maintenance coordination for panel cleaning, inverter cleaning, MC4 connector replacement, fault diagnosis and annual inspections.",
         "",
         "Key facts:",
         "- Site: https://pvdesk.website",
         "- Language: English",
         "- Audience: homeowners, solar engineers, installers, students, EPC teams; worldwide",
         "- Contact: hello@pvdesk.website | +92 317 1084016 (WhatsApp)",
-        "- Editorial standards and corrections: https://pvdesk.website/about.html#editorial-standards",
+        "- Editorial standards and corrections: https://pvdesk.website/about/#editorial-standards",
         "- Calculators are planning and study tools, not a substitute for a site-specific design by a qualified engineer.",
         "",
         "## Core pages",
-        "- [Home](https://pvdesk.website/): overview and links to all tools and guides",
-        "- [Solar Calculators](https://pvdesk.website/calculators.html): the three free tools and formulas",
-        "- [Design Guides](https://pvdesk.website/design-guides.html): eight in-depth engineering guides",
-        "- [PVDesk Blog](https://pvdesk.website/blog.html): 50 focused articles across six categories",
-        "- [Solar Glossary](https://pvdesk.website/solar-glossary.html): plain-English definitions of 50 PV design terms",
-        "- [About PVDesk](https://pvdesk.website/about.html): purpose, editorial standards and who it serves",
-        "- [Contact](https://pvdesk.website/contact.html): questions, corrections and design enquiries",
-        "- [Work With Us](https://pvdesk.website/work-with-us.html): design reviews and engineering support",
+        f"- [Home]({SITE}/): overview and links to all tools, guides and services",
+        f"- [Solar Calculators]({SITE}/calculators/): the three free tools and formulas",
+        f"- [Design Guides]({SITE}/guides/): eight in-depth engineering guides",
+        f"- [PVDesk Blog]({SITE}/blogs/): {len(posts)} focused articles across {len(blog_lib.CATEGORIES)} categories",
+        f"- [Services]({SITE}/services/): design review and maintenance & repair services",
+        f"- [Solar Glossary]({SITE}/glossary/): plain-English definitions of 50 PV design terms",
+        f"- [About PVDesk]({SITE}/about/): purpose, editorial standards and who it serves",
+        f"- [Contact]({SITE}/contact/): questions, corrections and service enquiries",
+        f"- [Work With Us]({SITE}/services/work-with-us.html): design reviews and engineering support",
+        "",
+        "## Services and maintenance",
+    ]
+    service_slugs = [
+        "solar-design-review.html",
+        "solar-panel-cleaning.html",
+        "inverter-cleaning.html",
+        "mc4-connector-replacement.html",
+        "solar-fault-diagnosis.html",
+        "solar-maintenance-plan.html",
+        "work-with-us.html",
+    ]
+    for slug in service_slugs:
+        page = by_slug[slug]
+        lines.append(f"- [{ptitle(slug)}]({SITE}{page_url(page)}): {page['description']}")
+    lines += [
         "",
         "## Free calculators",
-        "- [Solar Load Calculator](https://pvdesk.website/load-calculator.html): appliance load, daily/monthly kWh and system size",
-        "- [PV Array Sizing Calculator](https://pvdesk.website/pv-sizing-calculator.html): array kWp, panel count, area and generation from daily energy, peak sun hours and performance ratio",
-        "- [Battery Bank Sizing Calculator](https://pvdesk.website/battery-calculator.html): nominal kWh, Ah, battery count and backup hours from daily energy, autonomy, depth of discharge and efficiency",
-        "",
-        "## In-depth guides",
     ]
-    guide_slugs = [
+    for slug in ("load-calculator.html", "pv-sizing-calculator.html", "battery-calculator.html"):
+        page = by_slug[slug]
+        lines.append(f"- [{ptitle(slug)}]({SITE}{page_url(page)}): {page['description']}")
+    lines += ["", "## In-depth guides"]
+    for slug in (
         "solar-design-basics.html",
         "solar-tilt-angle-guide.html",
         "solar-string-sizing-guide.html",
@@ -1172,11 +1445,9 @@ def build_llms_txt(posts: list[dict]) -> str:
         "wind-load-solar-mounting.html",
         "battery-bank-sizing-guide.html",
         "solar-site-survey-checklist.html",
-    ]
-    by_slug = {page["slug"]: page for page in PAGES}
-    for slug in guide_slugs:
+    ):
         page = by_slug[slug]
-        lines.append(f"- [{page['title'].split(' | ')[0]}]({SITE}/{slug}): {page['description']}")
+        lines.append(f"- [{ptitle(slug)}]({SITE}{page_url(page)}): {page['description']}")
     lines += ["", "## Blog articles"]
     for category_slug, category_label in blog_lib.CATEGORIES:
         cat_posts = [post for post in posts if post["category_slug"] == category_slug]
@@ -1184,7 +1455,7 @@ def build_llms_txt(posts: list[dict]) -> str:
             continue
         lines += ["", f"### {category_label}"]
         for post in cat_posts:
-            lines.append(f"- [{post['title']}]({SITE}/{post['slug']}.html): {post['description']}")
+            lines.append(f"- [{post['title']}]({post_canonical(post)}): {post['description']}")
     lines += [
         "",
         "## RSS",
@@ -1196,25 +1467,35 @@ def build_llms_txt(posts: list[dict]) -> str:
 
 def main() -> None:
     posts = blog_lib.load_posts()
+
     for page in PAGES:
         fragment_path = PAGES_DIR / page["slug"]
         if not fragment_path.exists():
             print(f"skip (no fragment): {page['slug']}")
             continue
-        out = build_page(page, posts)
-        (ROOT / page["slug"]).write_text(out)
-        print(f"built {page['slug']} ({len(out):,} bytes)")
+        out = finalize_html(build_page(page, posts), posts)
+        out_path = ROOT / page_out(page)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(out, encoding="utf-8")
+        print(f"built {page_out(page)} ({len(out):,} bytes)")
 
     for post in posts:
-        out = build_post_page(post, posts)
-        (ROOT / f"{post['slug']}.html").write_text(out)
-        print(f"built {post['slug']}.html ({len(out):,} bytes)")
+        out = finalize_html(build_post_page(post, posts), posts)
+        out_path = ROOT / "blogs" / f"{post['slug']}.html"
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(out, encoding="utf-8")
+        print(f"built blogs/{post['slug']}.html ({len(out):,} bytes)")
 
-    (ROOT / "sitemap.xml").write_text(build_sitemap(posts))
+    redirects = build_redirects(posts)
+    for old, target in redirects.items():
+        (ROOT / old).write_text(build_redirect(old, target), encoding="utf-8")
+    print(f"wrote {len(redirects)} legacy redirect pages")
+
+    (ROOT / "sitemap.xml").write_text(build_sitemap(posts), encoding="utf-8")
     print(f"built sitemap.xml with {len(posts)} blog posts")
-    (ROOT / "feed.xml").write_text(build_feed(posts))
+    (ROOT / "feed.xml").write_text(build_feed(posts), encoding="utf-8")
     print("built feed.xml")
-    (ROOT / "llms.txt").write_text(build_llms_txt(posts))
+    (ROOT / "llms.txt").write_text(build_llms_txt(posts), encoding="utf-8")
     print("built llms.txt")
 
 

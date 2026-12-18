@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Battery Bank Sizing Calculator (kWh &amp; Ah) | PVDesk</title>
+    <meta name="description" content="Size a solar battery bank from daily energy use, autonomy days, depth of discharge and round-trip efficiency. Get nominal kWh, Ah capacity and battery count.">
+    <meta name="keywords" content="battery bank calculator, solar battery sizing, battery kwh calculator, battery ah calculator, off grid battery sizing">
+    <meta name="author" content="PVDesk">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#061A33">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://pvdesk.website/calculators/battery-calculator.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="Solar Battery Bank Sizing Calculator (kWh &amp; Ah) | PVDesk">
+    <meta property="og:description" content="Size a solar battery bank from daily energy use, autonomy days, depth of discharge and round-trip efficiency. Get nominal kWh, Ah capacity and battery count.">
+    <meta property="og:url" content="https://pvdesk.website/calculators/battery-calculator.html">
+    <meta property="og:image" content="https://pvdesk.website/img/og/default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PVDesk: solar design, structures and calculators">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Solar Battery Bank Sizing Calculator (kWh &amp; Ah) | PVDesk">
+    <meta name="twitter:description" content="Size a solar battery bank from daily energy use, autonomy days, depth of discharge and round-trip efficiency. Get nominal kWh, Ah capacity and battery count.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/og/default.png">
+    <meta name="twitter:image:alt" content="PVDesk: solar design, structures and calculators">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/img/logo-192.png">
+
+    <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="https://pvdesk.website/feed.xml">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "alternateName": "PVDesk Solar Engineering",
+          "url": "https://pvdesk.website/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pvdesk.website/img/logo-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Independent solar engineering desk publishing practical PV design guides, mounting structure explainers and free browser-based calculators.",
+          "slogan": "Solar design, structures and calculators",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "email": "hello@pvdesk.website",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          },
+          "areaServed": "Worldwide",
+          "knowsAbout": [
+            "Solar photovoltaic system design",
+            "PV array sizing",
+            "Solar mounting structures",
+            "Wind loading on solar arrays",
+            "Solar battery bank sizing",
+            "Solar cable sizing and protection",
+            "Solar panel cleaning and maintenance",
+            "Solar inverter cooling maintenance",
+            "MC4 connector replacement and DC fault diagnosis"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": {
+            "@id": "https://pvdesk.website/#organization"
+          },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Battery Bank Sizing Calculator",
+      "url": "https://pvdesk.website/calculators/battery-calculator.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (browser-based)",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Size a solar battery bank from daily energy use, autonomy days, depth of discharge and round-trip efficiency. Returns nominal kWh, Ah capacity, battery count and backup hours."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What depth of discharge should I use for a lithium battery?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most lithium iron phosphate (LiFePO4) solar batteries can be discharged to 80–90% depth of discharge while retaining their cycle life. Use the value from your battery datasheet; the calculator defaults to 80% as a safe planning figure." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why divide by round-trip efficiency as well as depth of discharge?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Depth of discharge limits how much of the stored energy you can use. Round-trip efficiency accounts for energy lost in charging and discharging. Dividing by both means the battery starts with enough capacity to deliver the energy you need after those losses." }
+        },
+        {
+          "@type": "Question",
+          "name": "How many batteries do I need for 10 kWh of usable storage?",
+          "acceptedAnswer": { "@type": "Answer", "text": "With 80% depth of discharge and 90% efficiency, 10 kWh of usable energy needs about 13.9 kWh nominal. At 48 V 200 Ah (9.6 kWh) units that is 2 batteries, giving 19.2 kWh nominal and 13.8 kWh usable. For a one-day 10 kWh daily load, the battery bank is 2 × 48 V 200 Ah." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is C-rate and why does charge current matter?",
+          "acceptedAnswer": { "@type": "Answer", "text": "C-rate expresses charge or discharge current relative to battery capacity. A 0.2C charge current charges a battery in about five hours. The calculator shows a conservative 0.2C current as a starting point; check the battery datasheet for the maximum continuous charge and discharge current your battery allows." }
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pvdesk.website/" },
+        { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://pvdesk.website/calculators/" },
+        { "@type": "ListItem", "position": 3, "name": "Battery Bank Sizing Calculator", "item": "https://pvdesk.website/calculators/battery-calculator.html" }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="/" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="/img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="/calculators/" class="nav-link dropdown-toggle active" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="/calculators/pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/calculators/">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/guides/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Guides</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/guides/">All design guides</a>
+                            <a class="dropdown-item" href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                            <a class="dropdown-item" href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                            <a class="dropdown-item" href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                            <a class="dropdown-item" href="/glossary/">Solar Glossary</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/services/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/services/">All services</a>
+                            <a class="dropdown-item" href="/services/solar-design-review.html">Solar design review</a>
+                            <a class="dropdown-item" href="/services/solar-panel-cleaning.html">Panel cleaning &amp; washing</a>
+                            <a class="dropdown-item" href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                            <a class="dropdown-item" href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                            <a class="dropdown-item" href="/services/solar-fault-diagnosis.html">Fault diagnosis &amp; clearing</a>
+                            <a class="dropdown-item" href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                            <a class="dropdown-item" href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="/blogs/" class="nav-link">Blog</a></li>
+                    <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="/contact/#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Quote<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                <div class="navbar-extra">
+                    <p class="navbar-extra-title">Talk to PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="/services/">
+                        <i class="fas fa-tools"></i><span>Services &amp; maintenance</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <main id="main-content" tabindex="-1">
+
+
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img width="800" height="520" src="/img/header-calculator.svg" class="page-header-bg" alt="">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/calculators/" class="text-white-50">Calculators</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Battery Bank Sizing</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">Battery Bank Sizing Calculator</h1>
+                <p class="text-white-50 mb-0" style="max-width: 760px;">Size a solar battery bank from daily energy
+                    use, days of autonomy, depth of discharge and efficiency. See the nominal capacity in kWh and Ah,
+                    how many batteries that means and roughly how long the bank will back up your loads.</p>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Calculator Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="calc-panel p-4" id="bat-calculator">
+<h2 class="h3 mt-2 mb-3">Size Your Battery Bank</h2>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="bat-energy">Daily Energy To Cover (kWh/day)</label>
+                            <input type="number" class="form-control" id="bat-energy" value="10" min="0.1" step="0.1" inputmode="decimal">
+                            <div class="form-text">Energy you want the battery to supply each backup day. Use the <a href="/calculators/load-calculator.html">Load Calculator</a> to estimate it.</div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-sm-6 mb-3">
+                                <label class="form-label" for="bat-autonomy">Days Of Autonomy</label>
+                                <input type="number" class="form-control" id="bat-autonomy" value="1" min="0.25" max="10" step="0.25" inputmode="decimal">
+                                <div class="form-text">Days without sun to cover.</div>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <label class="form-label" for="bat-dod">Depth Of Discharge (%)</label>
+                                <input type="number" class="form-control" id="bat-dod" value="80" min="20" max="100" step="5" inputmode="decimal">
+                                <div class="form-text">LiFePO4: 80&ndash;90%. Lead-acid: 50%.</div>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <label class="form-label" for="bat-efficiency">Round-Trip Efficiency (%)</label>
+                                <input type="number" class="form-control" id="bat-efficiency" value="90" min="50" max="100" step="1" inputmode="decimal">
+                                <div class="form-text">LiFePO4: 90&ndash;95%. Lead-acid: 75&ndash;85%.</div>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <label class="form-label" for="bat-voltage">System Voltage</label>
+                                <select class="form-select" id="bat-voltage">
+                                    <option value="12">12 V</option>
+                                    <option value="24">24 V</option>
+                                    <option value="48" selected>48 V</option>
+                                </select>
+                                <div class="form-text">Nominal DC bus voltage.</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="bat-unit">Battery Unit</label>
+                            <select class="form-select" id="bat-unit">
+                                <option value="12v-100ah">12 V 100 Ah (1.2 kWh)</option>
+                                <option value="12v-200ah">12 V 200 Ah (2.4 kWh)</option>
+                                <option value="24v-100ah">24 V 100 Ah (2.4 kWh)</option>
+                                <option value="48v-100ah">48 V 100 Ah (4.8 kWh)</option>
+                                <option value="48v-200ah" selected>48 V 200 Ah (9.6 kWh)</option>
+                            </select>
+                            <div class="form-text">Choose a common unit size to see how many you need.</div>
+                        </div>
+
+                        <div class="callout callout-tip mb-0">
+                            <strong class="callout-title">Try a worked example</strong>
+                            <p>10 kWh/day for 1 day at 80% depth of discharge and 90% efficiency needs
+                                10 &divide; (0.8 &times; 0.9) = <strong>13.9 kWh</strong> nominal. At 48 V that is
+                                about <strong>289 Ah</strong>, which is <strong>2 &times; 48 V 200 Ah</strong>
+                                batteries (19.2 kWh nominal, 13.8 kWh usable).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="calc-panel p-4 h-100">
+<h2 class="h3 mt-2 mb-3">Your Estimated Battery Bank</h2>
+
+                        <div id="bat-placeholder" class="calc-note d-none">
+                            Enter a daily energy value above to see the required battery bank and backup estimate.
+                        </div>
+
+                        <div id="bat-results">
+                            <div class="row g-3 mb-4">
+                                <div class="col-sm-6">
+                                    <div class="calc-result is-primary">
+                                        <div class="calc-result-label">Nominal Battery Capacity</div>
+                                        <div class="calc-result-value"><span id="bat-out-nominal">0</span> <em>kWh</em></div>
+                                        <div class="calc-result-sub">Before rounding to whole batteries</div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="calc-result is-accent">
+                                        <div class="calc-result-label">Capacity In Amp-Hours</div>
+                                        <div class="calc-result-value"><span id="bat-out-ah">0</span> <em>Ah</em></div>
+                                        <div class="calc-result-sub">At <span id="bat-out-voltage">48 V</span> system voltage</div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="calc-result">
+                                        <div class="calc-result-label">Batteries Needed</div>
+                                        <div class="calc-result-value"><span id="bat-out-count">0</span></div>
+                                        <div class="calc-result-sub"><span id="bat-out-unit-label">48 V 200 Ah</span> units</div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="calc-result">
+                                        <div class="calc-result-label">Installed Bank</div>
+                                        <div class="calc-result-value"><span id="bat-out-installed">0</span> <em>kWh</em></div>
+                                        <div class="calc-result-sub">Usable <span id="bat-out-usable">0</span> kWh at <span id="bat-out-dod">80%</span> DoD</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 class="h5 mb-3">Backup &amp; Charging Estimate</h3>
+                            <ul class="calc-output-list mb-4">
+                                <li><span>Backup at current daily use</span><span><span id="bat-out-hours">0</span> hours</span></li>
+                                <li><span>Typical charge current (0.2C)</span><span><span id="bat-out-charge">0</span> A</span></li>
+                                <li><span>Depth of discharge used</span><span id="bat-out-dod-2">80%</span></li>
+                            </ul>
+
+                            <div id="bat-share-box">
+                                <h3 class="h5 mb-2">Save Or Share This Estimate</h3>
+                                <pre id="bat-summary" class="bg-light border-line p-3 small mb-2" style="white-space: pre-wrap;"></pre>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a href="#" id="bat-whatsapp" class="btn btn-whatsapp px-3" target="_blank" rel="noopener">
+                                        <i class="fab fa-whatsapp me-2"></i>Send On WhatsApp
+                                    </a>
+                                    <button type="button" class="btn btn-outline-primary px-3" id="bat-copy">
+                                        <i class="fas fa-copy me-2"></i>Copy Summary
+                                    </button>
+                                    <a href="/contact/#get-quote" class="btn btn-primary px-3">
+                                        Ask PVDesk To Review It<i class="fas fa-arrow-right ms-2"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="answer-box mt-4 mb-0">
+                <span class="answer-label">Quick Answer</span>
+                <p class="mb-0">For <strong>10 kWh/day</strong> of backup for <strong>1 day</strong> at
+                    <strong>80% DoD</strong> and <strong>90% efficiency</strong>, the bank needs
+                    <strong>13.9 kWh</strong> nominal: about <strong>289 Ah at 48 V</strong>, or
+                    <strong>2 &times; 48 V 200 Ah</strong> batteries (19.2 kWh installed, 13.8 kWh usable),
+                    supplying roughly <strong>33 hours</strong> of current use with a typical charge current
+                    near <strong>100 A</strong> at 0.2C.</p>
+            </div>
+
+            <div class="calc-note mt-4">
+                <strong class="text-primary">Disclaimer:</strong> this is a screening estimate. Real battery
+                sizing depends on battery chemistry, datasheet limits, temperature, inverter cut-off voltage,
+                ageing reserve and the actual load profile. Always confirm with battery manufacturer data and a
+                qualified engineer. See our <a href="/disclaimer/">engineering disclaimer</a>.
+            </div>
+        </div>
+    </div>
+    <!-- Calculator End -->
+
+    <!-- Method Start -->
+    <div class="container-fluid bg-light overflow-hidden my-5 px-lg-0">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-7">
+<h2 class="mt-3 mb-3">How the battery calculator works</h2>
+                    <p class="text-muted-2">A battery bank has to store more energy than the load consumes, because
+                        you cannot use all of its capacity and some energy is lost in every charge/discharge cycle.
+                        The required nominal capacity is:</p>
+                    <div class="formula-box">C<sub>bank</sub> (kWh) = (Daily kWh &times; Days of autonomy) &divide; (DoD &times; &eta;<sub>round-trip</sub>)</div>
+                    <p class="text-muted-2">Capacity in amp-hours at the chosen system voltage is then:</p>
+                    <div class="formula-box">C<sub>bank</sub> (Ah) = C<sub>bank</sub> (kWh) &times; 1000 &divide; System voltage (V)</div>
+                    <p class="text-muted-2">The calculator rounds up to whole batteries of the selected unit. Usable
+                        energy is the installed nominal kWh multiplied by DoD and efficiency. Backup hours divide
+                        usable energy by daily consumption and multiply by 24. Charge current is shown at a
+                        conservative 0.2C (20% of the Ah capacity), which is common for lead-acid and a gentle rate
+                        for lithium.</p>
+
+                    <h3 class="h5 mt-4">Depth of discharge and efficiency by chemistry</h3>
+                    <table class="spec-table mb-0">
+                        <thead>
+                            <tr><th>Battery type</th><th>Typical DoD</th><th>Round-trip efficiency</th><th>Service life</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>LiFePO4 (lithium iron phosphate)</td><td>80&ndash;90%</td><td>90&ndash;95%</td><td>4,000&ndash;8,000 cycles</td></tr>
+                            <tr><td>NMC lithium</td><td>80&ndash;90%</td><td>92&ndash;96%</td><td>2,000&ndash;4,000 cycles</td></tr>
+                            <tr><td>Flooded lead-acid</td><td>50%</td><td>75&ndash;80%</td><td>800&ndash;1,500 cycles</td></tr>
+                            <tr><td>AGM / gel lead-acid</td><td>50%</td><td>80&ndash;85%</td><td>500&ndash;1,000 cycles</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-lg-5">
+<h2 class="mt-3 mb-3">Getting the bank size right</h2>
+                    <ul class="check-list mb-4">
+                        <li><strong>Size for the weakest month.</strong> A battery sized for average sunshine will
+                            be empty in a run of cloudy days unless autonomy days cover them.</li>
+                        <li><strong>Add an ageing margin.</strong> Batteries lose capacity over life; many designers
+                            add 10&ndash;20% at design stage.</li>
+                        <li><strong>Check inverter voltage windows.</strong> A 48 V battery bank must sit inside the
+                            inverter's DC input range across charge and discharge states.</li>
+                        <li><strong>Match series strings.</strong> Batteries in series add voltage; in parallel add
+                            current. Only connect identical units and follow manufacturer limits.</li>
+                        <li><strong>Check temperature.</strong> Capacity falls in cold weather and battery life
+                            falls in excessive heat; plan for where the bank will actually live.</li>
+                    </ul>
+                    <div class="callout callout-warning mb-0">
+                        <strong class="callout-title">Do not confuse kWh with Ah</strong>
+                        <p>A 48 V 200 Ah battery stores 9.6 kWh, not 200 kWh. Comparing batteries across voltages is
+                            only meaningful in kWh. Use the Ah result only at the system voltage you selected.</p>
+                    </div>
+                    <a href="/guides/battery-bank-sizing-guide.html" class="btn btn-primary py-3 px-4 mt-4">Read the Battery Sizing Guide<i class="fas fa-arrow-right ms-3"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Method End -->
+
+    <!-- FAQ Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+<h2 class="mt-3 mb-3">Battery sizing questions</h2>
+                    <p class="text-muted-2 mb-4">Unsure about the right settings for your battery? Send the details
+                        and PVDesk will help you check them.</p>
+                    <a href="/contact/" class="btn btn-primary py-3 px-4">Ask PVDesk<i class="fas fa-arrow-right ms-3"></i></a>
+                </div>
+                <div class="col-lg-8">
+                    <div class="accordion" id="batFaq">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#b1">
+                                    What depth of discharge should I use for a lithium battery?
+                                </button>
+                            </h2>
+                            <div id="b1" class="accordion-collapse collapse show" data-bs-parent="#batFaq">
+                                <div class="accordion-body">
+                                    Most lithium iron phosphate (LiFePO4) solar batteries can be discharged to
+                                    80&ndash;90% depth of discharge while retaining their cycle life. Use the value
+                                    from your battery datasheet; the calculator defaults to 80% as a safe planning
+                                    figure.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#b2">
+                                    Why divide by round-trip efficiency as well as depth of discharge?
+                                </button>
+                            </h2>
+                            <div id="b2" class="accordion-collapse collapse" data-bs-parent="#batFaq">
+                                <div class="accordion-body">
+                                    Depth of discharge limits how much of the stored energy you can use. Round-trip
+                                    efficiency accounts for energy lost in charging and discharging. Dividing by both
+                                    means the battery starts with enough capacity to deliver the energy you need
+                                    after those losses.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#b3">
+                                    How many batteries do I need for 10 kWh of usable storage?
+                                </button>
+                            </h2>
+                            <div id="b3" class="accordion-collapse collapse" data-bs-parent="#batFaq">
+                                <div class="accordion-body">
+                                    With 80% depth of discharge and 90% efficiency, 10 kWh of usable energy needs
+                                    about 13.9 kWh nominal. At 48 V 200 Ah (9.6 kWh) units that is 2 batteries,
+                                    giving 19.2 kWh nominal and 13.8 kWh usable. For a one-day 10 kWh daily load,
+                                    the bank is 2 &times; 48 V 200 Ah.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#b4">
+                                    What is C-rate and why does charge current matter?
+                                </button>
+                            </h2>
+                            <div id="b4" class="accordion-collapse collapse" data-bs-parent="#batFaq">
+                                <div class="accordion-body">
+                                    C-rate expresses charge or discharge current relative to battery capacity. A
+                                    0.2C charge current charges a battery in about five hours. The calculator shows a
+                                    conservative 0.2C current as a starting point; check the battery datasheet for
+                                    the maximum continuous charge and discharge current your battery allows.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- FAQ End -->
+
+
+    </main>
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="container footer-main">
+            <div class="footer-top">
+                <div class="footer-brand-block">
+                    <a href="/" class="footer-brand" aria-label="PVDesk home">
+                        <img src="/img/logo-mark.svg" alt="" width="44" height="44">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="footer-statement">Solar design, structures and calculators.</p>
+                    <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
+                        installers, students and EPC teams, worldwide.</p>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></li>
+                    </ul>
+                </div>
+                <nav class="footer-index" aria-label="PVDesk site index">
+                    <p class="footer-index-title">Explore PVDesk</p>
+                    <div class="footer-all-links">
+                        <a href="/services/">Solar services hub</a>
+                        <a href="/services/solar-panel-cleaning.html">Solar panel cleaning</a>
+                        <a href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                        <a href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                        <a href="/services/solar-fault-diagnosis.html">Solar fault diagnosis</a>
+                        <a href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                        <a href="/services/solar-design-review.html">Solar design review</a>
+                        <a href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        <a href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                        <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                        <a href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                        <a href="/calculators/">All calculators</a>
+                        <a href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                        <a href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                        <a href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                        <a href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                        <a href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                        <a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        <a href="/guides/battery-bank-sizing-guide.html">Battery Bank Sizing Guide</a>
+                        <a href="/guides/solar-site-survey-checklist.html">Site Survey Checklist</a>
+                        <a href="/guides/">All design guides</a>
+                        <a href="/blogs/">PVDesk Blog</a>
+                        <a href="/glossary/">Solar Glossary</a>
+                        <a href="/feed.xml">Blog RSS feed</a>
+                        <a href="/about/">About PVDesk</a>
+                        <a href="/contact/">Contact</a>
+                        <a href="/privacy-policy/">Privacy Policy</a>
+                        <a href="/terms/">Terms of Use</a>
+                        <a href="/disclaimer/">Engineering Disclaimer</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
+                    <p class="mb-0 footer-note">Independent solar engineering resource / English / Worldwide</p>
+                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <nav class="mobile-action-bar" aria-label="Quick actions">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a class="mob-action mob-action-active" href="/calculators/"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="/guides/"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+    </nav>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/enquiry-form.js"></script>
+    <script src="/js/battery-sizing.js"></script>
+</body>
+
+</html>

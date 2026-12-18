@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Does a Solar Inverter Do? Functions, Types and Backup | PVDesk</title>
+    <meta name="description" content="Learn what a solar inverter does: DC to AC conversion, MPPT, grid protection and monitoring, plus string, hybrid and micro types and blackout behaviour.">
+    <meta name="keywords" content="what does a solar inverter do, solar inverter functions, mppt explained, string inverter vs hybrid inverter, microinverter, solar inverter types, why solar stops in blackout">
+    <meta name="author" content="PVDesk Engineering">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#061A33">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://pvdesk.website/blogs/what-does-a-solar-inverter-do.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="What Does a Solar Inverter Do? Functions, Types and Backup | PVDesk">
+    <meta property="og:description" content="Learn what a solar inverter does: DC to AC conversion, MPPT, grid protection and monitoring, plus string, hybrid and micro types and blackout behaviour.">
+    <meta property="og:url" content="https://pvdesk.website/blogs/what-does-a-solar-inverter-do.html">
+    <meta property="og:image" content="https://pvdesk.website/img/og/basics.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PVDesk blog, Solar Basics: What Does a Solar Inverter Do? Functions, Types and Backup">
+    <meta property="og:locale" content="en_US">
+    <meta property="article:published_time" content="2026-12-18">
+    <meta property="article:modified_time" content="2026-12-18">
+    <meta property="article:section" content="Solar Basics">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="What Does a Solar Inverter Do? Functions, Types and Backup | PVDesk">
+    <meta name="twitter:description" content="Learn what a solar inverter does: DC to AC conversion, MPPT, grid protection and monitoring, plus string, hybrid and micro types and blackout behaviour.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/og/basics.png">
+    <meta name="twitter:image:alt" content="PVDesk blog, Solar Basics: What Does a Solar Inverter Do? Functions, Types and Backup">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/img/logo-192.png">
+
+    <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="https://pvdesk.website/feed.xml">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "alternateName": "PVDesk Solar Engineering",
+          "url": "https://pvdesk.website/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pvdesk.website/img/logo-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Independent solar engineering desk publishing practical PV design guides, mounting structure explainers and free browser-based calculators.",
+          "slogan": "Solar design, structures and calculators",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "email": "hello@pvdesk.website",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          },
+          "areaServed": "Worldwide",
+          "knowsAbout": [
+            "Solar photovoltaic system design",
+            "PV array sizing",
+            "Solar mounting structures",
+            "Wind loading on solar arrays",
+            "Solar battery bank sizing",
+            "Solar cable sizing and protection",
+            "Solar panel cleaning and maintenance",
+            "Solar inverter cooling maintenance",
+            "MC4 connector replacement and DC fault diagnosis"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": {
+            "@id": "https://pvdesk.website/#organization"
+          },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": "https://pvdesk.website/blogs/what-does-a-solar-inverter-do.html#article",
+      "headline": "What Does a Solar Inverter Do? Functions, Types and Backup",
+      "description": "Learn what a solar inverter does: DC to AC conversion, MPPT, grid protection and monitoring, plus string, hybrid and micro types and blackout behaviour.",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "inLanguage": "en",
+      "articleSection": "Solar Basics",
+      "keywords": "what does a solar inverter do, solar inverter functions, mppt explained, string inverter vs hybrid inverter, microinverter, solar inverter types, why solar stops in blackout",
+      "wordCount": 1183,
+      "timeRequired": "PT9M",
+      "author": {
+        "@type": "Organization",
+        "name": "PVDesk Engineering",
+        "url": "https://pvdesk.website/about/#editorial-standards"
+      },
+      "publisher": {
+        "@id": "https://pvdesk.website/#organization"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://pvdesk.website/blogs/#blog",
+        "name": "PVDesk Blog",
+        "url": "https://pvdesk.website/blogs/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pvdesk.website/blogs/what-does-a-solar-inverter-do.html"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://pvdesk.website/img/og/basics.png",
+        "width": 1200,
+        "height": 630
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pvdesk.website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://pvdesk.website/blogs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What Does a Solar Inverter Do? Functions, Types and Backup",
+          "item": "https://pvdesk.website/blogs/what-does-a-solar-inverter-do.html"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between a solar inverter and a solar charge controller?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A grid-tied inverter converts DC to AC and synchronises with the utility. A charge controller regulates DC charging from panels to a battery; many hybrid inverters include a charge controller function inside, while some off-grid systems use a separate controller."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can my solar system run during a power cut?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if it is designed for backup: a hybrid inverter with a battery and backup output, or an off-grid system. Standard grid-tied inverters stop during a grid outage for safety."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my inverter show lower power at noon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It could be clipping because the array is larger than the inverter's AC rating, or derating due to heat or grid voltage limits. Check the monitoring data and event log before assuming a fault."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a solar inverter last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often around 10–15 years, depending on model, heat management, installation environment and service. Extended warranties are available, but replacement cost should still be planned for."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="/" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="/img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="/calculators/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="/calculators/pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/calculators/">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/guides/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Guides</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/guides/">All design guides</a>
+                            <a class="dropdown-item" href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                            <a class="dropdown-item" href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                            <a class="dropdown-item" href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                            <a class="dropdown-item" href="/glossary/">Solar Glossary</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/services/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/services/">All services</a>
+                            <a class="dropdown-item" href="/services/solar-design-review.html">Solar design review</a>
+                            <a class="dropdown-item" href="/services/solar-panel-cleaning.html">Panel cleaning &amp; washing</a>
+                            <a class="dropdown-item" href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                            <a class="dropdown-item" href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                            <a class="dropdown-item" href="/services/solar-fault-diagnosis.html">Fault diagnosis &amp; clearing</a>
+                            <a class="dropdown-item" href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                            <a class="dropdown-item" href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="/blogs/" class="nav-link active">Blog</a></li>
+                    <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="/contact/#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Quote<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                <div class="navbar-extra">
+                    <p class="navbar-extra-title">Talk to PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="/services/">
+                        <i class="fas fa-tools"></i><span>Services &amp; maintenance</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <main id="main-content" tabindex="-1">
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="/img/header-array.svg" class="page-header-bg" alt="" width="800" height="520">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/blogs/" class="text-white-50">Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Solar Basics</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">What Does a Solar Inverter Do? Functions, Types and Backup</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i><a href="/blogs/?category=basics" class="text-white-50">Solar Basics</a></span>
+                    <span><i class="fas fa-clock"></i>9 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published 18 Dec 2026</span>
+                    <span><i class="fas fa-check-circle"></i>Reviewed by <a href="/about/#editorial-standards" class="text-white-50">PVDesk Engineering</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">A solar inverter converts the <strong>DC electricity</strong> from solar panels into <strong>AC electricity</strong> for home loads and grid export. It also tracks the array's maximum power point (MPPT), synchronises with the grid, protects the system and reports performance. Common types are string, central, micro, hybrid and off-grid inverters. A grid-tied inverter shuts down during a blackout by safety design; only a hybrid inverter with a battery and backup output can supply selected loads during an outage.</p>
+                    </div>
+
+                    <nav class="toc" aria-label="Table of contents">
+                        <p class="toc-title">In this article</p>
+                        <ol><li><a href="#what-is-a-solar-inverter">What is a solar inverter?</a></li><li><a href="#the-six-main-jobs-of-a-solar-inverter">The six main jobs of a solar inverter</a></li><li><a href="#main-inverter-types">Main inverter types</a></li><li><a href="#why-does-my-grid-tied-solar-system-stop-in-a-blackout">Why does my grid-tied solar system stop in a blackout?</a></li><li><a href="#a-day-in-the-life-of-a-5-kw-home-system">A day in the life of a 5 kW home system</a></li><li><a href="#dc-ac-ratio-and-clipping">DC/AC ratio and clipping</a></li><li><a href="#efficiency-heat-and-service-life">Efficiency, heat and service life</a></li><li><a href="#tips-for-choosing-an-inverter">Tips for choosing an inverter</a></li><li><a href="#bottom-line">Bottom line</a></li></ol>
+                    </nav>
+                    <article class="article-body">
+                        <figure>
+                            <img src="/img/blog/what-does-a-solar-inverter-do-cover.png" alt="Diagram of a solar inverter receiving DC from solar panels and supplying AC to a main board, home loads, battery and grid" loading="lazy" decoding="async" width="1200" height="800">
+                            <figcaption>The inverter turns DC from the panels into AC for the home and grid, tracks the maximum power point and protects the system.</figcaption>
+                        </figure>
+
+<h2 id="what-is-a-solar-inverter">What is a solar inverter?</h2>
+<p>Solar panels make <strong>DC power</strong>, but homes and businesses use <strong>AC</strong>. The inverter is the device that makes the change. It is also the system's smart controller: it tracks operating conditions, checks the grid, protects the equipment and reports how much energy is being produced.</p>
+<p>Think of it as a translator and a site manager combined. The panels speak DC; your fan, fridge and TV understand AC. The inverter translates between them while watching the grid, the array and the battery.</p>
+<h2 id="the-six-main-jobs-of-a-solar-inverter">The six main jobs of a solar inverter</h2>
+<ol><li><strong>Convert DC to AC.</strong> It switches and shapes DC from the array into AC at the correct voltage and frequency for the supply.</li><li><strong>Track the maximum power point (MPPT).</strong> The sun's intensity and temperature change all day, shifting the array's best operating voltage. The inverter continuously adjusts the electrical load to stay at the maximum power point.</li><li><strong>Synchronise with the grid.</strong> A grid-tied inverter matches the grid's voltage and frequency before it sends power out.</li><li><strong>Protect the system.</strong> It stops or limits output when voltage or frequency goes outside limits, when insulation resistance is low or when another fault is detected.</li><li><strong>Anti-islanding.</strong> When the grid fails, a grid-tied inverter switches off within a short time. That stops it from energising a line that utility workers may be repairing.</li><li><strong>Monitor and report.</strong> Most inverters show current power, daily energy and fault codes on a screen or phone app.</li></ol>
+<h3 id="mppt-in-plain-words">MPPT in plain words</h3>
+<p>Imagine driving a car up a hill with changing slopes. To get the best speed for the least fuel, you keep changing gear. MPPT does something similar: it continuously tests the array's current–voltage curve and settles on the point where voltage × current is highest. As clouds pass, heat rises or the sun moves, that point shifts, and the inverter follows it.</p>
+<h2 id="main-inverter-types">Main inverter types</h2>
+<table><thead><tr><th>Type</th><th>Where it is used</th><th>Notes</th></tr></thead><tbody><tr><td><strong>String inverter</strong></td><td>Most homes and commercial rooftops</td><td>One unit connects several strings; simple, cost-effective and easy to maintain</td></tr><tr><td><strong>Central inverter</strong></td><td>Large power plants</td><td>Very high power in one unit; requires careful plant design and protection</td></tr><tr><td><strong>Microinverter</strong></td><td>Shaded or complex rooftops</td><td>One small inverter per panel or pair; per-panel MPPT, but more electronics on the roof</td></tr><tr><td><strong>Hybrid inverter</strong></td><td>Homes with batteries and frequent outages</td><td>Connects panels, battery and grid; can supply backup loads during a cut</td></tr><tr><td><strong>Off-grid inverter</strong></td><td>Remote homes and cabins</td><td>Operates with batteries only; sized for loads and starting surges</td></tr></tbody></table>
+<h2 id="why-does-my-grid-tied-solar-system-stop-in-a-blackout">Why does my grid-tied solar system stop in a blackout?</h2>
+<p>If the grid goes off, a normal on-grid inverter must stop. This is a safety feature, not a fault. During a repair, a line that should be dead could otherwise be fed by rooftop solar panels, putting utility workers at risk.</p>
+<p>If you want power during a blackout, the system needs a <strong>hybrid inverter with a battery</strong> and a backup output. The inverter then disconnects from the grid and forms its own local supply for selected circuits. An off-grid inverter does this all the time because it has no grid connection.</p>
+<div class="callout callout-warning"><strong class="callout-title">A grid-tied inverter is not a backup generator</strong><p>Plugging a standard grid-tied inverter into a household socket during an outage is dangerous and will not work. Backup requires a compatible inverter, a battery and a properly wired changeover or backup circuit.</p></div>
+<h2 id="a-day-in-the-life-of-a-5-kw-home-system">A day in the life of a 5 kW home system</h2>
+<ul><li><strong>Morning:</strong> Sun rises and irradiance increases. Once the string voltage is high enough and checks pass, the inverter starts exporting after its wake-up delay.</li><li><strong>Midday:</strong> Panels reach their highest output. Fans, fridge and AC run on solar; surplus charges the battery or goes to the grid.</li><li><strong>Evening:</strong> Output falls as the sun drops. The home draws from the grid or the battery.</li><li><strong>Night:</strong> The inverter sleeps, or runs from the battery if it is a hybrid or off-grid model.</li></ul>
+<h2 id="dc-ac-ratio-and-clipping">DC/AC ratio and clipping</h2>
+<p>Designers often connect a little more panel power than the inverter's AC power rating. For example, 6.5 kW of panels with a 5 kW inverter gives a <strong>DC/AC ratio</strong> of 1.3:</p>
+<div class="formula-box">DC/AC ratio = Array DC power (kWp) ÷ Inverter rated AC power (kW)<br>Example: 6.5 kWp ÷ 5 kW = 1.30</div>
+<p>Why do that? Extra panels produce more power in the morning, evening and low-light conditions, improving total energy yield for the cost of a slightly smaller inverter. At clear midday, when the array makes more than 5 kW, the inverter limits its output to 5 kW. That capping is called <strong>clipping</strong>. Over a year, a ratio around 1.1–1.3 is often a sensible trade-off, depending on location, orientation and why the system is being installed.</p>
+<p>The <a href="/blogs/solar-inverter-sizing-guide.html">solar inverter sizing guide</a> covers voltage windows, current limits and worked examples.</p>
+<h2 id="efficiency-heat-and-service-life">Efficiency, heat and service life</h2>
+<p>Modern grid-tied inverters are typically about <strong>97–99% efficient</strong>, with the best figures near the middle of their load range. That means a small amount of energy is lost as heat, so installation matters:</p>
+<ul><li>Mount the inverter in a <strong>cool, shaded, ventilated</strong> location.</li><li>Keep the manufacturer's clearances around the unit.</li><li>Avoid dusty or corrosive rooms and direct afternoon sun on the enclosure.</li><li>Record alarm codes and clean the airflow paths during service.</li></ul>
+<p>A typical inverter life is around <strong>10 to 15 years</strong>, so a system with a 25-year panel life may need at least one inverter replacement. That cost belongs in a lifecycle budget, alongside any battery replacements.</p>
+<h2 id="tips-for-choosing-an-inverter">Tips for choosing an inverter</h2>
+<ol><li><strong>Match the inverter to the array and the loads.</strong> Confirm AC output size and the array's DC/AC ratio.</li><li><strong>Check the MPPT voltage window</strong> against your string voltage at cold and hot cell temperatures.</li><li><strong>Confirm maximum DC input voltage</strong> remains safe on a cold morning.</li><li><strong>Choose hybrid</strong> if backup during outages matters; otherwise a string inverter is often simpler.</li><li><strong>Compare warranty, local service support, monitoring app and protection features.</strong></li></ol>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="what-is-the-difference-between-a-solar-inverter-and-a-solar-charge-controller">What is the difference between a solar inverter and a solar charge controller?</h3>
+<p>A grid-tied inverter converts DC to AC and synchronises with the utility. A charge controller regulates DC charging from panels to a battery; many hybrid inverters include a charge controller function inside, while some off-grid systems use a separate controller.</p>
+<h3 id="can-my-solar-system-run-during-a-power-cut">Can my solar system run during a power cut?</h3>
+<p>Only if it is designed for backup: a hybrid inverter with a battery and backup output, or an off-grid system. Standard grid-tied inverters stop during a grid outage for safety.</p>
+<h3 id="why-does-my-inverter-show-lower-power-at-noon">Why does my inverter show lower power at noon?</h3>
+<p>It could be clipping because the array is larger than the inverter's AC rating, or derating due to heat or grid voltage limits. Check the monitoring data and event log before assuming a fault.</p>
+<h3 id="how-long-does-a-solar-inverter-last">How long does a solar inverter last?</h3>
+<p>Often around 10–15 years, depending on model, heat management, installation environment and service. Extended warranties are available, but replacement cost should still be planned for.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p>The inverter does far more than convert DC to AC. It tracks the array's best operating point, locks onto the grid, protects people and equipment, and gives you the data to understand output. Get the inverter type, voltage window and site location right, keep it cool and shaded, and it will serve the array well.</p>
+<p>Read next: <a href="/blogs/solar-panel-ratings-explained.html">Solar Panel Ratings Explained</a>, <a href="/blogs/how-a-solar-system-works.html">How a Solar System Works</a>, or use the <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a> to estimate a buildable design.</p>
+                    </article>
+
+                    <div class="blog-author-box">
+                        <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                        <div>
+                            <p class="blog-author-name mb-1">PVDesk Engineering</p>
+                            <p class="mb-0">Practical solar design, mounting structure and battery engineering notes,
+                                checked against the formulas and assumptions in our <a href="/about/#editorial-standards">editorial standards</a>.
+                                Spotted an error or have a question? <a href="/contact/">Get in touch</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="blog-related mt-5">
+                        <h2 class="mb-4">Related articles</h2>
+                        <div class="row g-4">
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/how-a-solar-system-works.html" class="guide-card-media">
+                                    <img src="/img/blog/how-a-solar-system-works-cover.png" alt="Diagram showing sunlight becoming DC power in solar panels, an inverter converting DC to AC, and power reaching home loads" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/how-a-solar-system-works.html">How a Solar System Works: From Sunlight to Your Ceiling Fan</a></h3>
+                                    <p>Follow sunlight from the roof to your ceiling fan in five steps, see how a solar home runs day to night, and compare on-grid, off-grid and hybrid systems.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Solar Basics / 8 min read</span>
+                                        <a class="guide-more" href="/blogs/how-a-solar-system-works.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-panel-ratings-explained.html" class="guide-card-media">
+                                    <img src="/img/blog/solar-panel-ratings-cover.png" alt="Illustration of a solar panel beside a datasheet list showing Pmax 580 W, Vmp 43.5 V, Imp 13.3 A, Voc 52 V, Isc 14 A and efficiency 22.5 percent" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-panel-ratings-explained.html">Solar Panel Ratings Explained: Watts, Volts and Daily Energy</a></h3>
+                                    <p>Read a solar panel datasheet: Pmax, Vmp, Imp, Voc, Isc and efficiency explained, STC and heat losses, a 580 W daily energy example and buying tips.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Solar Basics / 9 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-panel-ratings-explained.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-system-sizes-1kw-to-10mw.html" class="guide-card-media">
+                                    <img src="/img/blog/solar-system-sizes-cover.png" alt="Diagram showing how a solar cell becomes a module, string, array, inverter and transformer in a utility-scale power plant" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-system-sizes-1kw-to-10mw.html">Solar System Sizes: From 1 kW at Home to 10 MW Power Plants</a></h3>
+                                    <p>Understand kW and kWh and the solar size ladder from a 1 kW rooftop to a 10 MW plant: panel counts, daily units and how to estimate the size you need.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">System Planning / 9 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-system-sizes-1kw-to-10mw.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        </div>
+                    </div>
+
+                    <nav class="blog-pager" aria-label="More articles">
+                        <a class="blog-pager-link" href="/blogs/solar-panel-ratings-explained.html"><span><i class="fas fa-arrow-left me-2"></i>Previous</span>Solar Panel Ratings Explained: Watts, Volts and Daily Energy</a>
+                        <a class="blog-pager-link text-md-end" href="/blogs/solar-panel-degradation-rate-guide.html"><span>Next<i class="fas fa-arrow-right ms-2"></i></span>Solar Panel Degradation Rate: What 0.5% per Year Means</a>
+                    </nav>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="blog-sidebar">
+                    <div class="sidebar-box">
+                        <h4>Free Solar Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/calculators/load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="/calculators/battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="/calculators/">All calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>More in Solar Basics</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/blogs/how-a-solar-system-works.html">How a Solar System Works: From Sunlight to Your Ceiling Fan</a></li>
+                            <li><a href="/blogs/solar-panel-ratings-explained.html">Solar Panel Ratings Explained: Watts, Volts and Daily Energy</a></li>
+                        </ul>
+                        <a class="guide-more d-inline-block mt-3" href="/blogs/?category=basics">View all Solar Basics<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Core Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/guides/solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="/guides/solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="/guides/solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
+                            <li><a href="/guides/solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
+                            <li><a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                            <li><a href="/glossary/">Solar Glossary: 50 terms</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Need a design review?</h4>
+                        <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
+                        <a href="/services/work-with-us.html" class="btn btn-accent px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+
+    </main>
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="container footer-main">
+            <div class="footer-top">
+                <div class="footer-brand-block">
+                    <a href="/" class="footer-brand" aria-label="PVDesk home">
+                        <img src="/img/logo-mark.svg" alt="" width="44" height="44">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="footer-statement">Solar design, structures and calculators.</p>
+                    <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
+                        installers, students and EPC teams, worldwide.</p>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></li>
+                    </ul>
+                </div>
+                <nav class="footer-index" aria-label="PVDesk site index">
+                    <p class="footer-index-title">Explore PVDesk</p>
+                    <div class="footer-all-links">
+                        <a href="/services/">Solar services hub</a>
+                        <a href="/services/solar-panel-cleaning.html">Solar panel cleaning</a>
+                        <a href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                        <a href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                        <a href="/services/solar-fault-diagnosis.html">Solar fault diagnosis</a>
+                        <a href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                        <a href="/services/solar-design-review.html">Solar design review</a>
+                        <a href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        <a href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                        <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                        <a href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                        <a href="/calculators/">All calculators</a>
+                        <a href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                        <a href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                        <a href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                        <a href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                        <a href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                        <a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        <a href="/guides/battery-bank-sizing-guide.html">Battery Bank Sizing Guide</a>
+                        <a href="/guides/solar-site-survey-checklist.html">Site Survey Checklist</a>
+                        <a href="/guides/">All design guides</a>
+                        <a href="/blogs/">PVDesk Blog</a>
+                        <a href="/glossary/">Solar Glossary</a>
+                        <a href="/feed.xml">Blog RSS feed</a>
+                        <a href="/about/">About PVDesk</a>
+                        <a href="/contact/">Contact</a>
+                        <a href="/privacy-policy/">Privacy Policy</a>
+                        <a href="/terms/">Terms of Use</a>
+                        <a href="/disclaimer/">Engineering Disclaimer</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
+                    <p class="mb-0 footer-note">Independent solar engineering resource / English / Worldwide</p>
+                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <nav class="mobile-action-bar" aria-label="Quick actions">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="/calculators/"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="/guides/"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+    </nav>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/enquiry-form.js"></script>
+</body>
+
+</html>

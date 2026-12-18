@@ -8,7 +8,8 @@ browser and remove anything that does not serve the brief.
 ## Brief
 
 - **Subject:** an independent solar engineering desk — PV sizing, mounting
-  structures, batteries, cables, protection and field diagnosis.
+  structures, solar basics, batteries, cables, protection, field diagnosis and
+  practical maintenance and repair services.
 - **Audience:** homeowners checking installer quotes, solar engineers and
   designers, installers and technicians, students and EPC teams; English-speaking,
   worldwide.
@@ -68,7 +69,7 @@ emphasis, eyebrow ticks, formula accents and one full yellow CTA band per home p
 
 ## Layout and rhythm
 
-The homepage runs through eight distinct structures so no two neighbours repeat:
+The homepage runs through nine distinct structures so no two neighbours repeat:
 
 1. **Hero** — asymmetric 7/5 split on a flat blueprint grid. A three-line display
    headline sits beside a live, interactive roof-plan sizer: drag the daily energy
@@ -83,14 +84,18 @@ The homepage runs through eight distinct structures so no two neighbours repeat:
    drawing and a single row of underlined text links to the four content pillars.
 4. **Featured guides** — white section: one large feature guide beside a distinct
    secondary pick and an inline library sentence for the remaining six guides.
-5. **Field notes** — soft paper band with an asymmetric editorial grid: one large
+5. **Services band** — navy grid band with a short editorial heading, one sentence
+   on independent design reviews and maintenance visits, and a single row of
+   underlined service links (panel washing, inverter cleaning, MC4 replacement,
+   fault diagnosis, annual maintenance, design review). No service cards.
+6. **Field notes** — soft paper band with an asymmetric editorial grid: one large
    leading article on the left, two stacked compact notes on the right separated by
    a hairline.
-6. **Audience** — bordered split panel: rooftop photograph with an inset hairline
+7. **Audience** — bordered split panel: rooftop photograph with an inset hairline
    frame on the left, four audience rows on the right.
-7. **CTA band** — full yellow poster section with a sun-path drawing, oversized
+8. **CTA band** — full yellow poster section with a sun-path drawing, oversized
    heading, copy below and ink buttons.
-8. **FAQ + footer** — quiet two-column accordion, then a navy footer with a yellow
+9. **FAQ + footer** — quiet two-column accordion, then a navy footer with a yellow
    top rule, brand/contact block and a single multi-column site index (not
    repeated link-card columns).
 
@@ -132,8 +137,14 @@ current taste-library references:
   accessible tablist (`role="tablist"`, arrow/Home/End keys) switching `.desk-panel`
   articles without duplicating card markup.
 - **Article:** `.answer-box` (quick answer), `.toc` (two-column list on desktop),
-  `.article-body` (hairline section rules, formula blocks, callouts, zebra tables),
-  `.blog-author-box` with editorial-standards link, `.blog-pager`, `.blog-sidebar`.
+  `.article-body` (hairline section rules, formula blocks, callouts, zebra tables,
+  and `.article-figure` diagram figures with natural aspect ratio, hairline frame,
+  padding, alt text and optional caption), `.blog-author-box` with
+  editorial-standards link, `.blog-pager`, `.blog-sidebar`.
+- **Services:** `.services-links` as an underlined inline link row on the home
+  services band; service pages reuse the article/answer/FAQ/CTA system with a
+  service sidebar, scope, preparation checklist and quote links instead of a
+  separate card template.
 - **Calculators:** `.calc-panel` with a 3px inset ink top rule, `.calc-table`,
   `.calc-result` tiles (navy / ink-blue / yellow for the primary result), forms
   with 2px radius and yellow focus ring.
@@ -190,9 +201,11 @@ current taste-library references:
 - `img/hero` inline in `tools/pages/index.html`; `img/header-*.svg`; `img/og/*.png`
 - `js/main.js` — nav scroll/hide, reading progress, blog filter/search, prefill,
   back-to-top, cookie notice
-- `tools/pages/index.html`, `tools/pages/solar-glossary.html`, `tools/pages/blog.html`
+- `tools/pages/index.html`, `tools/pages/solar-glossary.html`, `tools/pages/blog.html`,
+  `tools/pages/services.html` and the six service fragments in `tools/pages/`
   — primary new layouts
-- `tools/build.py` — shared head/nav/footer, blog renderer, sitemap, feed, llms.txt
+- `tools/build.py` — shared head/nav/footer, section-folder URL map, legacy
+  redirect stubs, blog renderer, sitemap, feed, llms.txt
 
 ## Pre-ship critique checklist
 
@@ -206,4 +219,7 @@ current taste-library references:
       cookie notice sits above the bar.
 - [ ] Hero animation respects reduced motion; no content hidden when JS fails.
 - [ ] Every generated page passes `python3 tools/audit.py` with 0 errors/warnings.
-- [ ] Live deploy checked over HTTPS (pages, sitemap, feed, llms.txt, 404).
+- [ ] Nested folder URLs, legacy root redirect stubs and new article figures render
+      cleanly at 360–1440px with no horizontal overflow.
+- [ ] Live deploy checked over HTTPS (nested pages, redirects, sitemap, feed,
+      llms.txt, OG images, 404) and Slop Check remains 0.

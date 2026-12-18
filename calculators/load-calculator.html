@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Load Calculator – Appliance Load &amp; System Size | PVDesk</title>
+    <meta name="description" content="Add appliances to estimate connected load, daily and monthly kWh, solar system size, panel count and optional battery storage. Free, instant, no sign-up.">
+    <meta name="keywords" content="solar load calculator, appliance load calculator, solar system size calculator, kwh calculator, solar panel calculator">
+    <meta name="author" content="PVDesk">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#061A33">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://pvdesk.website/calculators/load-calculator.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="Solar Load Calculator – Appliance Load &amp; System Size | PVDesk">
+    <meta property="og:description" content="Add appliances to estimate connected load, daily and monthly kWh, solar system size, panel count and optional battery storage. Free, instant, no sign-up.">
+    <meta property="og:url" content="https://pvdesk.website/calculators/load-calculator.html">
+    <meta property="og:image" content="https://pvdesk.website/img/og/default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PVDesk: solar design, structures and calculators">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Solar Load Calculator – Appliance Load &amp; System Size | PVDesk">
+    <meta name="twitter:description" content="Add appliances to estimate connected load, daily and monthly kWh, solar system size, panel count and optional battery storage. Free, instant, no sign-up.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/og/default.png">
+    <meta name="twitter:image:alt" content="PVDesk: solar design, structures and calculators">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/img/logo-192.png">
+
+    <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="https://pvdesk.website/feed.xml">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "alternateName": "PVDesk Solar Engineering",
+          "url": "https://pvdesk.website/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pvdesk.website/img/logo-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Independent solar engineering desk publishing practical PV design guides, mounting structure explainers and free browser-based calculators.",
+          "slogan": "Solar design, structures and calculators",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "email": "hello@pvdesk.website",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          },
+          "areaServed": "Worldwide",
+          "knowsAbout": [
+            "Solar photovoltaic system design",
+            "PV array sizing",
+            "Solar mounting structures",
+            "Wind loading on solar arrays",
+            "Solar battery bank sizing",
+            "Solar cable sizing and protection",
+            "Solar panel cleaning and maintenance",
+            "Solar inverter cooling maintenance",
+            "MC4 connector replacement and DC fault diagnosis"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": {
+            "@id": "https://pvdesk.website/#organization"
+          },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Solar Load Calculator",
+      "url": "https://pvdesk.website/calculators/load-calculator.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (browser-based)",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Estimate connected load, daily and monthly energy consumption, solar system size, panel count and optional battery storage from a list of appliances."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between connected load and energy consumption?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Connected load is the total power drawn if everything runs at once, measured in watts or kilowatts. Energy consumption is how much electricity is actually used over time, measured in kilowatt-hours. Solar array size follows energy consumption; connected load informs supply phase and cable/inverter power ratings." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I find my daily energy consumption if I only have a monthly bill?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Take the monthly kWh figure from your bill and divide by 30.4 to get an average daily value. If the bill is in local currency only, use the tariff and any fixed charges to estimate the billed units, or read the meter over a few days." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my recommended solar system different from my connected load?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A solar array does not need to match connected load; it needs to match daily energy consumption divided by peak sun hours and system losses. A home can have 8 kW of connected load but only need a 3 kW array if usage is spread across the day." }
+        },
+        {
+          "@type": "Question",
+          "name": "How much battery backup should I include?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Decide which loads must stay running during an outage and for how many hours. The calculator's battery estimate covers your daily energy for a chosen autonomy window; for a smaller essential-load backup, enter only the backup appliances in a second calculation." }
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pvdesk.website/" },
+        { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://pvdesk.website/calculators/" },
+        { "@type": "ListItem", "position": 3, "name": "Solar Load Calculator", "item": "https://pvdesk.website/calculators/load-calculator.html" }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="/" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="/img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="/calculators/" class="nav-link dropdown-toggle active" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="/calculators/pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/calculators/">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/guides/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Guides</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/guides/">All design guides</a>
+                            <a class="dropdown-item" href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                            <a class="dropdown-item" href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                            <a class="dropdown-item" href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                            <a class="dropdown-item" href="/glossary/">Solar Glossary</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/services/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/services/">All services</a>
+                            <a class="dropdown-item" href="/services/solar-design-review.html">Solar design review</a>
+                            <a class="dropdown-item" href="/services/solar-panel-cleaning.html">Panel cleaning &amp; washing</a>
+                            <a class="dropdown-item" href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                            <a class="dropdown-item" href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                            <a class="dropdown-item" href="/services/solar-fault-diagnosis.html">Fault diagnosis &amp; clearing</a>
+                            <a class="dropdown-item" href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                            <a class="dropdown-item" href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="/blogs/" class="nav-link">Blog</a></li>
+                    <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="/contact/#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Quote<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                <div class="navbar-extra">
+                    <p class="navbar-extra-title">Talk to PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="/services/">
+                        <i class="fas fa-tools"></i><span>Services &amp; maintenance</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <main id="main-content" tabindex="-1">
+
+
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img width="800" height="520" src="/img/header-calculator.svg" class="page-header-bg" alt="">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/calculators/" class="text-white-50">Calculators</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Solar Load Calculator</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">Solar Load Calculator</h1>
+                <p class="text-white-50 mb-0" style="max-width: 760px;">Add your appliances to see connected load,
+                    daily and monthly consumption, the solar system size you need and an optional battery
+                    recommendation &mdash; then copy or share the summary.</p>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Calculator Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-8">
+<h2 class="mt-3 mb-3">Work Out Your Solar Requirement In About A Minute</h2>
+                    <p class="text-muted-2 mb-0">Add each appliance with its power rating, quantity and how many
+                        hours a day you use it. The calculator keeps connected load (the power your equipment
+                        draws) separate from energy consumption (the electricity you actually use over time),
+                        because those are two different things and solar sizing depends on the second one.</p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="d-flex flex-wrap gap-2 justify-content-lg-end mt-4 mt-lg-0">
+                        <button type="button" class="btn btn-primary px-3" data-preset="household">
+                            <i class="fas fa-home me-2"></i>Typical Home
+                        </button>
+                        <button type="button" class="btn btn-outline-primary px-3" data-preset="office">
+                            <i class="fas fa-building me-2"></i>Small Office
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calc-panel p-3 p-lg-4 mb-4">
+                <div class="row g-3 align-items-end mb-4">
+                    <div class="col-lg-3 col-sm-6">
+                        <label class="form-label" for="calc-peak-sun-hours">Peak Sun Hours (Site)</label>
+                        <select class="form-select" id="calc-peak-sun-hours" data-calc-setting>
+                            <option value="3.5">3.5 hours &mdash; low / cloudy</option>
+                            <option value="4">4.0 hours &mdash; conservative</option>
+                            <option value="4.5" selected>4.5 hours &mdash; typical</option>
+                            <option value="5">5.0 hours &mdash; bright</option>
+                            <option value="5.5">5.5 hours &mdash; very bright</option>
+                            <option value="6">6.0 hours &mdash; high irradiance</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <label class="form-label" for="calc-panel-watts">Panel Rating (W)</label>
+                        <select class="form-select" id="calc-panel-watts" data-calc-setting>
+                            <option value="400">400 W</option>
+                            <option value="450">450 W</option>
+                            <option value="500">500 W</option>
+                            <option value="550" selected>550 W</option>
+                            <option value="600">600 W</option>
+                            <option value="700">700 W</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-6 col-sm-12">
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" id="calc-battery-enabled" data-calc-setting>
+                            <label class="form-check-label" for="calc-battery-enabled">Include a battery
+                                (hybrid / off-grid backup)</label>
+                        </div>
+                        <div class="row g-2" id="calc-battery-options">
+                            <div class="col-6">
+                                <label class="form-label" for="calc-backup-days">Backup Days</label>
+                                <select class="form-select" id="calc-backup-days" data-calc-setting>
+                                    <option value="0.5">Half a day</option>
+                                    <option value="1" selected>One full day</option>
+                                    <option value="2">Two days</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label" for="calc-backup-hours">Backup Hours</label>
+                                <select class="form-select" id="calc-backup-hours" data-calc-setting>
+                                    <option value="2">2 hours</option>
+                                    <option value="4" selected>4 hours</option>
+                                    <option value="6">6 hours</option>
+                                    <option value="8">8 hours</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table calc-table mb-3">
+                        <thead>
+                            <tr>
+                                <th scope="col">Appliance / Equipment</th>
+                                <th scope="col" style="width: 130px;">Power (W)</th>
+                                <th scope="col" style="width: 110px;">Qty</th>
+                                <th scope="col" style="width: 150px;">Hours / Day</th>
+                                <th scope="col" class="text-end" style="width: 130px;">Energy / Day</th>
+                                <th scope="col" style="width: 60px;"><span class="sr-only">Remove</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="calc-rows"></tbody>
+                    </table>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-accent px-3" id="calc-add-row">
+                        <i class="fas fa-plus me-2"></i>Add Appliance
+                    </button>
+                    <button type="button" class="btn btn-outline-primary px-3" id="calc-reset">
+                        <i class="fas fa-redo me-2"></i>Start Again
+                    </button>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="row g-3">
+                        <div class="col-6 col-md-3">
+                            <div class="calc-result">
+                                <div class="calc-result-label">Connected Load</div>
+                                <div class="calc-result-value"><span id="res-total-watts">0</span> <em>W</em></div>
+                                <div class="calc-result-sub">Power drawn by all equipment</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="calc-result">
+                                <div class="calc-result-label">Connected Load</div>
+                                <div class="calc-result-value"><span id="res-total-kw">0</span> <em>kW</em></div>
+                                <div class="calc-result-sub">Same load in kilowatts</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="calc-result">
+                                <div class="calc-result-label">Daily Consumption</div>
+                                <div class="calc-result-value"><span id="res-daily-kwh">0</span> <em>kWh</em></div>
+                                <div class="calc-result-sub">Energy used in 24 hours</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="calc-result">
+                                <div class="calc-result-label">Monthly Consumption</div>
+                                <div class="calc-result-value"><span id="res-monthly-kwh">0</span> <em>kWh</em></div>
+                                <div class="calc-result-sub">Estimated 30.4-day average</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="calc-result is-primary">
+                                <div class="calc-result-label">Estimated System Size</div>
+                                <div class="calc-result-value"><span id="res-system-kw">0</span> <em>kWp</em></div>
+                                <div class="calc-result-sub">Solar capacity required</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="calc-result is-primary">
+                                <div class="calc-result-label">Panels Needed</div>
+                                <div class="calc-result-value"><span id="res-panel-count">0</span></div>
+                                <div class="calc-result-sub"><span id="res-panel-watts">550 W</span> modules</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="calc-result">
+                                <div class="calc-result-label">Annual Estimate</div>
+                                <div class="calc-result-value"><span id="res-annual-kwh">0</span> <em>kWh</em></div>
+                                <div class="calc-result-sub">Based on current usage</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="calc-result">
+                                <div class="calc-result-label">Recommended Supply</div>
+                                <div class="calc-result-value" id="res-phase">Single-phase</div>
+                                <div class="calc-result-sub">Based on connected load</div>
+                            </div>
+                        </div>
+                        <div class="col-12" id="res-battery-block" style="display: none;">
+                            <div class="calc-result is-accent">
+                                <div class="row g-3 align-items-center">
+                                    <div class="col-md-7">
+                                        <div class="calc-result-label">Suggested Battery Storage</div>
+                                        <div class="calc-result-value">
+                                            <span id="res-battery-kwh">0</span> <em>kWh</em>
+                                            <span class="fs-6 fw-bold">/</span>
+                                            <span id="res-battery-kw">0</span> <em>kW</em>
+                                        </div>
+                                        <div class="calc-result-sub" id="res-battery-detail">For about 4 hours of backup</div>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <a href="/calculators/battery-calculator.html" class="btn btn-primary px-3">
+                                            Refine In Battery Calculator<i class="fas fa-arrow-right ms-2"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="bg-light p-4 h-100">
+                        <h4 class="mb-3">How To Read These Numbers</h4>
+                        <table class="table calc-breakdown bg-transparent mb-3">
+                            <tbody>
+                                <tr><td>Connected load</td><td>Running power, in watts</td></tr>
+                                <tr><td>Daily / monthly use</td><td>Energy consumed, in kWh</td></tr>
+                                <tr><td>System size</td><td>Generation capacity, in kWp</td></tr>
+                                <tr><td>Panels needed</td><td>Modules at the rating you chose</td></tr>
+                                <tr><td>Battery storage</td><td>Capacity for your backup window</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="text-muted-2 mb-0 small">Connected load tells you whether your supply is likely
+                            single-phase or three-phase. Consumption tells you how much energy solar has to
+                            replace. Solar sizing follows consumption, not connected load.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="calc-placeholder" class="calc-note mt-4">
+                Add an appliance above to see your estimate. Results update instantly as you change any rating,
+                quantity or usage hour.
+            </div>
+
+            <div class="calc-note mt-4">
+                <strong class="text-primary">Disclaimer:</strong> these results are automated estimates for
+                guidance, not a final engineering design. They depend on the ratings and usage hours you enter
+                and on the assumptions you select above. Final sizing, protection, cable selection and battery
+                specification must be confirmed by a qualified engineer after a proper site assessment.
+            </div>
+        </div>
+    </div>
+    <!-- Calculator End -->
+
+    <!-- Lead Capture Start -->
+    <div class="container-fluid bg-light overflow-hidden my-5 px-lg-0" id="calc-cta">
+        <div class="container py-5">
+            <div class="row g-5 align-items-start">
+                <div class="col-lg-5">
+<h2 class="mt-3 mb-3">Want a second opinion on your numbers?</h2>
+                    <p class="text-muted-2 mb-4">A calculator is a good starting point, but it cannot see your
+                        roof, your shading, your structure or your electricity tariff. Send us your summary and we
+                        can help turn it into a proper design or review.</p>
+                    <ul class="check-list mb-4">
+                        <li>Your full appliance list with calculated results attached</li>
+                        <li>Advice on system architecture: on-grid, hybrid or off-grid</li>
+                        <li>Assumptions and outputs you can share with your installer</li>
+                        <li>No obligation &mdash; you decide after seeing the numbers</li>
+                    </ul>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20used%20your%20load%20calculator%20and%20would%20like%20help%20with%20a%20solar%20design." target="_blank" rel="noopener" class="btn btn-whatsapp px-3">
+                            <i class="fab fa-whatsapp me-3"></i>WhatsApp PVDesk
+                        </a>
+                        <a href="mailto:hello@pvdesk.website?subject=Solar%20Design%20Enquiry" class="btn btn-primary px-3">
+                            <i class="fas fa-envelope me-3"></i>Email PVDesk
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="calc-panel p-4 p-lg-5">
+                        <h3 class="mb-2">Send Your Summary</h3>
+                        <p class="text-muted-2">Fill in your details and we will prepare your full summary so you
+                            can send it to PVDesk in one click.</p>
+
+                        <div id="calc-load-options" style="display: none;">
+                            <h5 class="mt-4 mb-2">Your Calculated Summary</h5>
+                            <pre id="calc-summary" class="bg-light border-line p-3 small mb-2" style="white-space: pre-wrap;"></pre>
+                            <div class="d-flex flex-wrap gap-2 mb-4">
+                                <a href="#" id="calc-whatsapp" class="btn btn-whatsapp px-3" target="_blank" rel="noopener">
+                                    <i class="fab fa-whatsapp me-2"></i>Send Summary On WhatsApp
+                                </a>
+                                <a href="#" id="calc-email" class="btn btn-primary px-3">
+                                    <i class="fas fa-envelope me-2"></i>Email Summary
+                                </a>
+                                <button type="button" class="btn btn-outline-primary px-3" id="calc-copy">
+                                    <i class="fas fa-copy me-2"></i>Copy Summary
+                                </button>
+                            </div>
+                        </div>
+
+                        <form id="calc-lead-form" novalidate>
+                            <div class="row g-3">
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label" for="lead-name">Your Name <span class="required-mark">*</span></label>
+                                    <input type="text" class="form-control" id="lead-name" placeholder="Full name">
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label" for="lead-phone">Mobile Number <span class="required-mark">*</span></label>
+                                    <input type="tel" class="form-control" id="lead-phone" placeholder="Include country code">
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label" for="lead-city">City / Country</label>
+                                    <input type="text" class="form-control" id="lead-city" placeholder="e.g. Lahore, Pakistan">
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label" for="lead-solution">What Do You Need?</label>
+                                    <select class="form-select" id="lead-solution">
+                                        <option>Home rooftop solar</option>
+                                        <option>Commercial / industrial solar</option>
+                                        <option>Battery / backup sizing</option>
+                                        <option>Design review or consultation</option>
+                                        <option>Not sure yet</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label" for="lead-notes">Anything Else We Should Know?</label>
+                                    <textarea class="form-control" id="lead-notes" rows="3" placeholder="Roof type, monthly bill, backup needs, or a question for the team."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button class="btn btn-accent py-3 px-4" type="submit">
+                                        Prepare My Summary<i class="fas fa-arrow-right ms-3"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div id="calc-lead-result" class="alert alert-light border-line mt-4 d-none" role="alert">
+                            <strong>Thank you &mdash; your summary is ready.</strong> Send it to PVDesk using the
+                            buttons above, or message us on WhatsApp at <a href="tel:+923171084016">0317 1084016</a>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Lead Capture End -->
+
+    <!-- Explainer Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+<h2 class="mt-3 mb-3">What is happening behind the results</h2>
+                    <p class="text-muted-2">The calculator follows three straightforward steps that any solar
+                        designer would repeat on paper.</p>
+
+                    <h3 class="h4 mt-4">1. Energy per appliance</h3>
+                    <p class="text-muted-2">For each appliance, daily energy is its rated power multiplied by
+                        quantity and hours of use, divided by 1000 to convert watt-hours into kilowatt-hours:</p>
+                    <div class="formula-box">E<sub>day</sub> = &Sigma; (W &times; qty &times; hours) &divide; 1000</div>
+
+                    <h3 class="h4">2. Array size from daily energy</h3>
+                    <p class="text-muted-2">The array has to replace the daily energy you use. Dividing by peak
+                        sun hours and a performance ratio (which bundles temperature, soiling, wiring and
+                        inverter losses) gives the required capacity. The tool uses a performance ratio of 0.80.</p>
+                    <div class="formula-box">P<sub>array</sub> (kWp) = E<sub>day</sub> &divide; (PSH &times; 0.80)</div>
+                    <p class="text-muted-2">Panel count is then the array capacity in watts divided by the module
+                        rating, rounded up to a whole panel.</p>
+
+                    <h3 class="h4">3. Optional battery storage</h3>
+                    <p class="text-muted-2">When you switch on the battery option, the tool estimates nominal
+                        battery capacity from daily energy, days of autonomy and a 90% depth of discharge, plus a
+                        power rating for the backup window using a 1.25 oversizing factor. For a proper battery
+                        design &mdash; including efficiency, C-rate and battery count &mdash; use the dedicated
+                        <a href="/calculators/battery-calculator.html">Battery Bank Sizing Calculator</a>.</p>
+
+                    <div class="callout callout-tip">
+                        <strong class="callout-title">Tip: use real bill data</strong>
+                        <p>If you have a recent electricity bill, divide the monthly kWh by 30.4 and adjust the
+                            appliance hours until the calculator's monthly consumption matches your bill. The
+                            resulting system size will be far more realistic than a guess.</p>
+                    </div>
+
+                    <h3 class="h4">Related tools and guides</h3>
+                    <ul class="check-list">
+                        <li><a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a> &mdash; turn your daily kWh into array kWp and panel count.</li>
+                        <li><a href="/calculators/battery-calculator.html">Battery Bank Sizing Calculator</a> &mdash; size storage properly with DoD and efficiency.</li>
+                        <li><a href="/guides/solar-design-basics.html">How to design a grid-tied PV system</a> &mdash; the full step-by-step method.</li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <div class="sidebar-box">
+                        <h4>Other Free Tools</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="/calculators/battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="/calculators/">All Calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Recommended Reading</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/guides/solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="/guides/solar-string-sizing-guide.html">Solar String Sizing</a></li>
+                            <li><a href="/guides/solar-cable-sizing-guide.html">Solar Cable Sizing</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Explainer End -->
+
+    <!-- FAQ Start -->
+    <div class="container-xxl pb-5">
+        <div class="container">
+<h2 class="mt-3 mb-4">Solar load calculator questions</h2>
+            <div class="row">
+                <div class="col-lg-10">
+                    <div class="accordion" id="calcFaq">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#c1">
+                                    What is the difference between connected load and energy consumption?
+                                </button>
+                            </h2>
+                            <div id="c1" class="accordion-collapse collapse show" data-bs-parent="#calcFaq">
+                                <div class="accordion-body">
+                                    Connected load is the total power drawn if everything runs at once, measured in
+                                    watts or kilowatts. Energy consumption is how much electricity is actually used
+                                    over time, measured in kilowatt-hours. Solar array size follows energy
+                                    consumption; connected load informs supply phase and cable or inverter ratings.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c2">
+                                    How do I find my daily energy consumption if I only have a monthly bill?
+                                </button>
+                            </h2>
+                            <div id="c2" class="accordion-collapse collapse" data-bs-parent="#calcFaq">
+                                <div class="accordion-body">
+                                    Take the monthly kWh figure from your bill and divide by 30.4 to get an average
+                                    daily value. If the bill is in local currency only, use the tariff and any
+                                    fixed charges to estimate the billed units, or read your meter over a few days.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c3">
+                                    Why is my recommended solar system different from my connected load?
+                                </button>
+                            </h2>
+                            <div id="c3" class="accordion-collapse collapse" data-bs-parent="#calcFaq">
+                                <div class="accordion-body">
+                                    A solar array does not need to match connected load; it needs to match daily
+                                    energy consumption divided by peak sun hours and system losses. A home can have
+                                    8 kW of connected load but only need a 3 kW array if usage is spread across the day.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c4">
+                                    How much battery backup should I include?
+                                </button>
+                            </h2>
+                            <div id="c4" class="accordion-collapse collapse" data-bs-parent="#calcFaq">
+                                <div class="accordion-body">
+                                    Decide which loads must stay running during an outage and for how many hours.
+                                    The calculator's battery estimate covers your daily energy for a chosen autonomy
+                                    window; for a smaller essential-load backup, enter only the backup appliances
+                                    in a second calculation.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- FAQ End -->
+
+
+    </main>
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="container footer-main">
+            <div class="footer-top">
+                <div class="footer-brand-block">
+                    <a href="/" class="footer-brand" aria-label="PVDesk home">
+                        <img src="/img/logo-mark.svg" alt="" width="44" height="44">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="footer-statement">Solar design, structures and calculators.</p>
+                    <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
+                        installers, students and EPC teams, worldwide.</p>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></li>
+                    </ul>
+                </div>
+                <nav class="footer-index" aria-label="PVDesk site index">
+                    <p class="footer-index-title">Explore PVDesk</p>
+                    <div class="footer-all-links">
+                        <a href="/services/">Solar services hub</a>
+                        <a href="/services/solar-panel-cleaning.html">Solar panel cleaning</a>
+                        <a href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                        <a href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                        <a href="/services/solar-fault-diagnosis.html">Solar fault diagnosis</a>
+                        <a href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                        <a href="/services/solar-design-review.html">Solar design review</a>
+                        <a href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        <a href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                        <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                        <a href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                        <a href="/calculators/">All calculators</a>
+                        <a href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                        <a href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                        <a href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                        <a href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                        <a href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                        <a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        <a href="/guides/battery-bank-sizing-guide.html">Battery Bank Sizing Guide</a>
+                        <a href="/guides/solar-site-survey-checklist.html">Site Survey Checklist</a>
+                        <a href="/guides/">All design guides</a>
+                        <a href="/blogs/">PVDesk Blog</a>
+                        <a href="/glossary/">Solar Glossary</a>
+                        <a href="/feed.xml">Blog RSS feed</a>
+                        <a href="/about/">About PVDesk</a>
+                        <a href="/contact/">Contact</a>
+                        <a href="/privacy-policy/">Privacy Policy</a>
+                        <a href="/terms/">Terms of Use</a>
+                        <a href="/disclaimer/">Engineering Disclaimer</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
+                    <p class="mb-0 footer-note">Independent solar engineering resource / English / Worldwide</p>
+                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <nav class="mobile-action-bar" aria-label="Quick actions">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a class="mob-action mob-action-active" href="/calculators/"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="/guides/"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+    </nav>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/enquiry-form.js"></script>
+    <script src="/js/calculator.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AC Cable Sizing Between Inverter and Consumer Unit | PVDesk</title>
+    <meta name="description" content="How to size AC cable from a solar inverter to the consumer unit: output current, derating, voltage drop limits, protection and a 5 kW worked example.">
+    <meta name="keywords" content="inverter ac cable sizing, solar ac cable size, voltage drop solar inverter, ac cable derating, 5kw inverter cable, solar consumer unit">
+    <meta name="author" content="PVDesk Engineering">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#061A33">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://pvdesk.website/blogs/solar-ac-cable-sizing-inverter.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="AC Cable Sizing Between Inverter and Consumer Unit | PVDesk">
+    <meta property="og:description" content="How to size AC cable from a solar inverter to the consumer unit: output current, derating, voltage drop limits, protection and a 5 kW worked example.">
+    <meta property="og:url" content="https://pvdesk.website/blogs/solar-ac-cable-sizing-inverter.html">
+    <meta property="og:image" content="https://pvdesk.website/img/og/cables.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PVDesk blog, Cables &amp; Protection: AC Cable Sizing Between Inverter and Consumer Unit">
+    <meta property="og:locale" content="en_US">
+    <meta property="article:published_time" content="2026-12-16">
+    <meta property="article:modified_time" content="2026-12-16">
+    <meta property="article:section" content="Cables &amp; Protection">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AC Cable Sizing Between Inverter and Consumer Unit | PVDesk">
+    <meta name="twitter:description" content="How to size AC cable from a solar inverter to the consumer unit: output current, derating, voltage drop limits, protection and a 5 kW worked example.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/og/cables.png">
+    <meta name="twitter:image:alt" content="PVDesk blog, Cables &amp; Protection: AC Cable Sizing Between Inverter and Consumer Unit">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/img/logo-192.png">
+
+    <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="https://pvdesk.website/feed.xml">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "alternateName": "PVDesk Solar Engineering",
+          "url": "https://pvdesk.website/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pvdesk.website/img/logo-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Independent solar engineering desk publishing practical PV design guides, mounting structure explainers and free browser-based calculators.",
+          "slogan": "Solar design, structures and calculators",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "email": "hello@pvdesk.website",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          },
+          "areaServed": "Worldwide",
+          "knowsAbout": [
+            "Solar photovoltaic system design",
+            "PV array sizing",
+            "Solar mounting structures",
+            "Wind loading on solar arrays",
+            "Solar battery bank sizing",
+            "Solar cable sizing and protection",
+            "Solar panel cleaning and maintenance",
+            "Solar inverter cooling maintenance",
+            "MC4 connector replacement and DC fault diagnosis"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": {
+            "@id": "https://pvdesk.website/#organization"
+          },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": "https://pvdesk.website/blogs/solar-ac-cable-sizing-inverter.html#article",
+      "headline": "AC Cable Sizing Between Inverter and Consumer Unit",
+      "description": "How to size AC cable from a solar inverter to the consumer unit: output current, derating, voltage drop limits, protection and a 5 kW worked example.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "Cables & Protection",
+      "keywords": "inverter ac cable sizing, solar ac cable size, voltage drop solar inverter, ac cable derating, 5kw inverter cable, solar consumer unit",
+      "wordCount": 1278,
+      "timeRequired": "PT7M",
+      "author": {
+        "@type": "Organization",
+        "name": "PVDesk Engineering",
+        "url": "https://pvdesk.website/about/#editorial-standards"
+      },
+      "publisher": {
+        "@id": "https://pvdesk.website/#organization"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://pvdesk.website/blogs/#blog",
+        "name": "PVDesk Blog",
+        "url": "https://pvdesk.website/blogs/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pvdesk.website/blogs/solar-ac-cable-sizing-inverter.html"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://pvdesk.website/img/og/cables.png",
+        "width": 1200,
+        "height": 630
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pvdesk.website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://pvdesk.website/blogs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AC Cable Sizing Between Inverter and Consumer Unit",
+          "item": "https://pvdesk.website/blogs/solar-ac-cable-sizing-inverter.html"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I use a 4 mm² cable for a 5 kW inverter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It will usually carry the current, but on a 25 m run it drops about 2.7%, which may cause overvoltage trips at the inverter. Use 6 mm² unless the run is short and the local grid voltage is comfortably low."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the AC cable size change if the inverter is three-phase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The current per phase is lower for the same power, so a smaller conductor may meet the current requirement, but voltage drop, neutral loading and the protective device still need checking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should the AC cable be in conduit outdoors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use UV-rated cable or conduit with drainage and UV resistance. Conduit that fills with water accelerates insulation ageing, and hot conduit in direct sun needs an ambient derating."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the inverter share an existing final circuit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if that circuit's cable, protective device and load budget can accept the inverter's output, and the local rules allow it. A dedicated circuit from the consumer unit is simpler to protect, isolate and label."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="/" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="/img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="/calculators/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="/calculators/pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/calculators/">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/guides/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Guides</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/guides/">All design guides</a>
+                            <a class="dropdown-item" href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                            <a class="dropdown-item" href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                            <a class="dropdown-item" href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                            <a class="dropdown-item" href="/glossary/">Solar Glossary</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/services/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/services/">All services</a>
+                            <a class="dropdown-item" href="/services/solar-design-review.html">Solar design review</a>
+                            <a class="dropdown-item" href="/services/solar-panel-cleaning.html">Panel cleaning &amp; washing</a>
+                            <a class="dropdown-item" href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                            <a class="dropdown-item" href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                            <a class="dropdown-item" href="/services/solar-fault-diagnosis.html">Fault diagnosis &amp; clearing</a>
+                            <a class="dropdown-item" href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                            <a class="dropdown-item" href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="/blogs/" class="nav-link active">Blog</a></li>
+                    <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="/contact/#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Quote<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                <div class="navbar-extra">
+                    <p class="navbar-extra-title">Talk to PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="/services/">
+                        <i class="fas fa-tools"></i><span>Services &amp; maintenance</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <main id="main-content" tabindex="-1">
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="/img/header-electrical.svg" class="page-header-bg" alt="" width="800" height="520">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/blogs/" class="text-white-50">Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Cables &amp; Protection</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">AC Cable Sizing Between Inverter and Consumer Unit</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i><a href="/blogs/?category=cables" class="text-white-50">Cables &amp; Protection</a></span>
+                    <span><i class="fas fa-clock"></i>7 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published 16 Dec 2026</span>
+                    <span><i class="fas fa-check-circle"></i>Reviewed by <a href="/about/#editorial-standards" class="text-white-50">PVDesk Engineering</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">Size the AC cable from the inverter's <strong>maximum continuous AC output current</strong>, not the array's kWp, then apply ambient and grouping derating and keep voltage drop within about <strong>2% to 3%</strong>. A 5 kW single-phase inverter at 230 V draws roughly <strong>21.7 A</strong>, so a 6 mm² cable on a 32 A device is a common result for a run of 20 m to 30 m.</p>
+                    </div>
+
+                    <nav class="toc" aria-label="Table of contents">
+                        <p class="toc-title">In this article</p>
+                        <ol><li><a href="#start-with-the-inverter-s-ac-current">Start with the inverter&#x27;s AC current</a></li><li><a href="#current-carrying-capacity-and-derating">Current-carrying capacity and derating</a></li><li><a href="#voltage-drop-sets-the-size-more-often-than-current">Voltage drop sets the size more often than current</a></li><li><a href="#worked-example-5-kw-single-phase-inverter-25-m-run">Worked example: 5 kW single-phase inverter, 25 m run</a></li><li><a href="#protection-isolation-and-the-three-phase-case">Protection, isolation and the three-phase case</a></li><li><a href="#bottom-line">Bottom line</a></li></ol>
+                    </nav>
+                    <article class="article-body">
+                        <figure>
+                            <img src="/img/img-600x400-4.jpg" alt="Single-phase inverter AC output cable terminated in a consumer unit" loading="lazy" decoding="async" width="1200" height="800">
+                            <figcaption>The AC cable carries the inverter&#x27;s full output for years, often through a hot roof space. Derating and voltage drop both decide its size.</figcaption>
+                        </figure>
+
+<h2 id="start-with-the-inverter-s-ac-current">Start with the inverter's AC current</h2>
+<p>The inverter datasheet gives a maximum continuous AC output current, and that is the number to design around. It is usually slightly above the simple power divided by voltage, because the inverter can run at its rated output plus a small tolerance, and because the grid voltage may sit below nominal.</p>
+<p>For a single-phase inverter:</p>
+<div class="formula-box">I = P / U<br>A 5 kW inverter at 230 V: I = 5000 / 230 = 21.7 A</div>
+<p>For a three-phase inverter the same calculation divides by the line-to-line voltage and by √3. A 10 kW unit at 400 V gives 10,000 / (1.732 × 400) = 14.4 A per phase, assuming balanced output. Unbalanced single-phase loads downstream do not change the inverter's output current, but they do change the current in the final circuits.</p>
+<p>Use the datasheet's maximum output current where it is higher than the calculated value. A 5 kW model may declare 22 A or 23 A maximum, and that is the figure the cable and protective device must carry. Never size this cable from the DC array rating: a 6 kWp array on a 5 kW inverter still only exports 5 kW.</p>
+<h2 id="current-carrying-capacity-and-derating">Current-carrying capacity and derating</h2>
+<p>A tabulated current rating assumes a reference ambient, a particular installation method and a single circuit. Real installations break all three assumptions. The cable's effective capacity is:</p>
+<div class="formula-box">Iz = It × Ca × Cg × Ci<br>It = tabulated capacity, Ca = ambient correction, Cg = grouping correction, Ci = thermal insulation correction</div>
+<p>The table below gives indicative ambient factors for thermoplastic (70 °C) insulation. Values differ between wiring standards, so use the table published in the code that applies to your project.</p>
+<table><thead><tr><th>Ambient temperature</th><th>Correction factor (PVC, indicative)</th><th>Comment</th></tr></thead><tbody><tr><td>25 °C</td><td>1.03</td><td>Rarely applicable in a roof void</td></tr><tr><td>30 °C</td><td>1.00</td><td>Reference ambient for many tables</td></tr><tr><td>35 °C</td><td>0.94</td><td>Warm plant room</td></tr><tr><td>40 °C</td><td>0.87</td><td>Typical summer roof space</td></tr><tr><td>45 °C</td><td>0.79</td><td>Poorly ventilated loft</td></tr><tr><td>50 °C</td><td>0.71</td><td>Cable in direct sun or hot ceiling</td></tr></tbody></table>
+<p>Grouping matters when the inverter cable shares a conduit or tray with other circuits. Three loaded circuits bunched together commonly attract a factor near 0.80, and cables buried in thermal insulation can be derated far more severely. If the cable runs through a hot loft and then inside an insulated wall, apply both corrections to the same cable, not just the worst one.</p>
+<h2 id="voltage-drop-sets-the-size-more-often-than-current">Voltage drop sets the size more often than current</h2>
+<p>A cable that is safe can still waste energy and push the inverter offline. Grid-tied inverters monitor grid voltage and trip on overvoltage, so a cable with heavy drop raises the voltage at the inverter terminals on sunny afternoons. Many installers target 1% to 2% on the AC run and accept up to 3% only on long supplies.</p>
+<div class="formula-box">Single phase: ΔV = 2 × I × L × ρ / A<br>Three phase: ΔV = √3 × I × L × ρ / A<br>ρ for copper at operating temperature is about 0.0225 Ω·mm²/m</div>
+<p>For a 230 V single-phase circuit at 21.7 A, using ρ = 0.0225 Ω·mm²/m:</p>
+<table><thead><tr><th>Cable</th><th>mV/A/m</th><th>15 m run</th><th>25 m run</th><th>40 m run</th></tr></thead><tbody><tr><td>4 mm²</td><td>11.3</td><td>3.66 V (1.6%)</td><td>6.10 V (2.7%)</td><td>9.77 V (4.2%)</td></tr><tr><td>6 mm²</td><td>7.5</td><td>2.44 V (1.1%)</td><td>4.07 V (1.8%)</td><td>6.51 V (2.8%)</td></tr><tr><td>10 mm²</td><td>4.5</td><td>1.47 V (0.6%)</td><td>2.44 V (1.1%)</td><td>3.91 V (1.7%)</td></tr></tbody></table>
+<p>The table shows why 4 mm² often fails a 2% target beyond about 20 m, even though it can carry the current comfortably. The cost difference between 4 mm² and 6 mm² is small compared with the callout for nuisance overvoltage trips.</p>
+<h2 id="worked-example-5-kw-single-phase-inverter-25-m-run">Worked example: 5 kW single-phase inverter, 25 m run</h2>
+<p>Take a 5 kW inverter with a declared maximum output of 22 A at 230 V, mounted in a garage, with a 25 m cable route to the consumer unit. The cable runs in conduit on a wall for part of the route, passes through a loft at 40 °C, and shares the conduit with two other circuits.</p>
+<ol><li><strong>Design current.</strong> 22 A, from the datasheet.</li><li><strong>Continuous factor.</strong> Where the local code treats inverter output as a continuous load, apply 1.25: 22 × 1.25 = 27.5 A. In many IEC-based codes the declared maximum current is used directly with the device rating; check which applies.</li><li><strong>Derating.</strong> Assume a 40 °C ambient factor of 0.87 and a grouping factor of 0.80: combined 0.70.</li><li><strong>Required tabulated capacity.</strong> 27.5 / 0.70 = 39.3 A. A 6 mm² two-core PVC cable clipped direct is typically tabulated around 46 A, giving 46 × 0.70 = 32.2 A after derating, which covers the 27.5 A design current.</li><li><strong>Voltage drop.</strong> 6 mm² over 25 m gives 4.07 V, or 1.8% of 230 V, inside a 2% target.</li><li><strong>Protective device.</strong> A 32 A MCB or RCBO, rated above the inverter maximum current and below the derated cable capacity.</li><li><strong>Result.</strong> 6 mm² cable, 32 A device, 25 m run. A 4 mm² cable would carry the current but fail the voltage drop target at 2.7%.</li></ol>
+<p>If the same inverter sat 45 m from the consumer unit, the 6 mm² drop rises to about 7.3 V (3.2%) and 10 mm² becomes the better choice. Long runs are common when the inverter is placed near the array rather than near the meter.</p>
+<h2 id="protection-isolation-and-the-three-phase-case">Protection, isolation and the three-phase case</h2>
+<p>The AC protective device protects the cable, not the inverter, and must be selected so that the cable's derated capacity is at least the device rating. The inverter also needs a lockable AC isolator within sight or at the equipment, so a service engineer can work safely. Many manufacturers specify the type of residual current device for the AC circuit; that choice is covered in the <a href="/blogs/solar-rcd-rcbo-selection.html">RCD and RCBO selection guide</a>.</p>
+<p>For three-phase inverters, size each phase conductor for the per-phase current and check neutral current where single-phase loads are supplied through the same cable. A four-core cable with a shared neutral is normal for a three-phase inverter, but the neutral must be sized for the largest unbalanced load, not merely copied from the phase size. Protective earth continuity is mandatory and must be verified at commissioning.</p>
+<div class="callout callout-warning"><strong class="callout-title">Do not rely on the inverter's internal protection</strong><p>An inverter's own overcurrent limit is not a substitute for a correctly rated cable and protective device. If the AC cable is undersized, the inverter can operate normally while the cable overheats in a loft that nobody inspects.</p></div>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="can-i-use-a-4-mm2-cable-for-a-5-kw-inverter">Can I use a 4 mm² cable for a 5 kW inverter?</h3>
+<p>It will usually carry the current, but on a 25 m run it drops about 2.7%, which may cause overvoltage trips at the inverter. Use 6 mm² unless the run is short and the local grid voltage is comfortably low.</p>
+<h3 id="does-the-ac-cable-size-change-if-the-inverter-is-three-phase">Does the AC cable size change if the inverter is three-phase?</h3>
+<p>Yes. The current per phase is lower for the same power, so a smaller conductor may meet the current requirement, but voltage drop, neutral loading and the protective device still need checking.</p>
+<h3 id="should-the-ac-cable-be-in-conduit-outdoors">Should the AC cable be in conduit outdoors?</h3>
+<p>Use UV-rated cable or conduit with drainage and UV resistance. Conduit that fills with water accelerates insulation ageing, and hot conduit in direct sun needs an ambient derating.</p>
+<h3 id="can-the-inverter-share-an-existing-final-circuit">Can the inverter share an existing final circuit?</h3>
+<p>Only if that circuit's cable, protective device and load budget can accept the inverter's output, and the local rules allow it. A dedicated circuit from the consumer unit is simpler to protect, isolate and label.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p>Take the inverter's maximum AC current, apply the ambient and grouping factors that match the real route, then check voltage drop over the actual distance. For a 5 kW single-phase unit at 230 V, 6 mm² on a 32 A device covers most domestic runs; longer or hotter routes push you to 10 mm². Confirm the result against the <a href="/guides/solar-cable-sizing-guide.html">AC and DC cable sizing principles</a> and the device type your inverter manual requires.</p>
+                    </article>
+
+                    <div class="blog-author-box">
+                        <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                        <div>
+                            <p class="blog-author-name mb-1">PVDesk Engineering</p>
+                            <p class="mb-0">Practical solar design, mounting structure and battery engineering notes,
+                                checked against the formulas and assumptions in our <a href="/about/#editorial-standards">editorial standards</a>.
+                                Spotted an error or have a question? <a href="/contact/">Get in touch</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="blog-related mt-5">
+                        <h2 class="mb-4">Related articles</h2>
+                        <div class="row g-4">
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-dc-cable-voltage-drop.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-5.jpg" alt="Solar DC cables running from a rooftop array to a string combiner box" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-dc-cable-voltage-drop.html">DC Cable Voltage Drop in Solar Systems: Calculation and Limits</a></h3>
+                                    <p>Calculate DC voltage drop in solar cables with the two-wire formula, a worked 10 A example, copper resistance table and practical 1–2% design limits.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Cables &amp; Protection / 7 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-dc-cable-voltage-drop.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-string-fusing-guide.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-6.jpg" alt="String combiner box with DIN-rail mounted fuses and surge protection on a commercial rooftop" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-string-fusing-guide.html">Solar String Fuses: Sizing, Placement and Fault Protection</a></h3>
+                                    <p>When parallel PV strings need fuses, how to size them against module Isc and maximum series fuse rating, and how to place and inspect string protection.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Cables &amp; Protection / 7 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-string-fusing-guide.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-surge-protection-guide.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-1.jpg" alt="DIN-rail surge protective devices and earthing bar inside a PV combiner and distribution enclosure" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-surge-protection-guide.html">Surge Protection for Solar PV: DC SPD, AC SPD and Earthing</a></h3>
+                                    <p>How to choose and place DC and AC surge protective devices for a solar PV system, including Type 1 and Type 2 SPDs, voltage protection levels and bonding.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Cables &amp; Protection / 8 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-surge-protection-guide.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        </div>
+                    </div>
+
+                    <nav class="blog-pager" aria-label="More articles">
+                        <a class="blog-pager-link" href="/blogs/solar-mc4-connector-safety.html"><span><i class="fas fa-arrow-left me-2"></i>Previous</span>MC4 Connectors: Matching, Crimping and Common Failures</a>
+                        <a class="blog-pager-link text-md-end" href="/blogs/solar-rcd-rcbo-selection.html"><span>Next<i class="fas fa-arrow-right ms-2"></i></span>RCD and RCBO Selection for Solar Inverters and Circuits</a>
+                    </nav>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="blog-sidebar">
+                    <div class="sidebar-box">
+                        <h4>Free Solar Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/calculators/load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="/calculators/battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="/calculators/">All calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>More in Cables &amp; Protection</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/blogs/solar-dc-cable-voltage-drop.html">DC Cable Voltage Drop in Solar Systems: Calculation and Limits</a></li>
+                            <li><a href="/blogs/solar-string-fusing-guide.html">Solar String Fuses: Sizing, Placement and Fault Protection</a></li>
+                            <li><a href="/blogs/solar-surge-protection-guide.html">Surge Protection for Solar PV: DC SPD, AC SPD and Earthing</a></li>
+                            <li><a href="/blogs/solar-earthing-bonding-guide.html">Earthing and Bonding of Solar Mounting Structures</a></li>
+                            <li><a href="/blogs/solar-mc4-connector-safety.html">MC4 Connectors: Matching, Crimping and Common Failures</a></li>
+                            <li><a href="/blogs/solar-rcd-rcbo-selection.html">RCD and RCBO Selection for Solar Inverters and Circuits</a></li>
+                        </ul>
+                        <a class="guide-more d-inline-block mt-3" href="/blogs/?category=cables">View all Cables &amp; Protection<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Core Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/guides/solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="/guides/solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="/guides/solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
+                            <li><a href="/guides/solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
+                            <li><a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                            <li><a href="/glossary/">Solar Glossary: 50 terms</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Need a design review?</h4>
+                        <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
+                        <a href="/services/work-with-us.html" class="btn btn-accent px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+
+    </main>
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="container footer-main">
+            <div class="footer-top">
+                <div class="footer-brand-block">
+                    <a href="/" class="footer-brand" aria-label="PVDesk home">
+                        <img src="/img/logo-mark.svg" alt="" width="44" height="44">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="footer-statement">Solar design, structures and calculators.</p>
+                    <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
+                        installers, students and EPC teams, worldwide.</p>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></li>
+                    </ul>
+                </div>
+                <nav class="footer-index" aria-label="PVDesk site index">
+                    <p class="footer-index-title">Explore PVDesk</p>
+                    <div class="footer-all-links">
+                        <a href="/services/">Solar services hub</a>
+                        <a href="/services/solar-panel-cleaning.html">Solar panel cleaning</a>
+                        <a href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                        <a href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                        <a href="/services/solar-fault-diagnosis.html">Solar fault diagnosis</a>
+                        <a href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                        <a href="/services/solar-design-review.html">Solar design review</a>
+                        <a href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        <a href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                        <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                        <a href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                        <a href="/calculators/">All calculators</a>
+                        <a href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                        <a href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                        <a href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                        <a href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                        <a href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                        <a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        <a href="/guides/battery-bank-sizing-guide.html">Battery Bank Sizing Guide</a>
+                        <a href="/guides/solar-site-survey-checklist.html">Site Survey Checklist</a>
+                        <a href="/guides/">All design guides</a>
+                        <a href="/blogs/">PVDesk Blog</a>
+                        <a href="/glossary/">Solar Glossary</a>
+                        <a href="/feed.xml">Blog RSS feed</a>
+                        <a href="/about/">About PVDesk</a>
+                        <a href="/contact/">Contact</a>
+                        <a href="/privacy-policy/">Privacy Policy</a>
+                        <a href="/terms/">Terms of Use</a>
+                        <a href="/disclaimer/">Engineering Disclaimer</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
+                    <p class="mb-0 footer-note">Independent solar engineering resource / English / Worldwide</p>
+                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <nav class="mobile-action-bar" aria-label="Quick actions">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="/calculators/"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="/guides/"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+    </nav>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/enquiry-form.js"></script>
+</body>
+
+</html>

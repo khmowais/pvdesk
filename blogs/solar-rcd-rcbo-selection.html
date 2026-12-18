@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RCD and RCBO Selection for Solar Inverters and Circuits | PVDesk</title>
+    <meta name="description" content="Residual current protection for solar inverters: Type A versus Type B, DC residual current, ratings, selectivity, nuisance tripping and RCBO trade-offs.">
+    <meta name="keywords" content="solar rcd, type b rcd solar, rcbo solar inverter, rcd nuisance tripping solar, dc residual current, inverter rcd selection">
+    <meta name="author" content="PVDesk Engineering">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#061A33">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://pvdesk.website/blogs/solar-rcd-rcbo-selection.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="RCD and RCBO Selection for Solar Inverters and Circuits | PVDesk">
+    <meta property="og:description" content="Residual current protection for solar inverters: Type A versus Type B, DC residual current, ratings, selectivity, nuisance tripping and RCBO trade-offs.">
+    <meta property="og:url" content="https://pvdesk.website/blogs/solar-rcd-rcbo-selection.html">
+    <meta property="og:image" content="https://pvdesk.website/img/og/cables.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PVDesk blog, Cables &amp; Protection: RCD and RCBO Selection for Solar Inverters and Circuits">
+    <meta property="og:locale" content="en_US">
+    <meta property="article:published_time" content="2026-12-16">
+    <meta property="article:modified_time" content="2026-12-16">
+    <meta property="article:section" content="Cables &amp; Protection">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RCD and RCBO Selection for Solar Inverters and Circuits | PVDesk">
+    <meta name="twitter:description" content="Residual current protection for solar inverters: Type A versus Type B, DC residual current, ratings, selectivity, nuisance tripping and RCBO trade-offs.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/og/cables.png">
+    <meta name="twitter:image:alt" content="PVDesk blog, Cables &amp; Protection: RCD and RCBO Selection for Solar Inverters and Circuits">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/img/logo-192.png">
+
+    <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="https://pvdesk.website/feed.xml">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "alternateName": "PVDesk Solar Engineering",
+          "url": "https://pvdesk.website/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pvdesk.website/img/logo-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Independent solar engineering desk publishing practical PV design guides, mounting structure explainers and free browser-based calculators.",
+          "slogan": "Solar design, structures and calculators",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "email": "hello@pvdesk.website",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          },
+          "areaServed": "Worldwide",
+          "knowsAbout": [
+            "Solar photovoltaic system design",
+            "PV array sizing",
+            "Solar mounting structures",
+            "Wind loading on solar arrays",
+            "Solar battery bank sizing",
+            "Solar cable sizing and protection",
+            "Solar panel cleaning and maintenance",
+            "Solar inverter cooling maintenance",
+            "MC4 connector replacement and DC fault diagnosis"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": {
+            "@id": "https://pvdesk.website/#organization"
+          },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": "https://pvdesk.website/blogs/solar-rcd-rcbo-selection.html#article",
+      "headline": "RCD and RCBO Selection for Solar Inverters and Circuits",
+      "description": "Residual current protection for solar inverters: Type A versus Type B, DC residual current, ratings, selectivity, nuisance tripping and RCBO trade-offs.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "Cables & Protection",
+      "keywords": "solar rcd, type b rcd solar, rcbo solar inverter, rcd nuisance tripping solar, dc residual current, inverter rcd selection",
+      "wordCount": 1393,
+      "timeRequired": "PT7M",
+      "author": {
+        "@type": "Organization",
+        "name": "PVDesk Engineering",
+        "url": "https://pvdesk.website/about/#editorial-standards"
+      },
+      "publisher": {
+        "@id": "https://pvdesk.website/#organization"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://pvdesk.website/blogs/#blog",
+        "name": "PVDesk Blog",
+        "url": "https://pvdesk.website/blogs/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pvdesk.website/blogs/solar-rcd-rcbo-selection.html"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://pvdesk.website/img/og/cables.png",
+        "width": 1200,
+        "height": 630
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pvdesk.website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://pvdesk.website/blogs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "RCD and RCBO Selection for Solar Inverters and Circuits",
+          "item": "https://pvdesk.website/blogs/solar-rcd-rcbo-selection.html"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do all solar inverters need a Type B RCD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Many modern transformerless inverters include DC residual current detection and are declared suitable for Type A protection. The requirement depends on the specific model, so read the manual and follow the local wiring rules."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my solar RCD trip only in wet weather?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Moisture lowers the insulation resistance of the array and its connectors, increasing leakage current. Water ingress into a junction box, a damaged cable or a failing connector can push leakage above the RCD threshold. Find and repair the fault rather than increasing the rating."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I share one RCD between the inverter and other circuits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can, but a fault on either circuit will trip both. A dedicated RCBO gives clearer fault finding and keeps the PV circuit independent, which is worth the small extra cost."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a Type B RCD replace array insulation monitoring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It protects the AC side against residual current, including smooth DC. Array insulation monitoring and DC fault detection remain the inverter's job, and DC switch-disconnectors are still needed for isolation."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="/" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="/img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="/calculators/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="/calculators/pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/calculators/">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/guides/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Guides</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/guides/">All design guides</a>
+                            <a class="dropdown-item" href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                            <a class="dropdown-item" href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                            <a class="dropdown-item" href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                            <a class="dropdown-item" href="/glossary/">Solar Glossary</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/services/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/services/">All services</a>
+                            <a class="dropdown-item" href="/services/solar-design-review.html">Solar design review</a>
+                            <a class="dropdown-item" href="/services/solar-panel-cleaning.html">Panel cleaning &amp; washing</a>
+                            <a class="dropdown-item" href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                            <a class="dropdown-item" href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                            <a class="dropdown-item" href="/services/solar-fault-diagnosis.html">Fault diagnosis &amp; clearing</a>
+                            <a class="dropdown-item" href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                            <a class="dropdown-item" href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="/blogs/" class="nav-link active">Blog</a></li>
+                    <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="/contact/#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Quote<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                <div class="navbar-extra">
+                    <p class="navbar-extra-title">Talk to PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="/services/">
+                        <i class="fas fa-tools"></i><span>Services &amp; maintenance</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <main id="main-content" tabindex="-1">
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="/img/header-electrical.svg" class="page-header-bg" alt="" width="800" height="520">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/blogs/" class="text-white-50">Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Cables &amp; Protection</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">RCD and RCBO Selection for Solar Inverters and Circuits</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i><a href="/blogs/?category=cables" class="text-white-50">Cables &amp; Protection</a></span>
+                    <span><i class="fas fa-clock"></i>7 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published 16 Dec 2026</span>
+                    <span><i class="fas fa-check-circle"></i>Reviewed by <a href="/about/#editorial-standards" class="text-white-50">PVDesk Engineering</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">Most grid-tied inverters need residual current protection that can cope with <strong>DC residual current</strong>. Use a <strong>Type B RCD</strong> unless the inverter's manual confirms an integrated DC detection unit and permits a <strong>Type A</strong> device. Size the rating above the inverter's protective conductor current, check selectivity, and investigate repeated tripping instead of fitting a larger RCD.</p>
+                    </div>
+
+                    <nav class="toc" aria-label="Table of contents">
+                        <p class="toc-title">In this article</p>
+                        <ol><li><a href="#why-the-inverter-ac-circuit-needs-residual-current-protection">Why the inverter AC circuit needs residual current protection</a></li><li><a href="#type-a-type-b-and-dc-residual-current">Type A, Type B and DC residual current</a></li><li><a href="#ratings-selectivity-and-nuisance-tripping">Ratings, selectivity and nuisance tripping</a></li><li><a href="#rcbo-or-rcd-plus-mcb">RCBO or RCD plus MCB</a></li><li><a href="#testing-labelling-and-handover">Testing, labelling and handover</a></li><li><a href="#bottom-line">Bottom line</a></li></ol>
+                    </nav>
+                    <article class="article-body">
+                        <figure>
+                            <img src="/img/img-600x400-5.jpg" alt="Consumer unit with RCBO protective devices and a labelled solar inverter circuit" loading="lazy" decoding="async" width="1200" height="800">
+                            <figcaption>Residual current protection for a PV circuit has to match the inverter&#x27;s DC fault behaviour, not just the cable size.</figcaption>
+                        </figure>
+
+<h2 id="why-the-inverter-ac-circuit-needs-residual-current-protection">Why the inverter AC circuit needs residual current protection</h2>
+<p>An inverter is a power electronic device connected to both a DC array and the AC supply. Inside it, switching devices, filters and capacitors sit between the DC bus and the AC output. A fault in that section can put current onto the protective conductor, the inverter enclosure or the AC wiring.</p>
+<p>Residual current devices (RCDs) detect the imbalance between line and neutral currents and disconnect when that imbalance exceeds their rating. They protect people against shock and reduce the risk of fire from small earth faults that never trip an overcurrent device. A solar inverter circuit is unusual because the fault current can contain a DC component that an ordinary RCD cannot see.</p>
+<p>The inverter's own DC insulation monitoring and residual current monitoring are the first line of defence on the array side. The AC RCD is the second line, protecting the AC circuit and the people who touch it. Neither replaces correct earthing and bonding, which is why the <a href="/blogs/solar-earthing-bonding-guide.html">earthing guide</a> matters alongside this one.</p>
+<h2 id="type-a-type-b-and-dc-residual-current">Type A, Type B and DC residual current</h2>
+<p>RCDs are classified by the waveform of residual current they can detect. The difference is not cosmetic: a device that cannot see the fault current will not trip.</p>
+<table><thead><tr><th>RCD type</th><th>Detects</th><th>Solar relevance</th></tr></thead><tbody><tr><td>Type AC</td><td>Sinusoidal alternating residual current only</td><td>Not suitable where DC residual current can occur</td></tr><tr><td>Type A</td><td>Alternating and pulsating DC residual current</td><td>Acceptable only when the inverter limits smooth DC residual current, usually via an integrated unit</td></tr><tr><td>Type B</td><td>Alternating, pulsating and smooth DC residual current</td><td>The safe default for transformerless inverters without integrated DC detection</td></tr><tr><td>Type F</td><td>Type A plus mixed-frequency residual current</td><td>Sometimes used for equipment with frequency converters, not a substitute for Type B on PV</td></tr></tbody></table>
+<p>A transformerless inverter can, under an internal fault, produce a smooth DC residual current. That DC component can saturate the magnetic core of a Type AC or Type A RCD, effectively blinding it to a real fault. Type B devices use a different sensing principle and remain functional with smooth DC present.</p>
+<p>Many modern transformerless inverters include a residual current monitoring unit that detects DC and AC residual current and disconnects the inverter before the external RCD is affected. When the manual states that the unit is present and that a Type A RCD is acceptable, follow that instruction. When the manual is silent, or the inverter is an older or transformer-based model, use Type B. Do not guess from the price of the unit.</p>
+<div class="callout callout-warning"><strong class="callout-title">A Type AC RCD is the wrong default for PV</strong><p>If the inverter can inject smooth DC residual current and the upstream device is Type AC, the device may fail to trip on a genuine earth fault. Check the inverter manual and the local wiring rules before accepting an existing Type AC device on a new inverter circuit.</p></div>
+<h2 id="ratings-selectivity-and-nuisance-tripping">Ratings, selectivity and nuisance tripping</h2>
+<p>The RCD rating has two jobs: it must be above the normal protective conductor current, and it must trip before a fault becomes dangerous. Inverter datasheets usually state a maximum protective conductor current, often a few milliamps but sometimes higher for large units. Cable capacitance to earth, especially on long AC runs in damp conditions, adds to that current.</p>
+<div class="formula-box">IΔn ≥ 3 × (inverter PE current + cable leakage)<br>The factor of 3 keeps normal leakage well below the trip threshold and reduces nuisance tripping.</div>
+<p>For a single inverter declared at 3 mA protective conductor current, a 30 mA RCD has enough headroom in dry conditions. In wet weather, or with several inverters on one device, the sum can approach the threshold and cause unexplained trips. Splitting circuits across separate RCDs is usually better than fitting one large device.</p>
+<p>Rating choice also depends on the protective measure:</p>
+<ul><li><strong>30 mA</strong> is used for additional protection of socket outlets and final circuits that people plug into, and for locations where the local rules demand it.</li><li><strong>100 mA or 300 mA</strong> is common for fixed equipment where the aim is fire protection and earth fault disconnection, provided the earth fault loop impedance and disconnection time are met by the overcurrent device as well.</li><li><strong>Selective (time-delayed)</strong> devices are used upstream of downstream RCDs so that a fault trips only the final circuit. A current ratio of about 3:1 and a deliberate time delay are typical.</li></ul>
+<p>If an RCD trips repeatedly, do not simply fit a larger one. Measure the protective conductor current with a suitable clamp meter, check the array's insulation resistance, look for water in connectors and junction boxes, and confirm the inverter's leakage declaration. A rising leakage current is often an early warning of DC insulation failure, which is exactly the fault the protection exists to catch.</p>
+<h2 id="rcbo-or-rcd-plus-mcb">RCBO or RCD plus MCB</h2>
+<p>Both arrangements can be compliant. The choice is about space, discrimination and maintenance.</p>
+<table><thead><tr><th>Arrangement</th><th>Advantages</th><th>Trade-offs</th></tr></thead><tbody><tr><td>RCBO (combined device)</td><td>One module per circuit, fault trips only that circuit, simpler labelling</td><td>Higher cost per way, larger device, replacement is a single unit</td></tr><tr><td>RCD plus MCB</td><td>Cheaper for multiple circuits, easy to see which function tripped</td><td>A single earth fault trips every circuit on the RCD, harder to diagnose</td></tr><tr><td>Shared RCD with several MCBs</td><td>Compact and inexpensive</td><td>Nuisance trips take out unrelated loads, selectivity is poor</td></tr></tbody></table>
+<p>For a solar inverter, a dedicated RCBO is often the cleanest solution: the PV circuit has its own isolation, its own earth fault protection and its own label. Where a Type B device is required and the consumer unit has no space, a small separate enclosure next to the board is a practical alternative.</p>
+<p>The device must also be rated for the fault level at its position and for the supply arrangement. A PV inverter is a second source of supply, so the installation needs a clear isolation procedure covering both AC and DC, and a warning label at the origin of the installation.</p>
+<h2 id="testing-labelling-and-handover">Testing, labelling and handover</h2>
+<p>Commissioning should include more than pressing the test button.</p>
+<ol><li><strong>Visual check.</strong> Confirm the device type, rating, rated residual current and time delay match the design, and that the inverter circuit is identified.</li><li><strong>Instrument test.</strong> Use an RCD tester appropriate to the device type. Type B devices need a tester with a DC test function; a Type A tester will not prove correct operation.</li><li><strong>Record results.</strong> Note the trip time at the rated residual current and at a higher test current, plus the test date and instrument serial number.</li><li><strong>Label.</strong> Mark the consumer unit with a notice that the installation has a PV supply and that both AC and DC must be isolated before work. Label the inverter isolator and the RCD.</li><li><strong>Explain to the owner.</strong> Show them the test button and explain that a tripped RCD should be investigated, not repeatedly reset.</li></ol>
+<p>Re-test at the intervals required locally, and after any inverter replacement, array extension or consumer unit modification. A Type B RCD that has never been tested with a DC-capable instrument is an assumption, not a verified protective measure.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="do-all-solar-inverters-need-a-type-b-rcd">Do all solar inverters need a Type B RCD?</h3>
+<p>No. Many modern transformerless inverters include DC residual current detection and are declared suitable for Type A protection. The requirement depends on the specific model, so read the manual and follow the local wiring rules.</p>
+<h3 id="why-does-my-solar-rcd-trip-only-in-wet-weather">Why does my solar RCD trip only in wet weather?</h3>
+<p>Moisture lowers the insulation resistance of the array and its connectors, increasing leakage current. Water ingress into a junction box, a damaged cable or a failing connector can push leakage above the RCD threshold. Find and repair the fault rather than increasing the rating.</p>
+<h3 id="can-i-share-one-rcd-between-the-inverter-and-other-circuits">Can I share one RCD between the inverter and other circuits?</h3>
+<p>You can, but a fault on either circuit will trip both. A dedicated RCBO gives clearer fault finding and keeps the PV circuit independent, which is worth the small extra cost.</p>
+<h3 id="does-a-type-b-rcd-replace-array-insulation-monitoring">Does a Type B RCD replace array insulation monitoring?</h3>
+<p>No. It protects the AC side against residual current, including smooth DC. Array insulation monitoring and DC fault detection remain the inverter's job, and DC switch-disconnectors are still needed for isolation.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p>Match the RCD type to the inverter's DC fault behaviour, keep the rating above the real leakage current, and prefer a dedicated RCBO for the PV circuit. Test Type B devices with a DC-capable instrument, label the dual supply clearly, and treat repeated tripping as a fault to find. Once the protection is right, confirm the cable behind it is sized correctly with the <a href="/blogs/solar-ac-cable-sizing-inverter.html">AC cable sizing guide</a> and the general <a href="/guides/solar-cable-sizing-guide.html">cable sizing principles</a>.</p>
+                    </article>
+
+                    <div class="blog-author-box">
+                        <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                        <div>
+                            <p class="blog-author-name mb-1">PVDesk Engineering</p>
+                            <p class="mb-0">Practical solar design, mounting structure and battery engineering notes,
+                                checked against the formulas and assumptions in our <a href="/about/#editorial-standards">editorial standards</a>.
+                                Spotted an error or have a question? <a href="/contact/">Get in touch</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="blog-related mt-5">
+                        <h2 class="mb-4">Related articles</h2>
+                        <div class="row g-4">
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-dc-cable-voltage-drop.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-5.jpg" alt="Solar DC cables running from a rooftop array to a string combiner box" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-dc-cable-voltage-drop.html">DC Cable Voltage Drop in Solar Systems: Calculation and Limits</a></h3>
+                                    <p>Calculate DC voltage drop in solar cables with the two-wire formula, a worked 10 A example, copper resistance table and practical 1–2% design limits.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Cables &amp; Protection / 7 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-dc-cable-voltage-drop.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-string-fusing-guide.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-6.jpg" alt="String combiner box with DIN-rail mounted fuses and surge protection on a commercial rooftop" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-string-fusing-guide.html">Solar String Fuses: Sizing, Placement and Fault Protection</a></h3>
+                                    <p>When parallel PV strings need fuses, how to size them against module Isc and maximum series fuse rating, and how to place and inspect string protection.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Cables &amp; Protection / 7 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-string-fusing-guide.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-surge-protection-guide.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-1.jpg" alt="DIN-rail surge protective devices and earthing bar inside a PV combiner and distribution enclosure" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-surge-protection-guide.html">Surge Protection for Solar PV: DC SPD, AC SPD and Earthing</a></h3>
+                                    <p>How to choose and place DC and AC surge protective devices for a solar PV system, including Type 1 and Type 2 SPDs, voltage protection levels and bonding.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Cables &amp; Protection / 8 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-surge-protection-guide.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        </div>
+                    </div>
+
+                    <nav class="blog-pager" aria-label="More articles">
+                        <a class="blog-pager-link" href="/blogs/solar-ac-cable-sizing-inverter.html"><span><i class="fas fa-arrow-left me-2"></i>Previous</span>AC Cable Sizing Between Inverter and Consumer Unit</a>
+                        <a class="blog-pager-link text-md-end" href="/blogs/solar-dc-isolator-switch-guide.html"><span>Next<i class="fas fa-arrow-right ms-2"></i></span>DC Isolators and Rapid Shutdown for Rooftop Solar</a>
+                    </nav>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="blog-sidebar">
+                    <div class="sidebar-box">
+                        <h4>Free Solar Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/calculators/load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="/calculators/battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="/calculators/">All calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>More in Cables &amp; Protection</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/blogs/solar-dc-cable-voltage-drop.html">DC Cable Voltage Drop in Solar Systems: Calculation and Limits</a></li>
+                            <li><a href="/blogs/solar-string-fusing-guide.html">Solar String Fuses: Sizing, Placement and Fault Protection</a></li>
+                            <li><a href="/blogs/solar-surge-protection-guide.html">Surge Protection for Solar PV: DC SPD, AC SPD and Earthing</a></li>
+                            <li><a href="/blogs/solar-earthing-bonding-guide.html">Earthing and Bonding of Solar Mounting Structures</a></li>
+                            <li><a href="/blogs/solar-mc4-connector-safety.html">MC4 Connectors: Matching, Crimping and Common Failures</a></li>
+                            <li><a href="/blogs/solar-ac-cable-sizing-inverter.html">AC Cable Sizing Between Inverter and Consumer Unit</a></li>
+                        </ul>
+                        <a class="guide-more d-inline-block mt-3" href="/blogs/?category=cables">View all Cables &amp; Protection<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Core Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/guides/solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="/guides/solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="/guides/solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
+                            <li><a href="/guides/solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
+                            <li><a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                            <li><a href="/glossary/">Solar Glossary: 50 terms</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Need a design review?</h4>
+                        <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
+                        <a href="/services/work-with-us.html" class="btn btn-accent px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+
+    </main>
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="container footer-main">
+            <div class="footer-top">
+                <div class="footer-brand-block">
+                    <a href="/" class="footer-brand" aria-label="PVDesk home">
+                        <img src="/img/logo-mark.svg" alt="" width="44" height="44">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="footer-statement">Solar design, structures and calculators.</p>
+                    <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
+                        installers, students and EPC teams, worldwide.</p>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></li>
+                    </ul>
+                </div>
+                <nav class="footer-index" aria-label="PVDesk site index">
+                    <p class="footer-index-title">Explore PVDesk</p>
+                    <div class="footer-all-links">
+                        <a href="/services/">Solar services hub</a>
+                        <a href="/services/solar-panel-cleaning.html">Solar panel cleaning</a>
+                        <a href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                        <a href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                        <a href="/services/solar-fault-diagnosis.html">Solar fault diagnosis</a>
+                        <a href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                        <a href="/services/solar-design-review.html">Solar design review</a>
+                        <a href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        <a href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                        <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                        <a href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                        <a href="/calculators/">All calculators</a>
+                        <a href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                        <a href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                        <a href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                        <a href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                        <a href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                        <a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        <a href="/guides/battery-bank-sizing-guide.html">Battery Bank Sizing Guide</a>
+                        <a href="/guides/solar-site-survey-checklist.html">Site Survey Checklist</a>
+                        <a href="/guides/">All design guides</a>
+                        <a href="/blogs/">PVDesk Blog</a>
+                        <a href="/glossary/">Solar Glossary</a>
+                        <a href="/feed.xml">Blog RSS feed</a>
+                        <a href="/about/">About PVDesk</a>
+                        <a href="/contact/">Contact</a>
+                        <a href="/privacy-policy/">Privacy Policy</a>
+                        <a href="/terms/">Terms of Use</a>
+                        <a href="/disclaimer/">Engineering Disclaimer</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
+                    <p class="mb-0 footer-note">Independent solar engineering resource / English / Worldwide</p>
+                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <nav class="mobile-action-bar" aria-label="Quick actions">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="/calculators/"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="/guides/"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+    </nav>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/enquiry-form.js"></script>
+</body>
+
+</html>

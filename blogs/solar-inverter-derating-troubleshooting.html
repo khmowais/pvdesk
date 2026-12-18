@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Inverter Derating and Overheating Troubleshooting | PVDesk</title>
+    <meta name="description" content="Derating is the inverter protecting itself. Separate heat, blocked airflow, grid voltage limits and DC clipping before replacing hardware.">
+    <meta name="keywords" content="solar inverter derating, inverter overheating, solar inverter troubleshooting, inverter clipping, inverter temperature derating, grid overvoltage solar">
+    <meta name="author" content="PVDesk Engineering">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#061A33">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://pvdesk.website/blogs/solar-inverter-derating-troubleshooting.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="Solar Inverter Derating and Overheating Troubleshooting | PVDesk">
+    <meta property="og:description" content="Derating is the inverter protecting itself. Separate heat, blocked airflow, grid voltage limits and DC clipping before replacing hardware.">
+    <meta property="og:url" content="https://pvdesk.website/blogs/solar-inverter-derating-troubleshooting.html">
+    <meta property="og:image" content="https://pvdesk.website/img/og/maintenance.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PVDesk blog, Maintenance &amp; Troubleshooting: Solar Inverter Derating and Overheating Troubleshooting">
+    <meta property="og:locale" content="en_US">
+    <meta property="article:published_time" content="2026-12-16">
+    <meta property="article:modified_time" content="2026-12-16">
+    <meta property="article:section" content="Maintenance &amp; Troubleshooting">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Solar Inverter Derating and Overheating Troubleshooting | PVDesk">
+    <meta name="twitter:description" content="Derating is the inverter protecting itself. Separate heat, blocked airflow, grid voltage limits and DC clipping before replacing hardware.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/og/maintenance.png">
+    <meta name="twitter:image:alt" content="PVDesk blog, Maintenance &amp; Troubleshooting: Solar Inverter Derating and Overheating Troubleshooting">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/img/logo-192.png">
+
+    <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="https://pvdesk.website/feed.xml">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "alternateName": "PVDesk Solar Engineering",
+          "url": "https://pvdesk.website/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pvdesk.website/img/logo-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Independent solar engineering desk publishing practical PV design guides, mounting structure explainers and free browser-based calculators.",
+          "slogan": "Solar design, structures and calculators",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "email": "hello@pvdesk.website",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          },
+          "areaServed": "Worldwide",
+          "knowsAbout": [
+            "Solar photovoltaic system design",
+            "PV array sizing",
+            "Solar mounting structures",
+            "Wind loading on solar arrays",
+            "Solar battery bank sizing",
+            "Solar cable sizing and protection",
+            "Solar panel cleaning and maintenance",
+            "Solar inverter cooling maintenance",
+            "MC4 connector replacement and DC fault diagnosis"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": {
+            "@id": "https://pvdesk.website/#organization"
+          },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": "https://pvdesk.website/blogs/solar-inverter-derating-troubleshooting.html#article",
+      "headline": "Solar Inverter Derating and Overheating Troubleshooting",
+      "description": "Derating is the inverter protecting itself. Separate heat, blocked airflow, grid voltage limits and DC clipping before replacing hardware.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "Maintenance & Troubleshooting",
+      "keywords": "solar inverter derating, inverter overheating, solar inverter troubleshooting, inverter clipping, inverter temperature derating, grid overvoltage solar",
+      "wordCount": 1312,
+      "timeRequired": "PT7M",
+      "author": {
+        "@type": "Organization",
+        "name": "PVDesk Engineering",
+        "url": "https://pvdesk.website/about/#editorial-standards"
+      },
+      "publisher": {
+        "@id": "https://pvdesk.website/#organization"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://pvdesk.website/blogs/#blog",
+        "name": "PVDesk Blog",
+        "url": "https://pvdesk.website/blogs/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pvdesk.website/blogs/solar-inverter-derating-troubleshooting.html"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://pvdesk.website/img/og/maintenance.png",
+        "width": 1200,
+        "height": 630
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pvdesk.website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://pvdesk.website/blogs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Solar Inverter Derating and Overheating Troubleshooting",
+          "item": "https://pvdesk.website/blogs/solar-inverter-derating-troubleshooting.html"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is derating normal in summer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some derating is normal and designed in. A unit rated at 45 °C ambient will reduce output on a 50 °C wall. The question is whether the loss is small and brief or large enough to justify a fix."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much output does derating cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compare the actual curve with the inverter's rated power over the affected hours. A 5 kW inverter limited to 4 kW for three hours loses 3 kWh that day, which may be a few percent of daily yield. Persistent losses of more than 5% of annual yield are worth addressing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I just fit a bigger inverter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sometimes, but check the DC voltage window, MPPT current limits and the grid connection capacity first. A larger inverter also needs utility approval in many jurisdictions, and it may not help if the real cause is a hot cupboard or high grid voltage. The inverter sizing guide covers AC rating, MPPT window and current limits when you do need to upsize."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my inverter derate only on clear days?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Clear days combine high irradiance, high ambient temperature and high grid voltage from neighbouring systems. Cloudy days keep all three lower, so the limit never engages. That pattern is a strong clue to the cause."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="/" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="/img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="/calculators/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="/calculators/pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/calculators/">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/guides/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Guides</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/guides/">All design guides</a>
+                            <a class="dropdown-item" href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                            <a class="dropdown-item" href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                            <a class="dropdown-item" href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                            <a class="dropdown-item" href="/glossary/">Solar Glossary</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/services/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/services/">All services</a>
+                            <a class="dropdown-item" href="/services/solar-design-review.html">Solar design review</a>
+                            <a class="dropdown-item" href="/services/solar-panel-cleaning.html">Panel cleaning &amp; washing</a>
+                            <a class="dropdown-item" href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                            <a class="dropdown-item" href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                            <a class="dropdown-item" href="/services/solar-fault-diagnosis.html">Fault diagnosis &amp; clearing</a>
+                            <a class="dropdown-item" href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                            <a class="dropdown-item" href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="/blogs/" class="nav-link active">Blog</a></li>
+                    <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="/contact/#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Quote<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                <div class="navbar-extra">
+                    <p class="navbar-extra-title">Talk to PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="/services/">
+                        <i class="fas fa-tools"></i><span>Services &amp; maintenance</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <main id="main-content" tabindex="-1">
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="/img/header-electrical.svg" class="page-header-bg" alt="" width="800" height="520">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/blogs/" class="text-white-50">Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Maintenance &amp; Troubleshooting</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">Solar Inverter Derating and Overheating Troubleshooting</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i><a href="/blogs/?category=maintenance" class="text-white-50">Maintenance &amp; Troubleshooting</a></span>
+                    <span><i class="fas fa-clock"></i>7 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published 16 Dec 2026</span>
+                    <span><i class="fas fa-check-circle"></i>Reviewed by <a href="/about/#editorial-standards" class="text-white-50">PVDesk Engineering</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">Derating means the inverter is deliberately limiting output, usually because it is hot, the grid voltage is high, or the array is oversized. Check the event log and the time of day first: a midday pattern points to heat or clipping, while random trips point to the grid. Never open the enclosure; capacitors and DC terminals stay live.</p>
+                    </div>
+
+                    <nav class="toc" aria-label="Table of contents">
+                        <p class="toc-title">In this article</p>
+                        <ol><li><a href="#what-derating-looks-like-in-the-data">What derating looks like in the data</a></li><li><a href="#heat-ventilation-and-blocked-heatsinks">Heat, ventilation and blocked heatsinks</a></li><li><a href="#grid-driven-limits-voltage-and-frequency">Grid-driven limits: voltage and frequency</a></li><li><a href="#clipping-is-not-derating">Clipping is not derating</a></li><li><a href="#safe-checks-and-when-to-call-a-technician">Safe checks and when to call a technician</a></li><li><a href="#bottom-line">Bottom line</a></li></ol>
+                    </nav>
+                    <article class="article-body">
+                        <figure>
+                            <img src="/img/img-600x400-5.jpg" alt="Wall-mounted solar inverter with clearances and a dusty heatsink on a hot afternoon" loading="lazy" decoding="async" width="1200" height="800">
+                            <figcaption>Most derating complaints trace back to installation conditions rather than a faulty inverter.</figcaption>
+                        </figure>
+
+<h2 id="what-derating-looks-like-in-the-data">What derating looks like in the data</h2>
+<p>An inverter that derates is not broken. It is following a protection curve: reduce power before a component exceeds its temperature or voltage limit. The visible effect is a production curve that flattens below the array's available power for part of the day, or an output that steps down in a series of small increments.</p>
+<p>The monitoring data usually shows one of three patterns:</p>
+<ul><li><strong>Midday plateau.</strong> Output stops rising around a fixed value even though irradiance keeps climbing. Heat or clipping is the likely cause.</li><li><strong>Gradual decline through the afternoon.</strong> The inverter is following its temperature curve as the roof heats up.</li><li><strong>Sudden drop with a grid event.</strong> Voltage or frequency left the allowed window and the inverter reduced output or disconnected.</li></ul>
+<p>Start with the event log, not the hardware. Most inverters record a derating reason alongside the power limit: overtemperature, grid overvoltage, frequency, power limit from the utility, or a command from an export limiter. That single line saves hours of guessing.</p>
+<h2 id="heat-ventilation-and-blocked-heatsinks">Heat, ventilation and blocked heatsinks</h2>
+<p>Heat is the most common cause, and installation conditions are usually responsible. An inverter mounted in a closed cupboard, under a roof slope with trapped hot air, or in direct afternoon sun will derate on warm days even if it is working correctly.</p>
+<p>The fix is often physical:</p>
+<ul><li>Confirm the clearances in the manual. Typical figures are 300 mm to 500 mm above and below the unit and 200 mm to 300 mm at the sides, but the manufacturer's number is the one that applies.</li><li>Remove obstructions: boxes stacked in front, shelving, or a decorative cover built around the unit.</li><li>Check that the mounting surface is not a hot metal wall in direct sun, and consider a shade hood or relocation if the unit is exposed.</li><li>Inspect the heatsink for dust, pollen, lint and insect nests. A blocked fin stack can raise internal temperature by 10 °C or more. Clean with a soft brush or low-pressure air while the unit is off and isolated.</li><li>Confirm the fan runs. A failed fan often shows as derating that begins earlier each day, and some inverters log a fan warning before any temperature alarm.</li></ul>
+<div class="formula-box">P_max(T) = P_rated × [1 − k × (T_amb − T_ref)]  for T_amb &gt; T_ref<br>Example: 5 kW × [1 − 0.02 × (55 − 45)] = 4.0 kW</div>
+<p>The coefficient k is typically around 1.5% to 2.5% per °C above the reference ambient, and both numbers come from the datasheet. Use them to check whether the observed output matches the expected derating rather than assuming a fault.</p>
+<h2 id="grid-driven-limits-voltage-and-frequency">Grid-driven limits: voltage and frequency</h2>
+<p>Grid voltage rises along a feeder when many systems export at once, and it rises at the inverter terminals because of voltage drop in the service cable. An inverter at the end of a long rural feeder may see 250 V on a 230 V nominal supply at midday. Most inverters derate or trip above a configured limit, often around 253 V to 264 V depending on the grid code.</p>
+<p>Symptoms are distinctive: derating or trips at the same time each sunny day, output recovering in the late afternoon, and a grid voltage reading in the log that climbs with export. Frequency events are rarer and usually affect whole streets at once.</p>
+<p>What to check:</p>
+<ol><li>Read the grid voltage in the inverter log at midday and compare it with a multimeter reading at a socket.</li><li>Note whether the voltage rises as output rises. That points to impedance in the connection rather than a utility fault.</li><li>Ask the utility whether the local transformer tap or feeder loading has changed, especially if neighbours added systems recently.</li><li>Discuss grid-code settings with the installer. Raising the trip threshold is not a free fix; it must stay within the approved grid code for the site.</li></ol>
+<p>Persistent overvoltage that the utility will not address can justify a larger service cable, a different connection point, or in some cases a storage system that absorbs midday export.</p>
+<h2 id="clipping-is-not-derating">Clipping is not derating</h2>
+<p>Clipping happens when the array can produce more DC power than the inverter's AC rating. The inverter caps output at its maximum and the surplus is lost. It is a design choice, not a fault, and it appears as a clean flat top on the curve at a value equal to the inverter's rated AC power.</p>
+<p>Derating, by contrast, reduces output below the rated power because of a limit. The distinction matters because clipping is expected at a DC/AC ratio of 1.1 to 1.3, while derating at 60% of rated power on a mild day is not.</p>
+<p>Check the ratio:</p>
+<div class="formula-box">DC/AC ratio = Array kWp ÷ Inverter rated AC kW<br>Example: 6.5 kWp ÷ 5.0 kW = 1.30</div>
+<p>If the flat top sits exactly at the inverter rating and the site is cool and sunny, you are seeing clipping. The <a href="/blogs/dc-ac-ratio-solar-design.html">DC/AC ratio guide</a> explains when the lost energy is acceptable and when a larger inverter is justified. If the flat top sits well below the rating, look at heat, grid limits or a settings cap.</p>
+<h2 id="safe-checks-and-when-to-call-a-technician">Safe checks and when to call a technician</h2>
+<table><thead><tr><th>Cause</th><th>Symptom</th><th>Action</th></tr></thead><tbody><tr><td>High ambient temperature</td><td>Midday plateau, overtemperature event</td><td>Improve ventilation, shade the unit, check clearances</td></tr><tr><td>Blocked heatsink or fan failure</td><td>Derating starts earlier each day, fan noise absent</td><td>Clean fins, replace fan through a technician</td></tr><tr><td>Grid overvoltage</td><td>Trips at the same time daily, voltage log high</td><td>Log voltage, contact utility, review cable and settings</td></tr><tr><td>Export limit or zero-export setting</td><td>Output capped below rating regardless of weather</td><td>Confirm the configured limit with the installer</td></tr><tr><td>DC oversizing</td><td>Flat top exactly at rated AC power</td><td>Expected; review ratio if losses are large</td></tr><tr><td>Firmware fault or sensor error</td><td>Erratic limits, temperature reading implausible</td><td>Update or service through the manufacturer</td></tr><tr><td>Insulation or string fault</td><td>Derating plus R_iso warning or uneven string current</td><td>Stop and call a technician</td></tr></tbody></table>
+<p>An owner can safely read the display, check the log, clear debris, clean accessible fins and confirm airflow. Anything involving the enclosure, DC terminals, firmware, grid settings or internal fans belongs to a qualified technician.</p>
+<div class="callout callout-warning"><strong class="callout-title">Do not open the inverter enclosure</strong><p>DC terminals and capacitors remain live after the AC breaker is off, and some models take several minutes to discharge. Opening the cover also voids many warranties. Isolate at both AC and DC, then wait for the stated discharge time before a technician proceeds.</p></div>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="is-derating-normal-in-summer">Is derating normal in summer?</h3>
+<p>Some derating is normal and designed in. A unit rated at 45 °C ambient will reduce output on a 50 °C wall. The question is whether the loss is small and brief or large enough to justify a fix.</p>
+<h3 id="how-much-output-does-derating-cost">How much output does derating cost?</h3>
+<p>Compare the actual curve with the inverter's rated power over the affected hours. A 5 kW inverter limited to 4 kW for three hours loses 3 kWh that day, which may be a few percent of daily yield. Persistent losses of more than 5% of annual yield are worth addressing.</p>
+<h3 id="can-i-just-fit-a-bigger-inverter">Can I just fit a bigger inverter?</h3>
+<p>Sometimes, but check the DC voltage window, MPPT current limits and the grid connection capacity first. A larger inverter also needs utility approval in many jurisdictions, and it may not help if the real cause is a hot cupboard or high grid voltage. The <a href="/blogs/solar-inverter-sizing-guide.html">inverter sizing guide</a> covers AC rating, MPPT window and current limits when you do need to upsize.</p>
+<h3 id="why-does-my-inverter-derate-only-on-clear-days">Why does my inverter derate only on clear days?</h3>
+<p>Clear days combine high irradiance, high ambient temperature and high grid voltage from neighbouring systems. Cloudy days keep all three lower, so the limit never engages. That pattern is a strong clue to the cause.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p>Read the event log before touching anything. Heat, airflow and grid voltage explain most derating, and both leave a clear signature in the data. Clean the airflow path, confirm the clearances and log the grid voltage at midday. If the limit persists after those checks, or if the log shows insulation, fan or sensor faults, hand it to a qualified technician rather than opening the enclosure.</p>
+                    </article>
+
+                    <div class="blog-author-box">
+                        <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                        <div>
+                            <p class="blog-author-name mb-1">PVDesk Engineering</p>
+                            <p class="mb-0">Practical solar design, mounting structure and battery engineering notes,
+                                checked against the formulas and assumptions in our <a href="/about/#editorial-standards">editorial standards</a>.
+                                Spotted an error or have a question? <a href="/contact/">Get in touch</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="blog-related mt-5">
+                        <h2 class="mb-4">Related articles</h2>
+                        <div class="row g-4">
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-hot-spot-diagnosis.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-2.jpg" alt="Thermal camera image of a solar module showing a hot cell and bypassed substring" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-hot-spot-diagnosis.html">Solar Hot Spots: Causes, Thermal Imaging and Prevention</a></h3>
+                                    <p>Hot spots form from shading, cracked cells and failed bypass diodes. Learn how thermal imaging and I-V tracing separate a fault from normal warmth.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Maintenance &amp; Troubleshooting / 8 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-hot-spot-diagnosis.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-pid-degradation-fix.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-3.jpg" alt="Solar technician measuring string I-V curve to check for potential induced degradation" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-pid-degradation-fix.html">Potential Induced Degradation (PID) in Solar Modules</a></h3>
+                                    <p>PID quietly cuts solar output through voltage-driven leakage in the modules. Learn the conditions, detection methods, prevention and realistic recovery.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Maintenance &amp; Troubleshooting / 8 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-pid-degradation-fix.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-soiling-cleaning-frequency.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-4.jpg" alt="Solar array being cleaned with a soft brush and low-pressure water on a rooftop" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-soiling-cleaning-frequency.html">Solar Panel Cleaning: Soiling Losses and Frequency</a></h3>
+                                    <p>Soiling losses vary from 1% to 20% depending on where you live. Work out a cleaning interval that pays for itself, and clean without damaging glass.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Maintenance &amp; Troubleshooting / 7 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-soiling-cleaning-frequency.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        </div>
+                    </div>
+
+                    <nav class="blog-pager" aria-label="More articles">
+                        <a class="blog-pager-link" href="/blogs/solar-soiling-cleaning-frequency.html"><span><i class="fas fa-arrow-left me-2"></i>Previous</span>Solar Panel Cleaning: Soiling Losses and Frequency</a>
+                        <a class="blog-pager-link text-md-end" href="/blogs/solar-ground-fault-troubleshooting.html"><span>Next<i class="fas fa-arrow-right ms-2"></i></span>Solar Array Ground Fault and Insulation Fault Finding</a>
+                    </nav>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="blog-sidebar">
+                    <div class="sidebar-box">
+                        <h4>Free Solar Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/calculators/load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="/calculators/battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="/calculators/">All calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>More in Maintenance &amp; Troubleshooting</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/blogs/solar-hot-spot-diagnosis.html">Solar Hot Spots: Causes, Thermal Imaging and Prevention</a></li>
+                            <li><a href="/blogs/solar-pid-degradation-fix.html">Potential Induced Degradation (PID) in Solar Modules</a></li>
+                            <li><a href="/blogs/solar-soiling-cleaning-frequency.html">Solar Panel Cleaning: Soiling Losses and Frequency</a></li>
+                            <li><a href="/blogs/solar-ground-fault-troubleshooting.html">Solar Array Ground Fault and Insulation Fault Finding</a></li>
+                            <li><a href="/blogs/solar-microcrack-causes-inspection.html">Microcracks in Solar Panels: Causes, Handling and Inspection</a></li>
+                            <li><a href="/blogs/solar-system-underperformance-diagnosis.html">Solar Output Dropped: A Step-by-Step Diagnosis Checklist</a></li>
+                        </ul>
+                        <a class="guide-more d-inline-block mt-3" href="/blogs/?category=maintenance">View all Maintenance &amp; Troubleshooting<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Core Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/guides/solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="/guides/solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="/guides/solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
+                            <li><a href="/guides/solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
+                            <li><a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                            <li><a href="/glossary/">Solar Glossary: 50 terms</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Need a design review?</h4>
+                        <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
+                        <a href="/services/work-with-us.html" class="btn btn-accent px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+
+    </main>
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="container footer-main">
+            <div class="footer-top">
+                <div class="footer-brand-block">
+                    <a href="/" class="footer-brand" aria-label="PVDesk home">
+                        <img src="/img/logo-mark.svg" alt="" width="44" height="44">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="footer-statement">Solar design, structures and calculators.</p>
+                    <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
+                        installers, students and EPC teams, worldwide.</p>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></li>
+                    </ul>
+                </div>
+                <nav class="footer-index" aria-label="PVDesk site index">
+                    <p class="footer-index-title">Explore PVDesk</p>
+                    <div class="footer-all-links">
+                        <a href="/services/">Solar services hub</a>
+                        <a href="/services/solar-panel-cleaning.html">Solar panel cleaning</a>
+                        <a href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                        <a href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                        <a href="/services/solar-fault-diagnosis.html">Solar fault diagnosis</a>
+                        <a href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                        <a href="/services/solar-design-review.html">Solar design review</a>
+                        <a href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        <a href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                        <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                        <a href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                        <a href="/calculators/">All calculators</a>
+                        <a href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                        <a href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                        <a href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                        <a href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                        <a href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                        <a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        <a href="/guides/battery-bank-sizing-guide.html">Battery Bank Sizing Guide</a>
+                        <a href="/guides/solar-site-survey-checklist.html">Site Survey Checklist</a>
+                        <a href="/guides/">All design guides</a>
+                        <a href="/blogs/">PVDesk Blog</a>
+                        <a href="/glossary/">Solar Glossary</a>
+                        <a href="/feed.xml">Blog RSS feed</a>
+                        <a href="/about/">About PVDesk</a>
+                        <a href="/contact/">Contact</a>
+                        <a href="/privacy-policy/">Privacy Policy</a>
+                        <a href="/terms/">Terms of Use</a>
+                        <a href="/disclaimer/">Engineering Disclaimer</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
+                    <p class="mb-0 footer-note">Independent solar engineering resource / English / Worldwide</p>
+                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <nav class="mobile-action-bar" aria-label="Quick actions">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="/calculators/"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="/guides/"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+    </nav>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/enquiry-form.js"></script>
+</body>
+
+</html>

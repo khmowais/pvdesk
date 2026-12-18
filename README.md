@@ -1,9 +1,9 @@
 # PVDesk — pvdesk.website
 
-Source for **[pvdesk.website](https://pvdesk.website)** — a free solar engineering
-desk: design guides, mounting-structure explainers, a solar glossary, 50 field
-articles and browser-based calculators for homeowners, installers, EPC teams and
-students.
+Source for **[pvdesk.website](https://pvdesk.website)** — an independent solar
+engineering desk: design guides, mounting-structure explainers, solar basics,
+maintenance and repair services, a solar glossary, 55 field articles and
+browser-based calculators for homeowners, installers, EPC teams and students.
 
 The site is plain HTML, CSS and JavaScript with no runtime build dependency beyond
 Python's standard library, hosted on GitHub Pages.
@@ -21,33 +21,39 @@ for styling; the old template libraries and animation CSS have been removed.
 
 ## Pages
 
-| Page | File |
+All indexable content lives in section folders so URLs read like a manual, not a
+flat list of files. Every old flat `*.html` URL remains as a lightweight redirect
+stub (`noindex, follow`, canonical to the new URL, meta refresh and JavaScript
+that preserves the query string and hash).
+
+| Page | Output file / folder |
 | --- | --- |
 | Home | `index.html` |
-| Calculators hub | `calculators.html` |
-| Solar Load Calculator | `load-calculator.html` |
-| PV Array Sizing Calculator | `pv-sizing-calculator.html` |
-| Battery Bank Sizing Calculator | `battery-calculator.html` |
-| Design Guides hub | `design-guides.html` |
-| Solar Glossary (50 terms) | `solar-glossary.html` |
-| Blog hub | `blog.html` |
-| Blog articles (50) | `*.html` generated from `tools/blog/*.md` |
-| Grid-tied PV design basics | `solar-design-basics.html` |
-| Tilt angle & azimuth | `solar-tilt-angle-guide.html` |
-| String sizing | `solar-string-sizing-guide.html` |
-| Cable sizing | `solar-cable-sizing-guide.html` |
-| Mounting structures | `solar-mounting-structures-guide.html` |
-| Wind load & uplift | `wind-load-solar-mounting.html` |
-| Battery bank sizing | `battery-bank-sizing-guide.html` |
-| Site survey checklist | `solar-site-survey-checklist.html` |
-| About / Contact / Work With Us | `about.html`, `contact.html`, `work-with-us.html` |
-| Legal | `privacy-policy.html`, `terms.html`, `disclaimer.html` |
+| Calculators hub | `calculators/index.html` |
+| Solar Load, PV Array Sizing, Battery Bank Sizing calculators | `calculators/<slug>.html` |
+| Design Guides hub (8 guides) | `guides/index.html`, `guides/<slug>.html` |
+| Solar Glossary (50 terms) | `glossary/index.html` |
+| Blog hub | `blogs/index.html` |
+| Blog articles (55) | `blogs/<slug>.html` generated from `tools/blog/*.md` |
+| Services hub | `services/index.html` |
+| Design review and engineering support | `services/solar-design-review.html`, `services/work-with-us.html` |
+| Maintenance and repair | `services/solar-panel-cleaning.html`, `services/inverter-cleaning.html`, `services/mc4-connector-replacement.html`, `services/solar-fault-diagnosis.html`, `services/solar-maintenance-plan.html` |
+| About | `about/index.html` |
+| Contact | `contact/index.html` |
+| Legal | `privacy-policy/index.html`, `terms/index.html`, `disclaimer/index.html` |
 | Not found | `404.html` |
+| Legacy root URLs | redirect stubs generated at the repository root |
 
 ## Project layout
 
 ```
-├── index.html … 404.html      generated pages (do not edit directly)
+├── index.html, 404.html      root pages
+├── blogs/                    blog hub + 55 generated articles
+├── guides/                   guides hub + 8 generated guides
+├── calculators/              calculators hub + 3 generated calculators
+├── services/                 services hub + 6 service pages
+├── glossary/, about/, contact/, privacy-policy/, terms/, disclaimer/
+├── *.html (root legacy)      noindex redirect stubs for old flat URLs
 ├── css/
 │   ├── bootstrap.min.css
 │   └── style.css              complete PVDesk design system + components
@@ -58,11 +64,11 @@ for styling; the old template libraries and animation CSS have been removed.
 │   ├── calculator.js          Solar Load Calculator engine
 │   ├── pv-sizing.js           PV Array Sizing Calculator engine
 │   └── battery-sizing.js      Battery Bank Sizing Calculator engine
-├── img/                       photos, header schematics (SVG), OG cards, logo, favicon
+├── img/                       photos, SVG schematics, OG cards, PDF diagrams, logo, favicon
 ├── tools/
-│   ├── build.py               page + blog builder, metadata, JSON-LD, sitemap, feed, llms.txt
+│   ├── build.py               page/blog builder, URL map, redirects, metadata, JSON-LD, sitemap, feed, llms.txt
 │   ├── blog_lib.py            blog Markdown parser and renderer
-│   ├── audit.py               SEO / AEO / accessibility / link audit
+│   ├── audit.py               SEO / AEO / accessibility / link / redirect audit
 │   ├── pages/*.html           page content fragments
 │   └── blog/*.md              blog article sources + metadata
 ├── .nojekyll                  serve built static files without Jekyll
@@ -75,7 +81,12 @@ for styling; the old template libraries and animation CSS have been removed.
 Every HTML page is generated from a fragment in `tools/pages/` wrapped with the
 shared `<head>`, top bar, navigation, `<main>`, footer, floating contact controls,
 cookie banner and scripts. Page titles, descriptions, keywords, Open Graph images
-and sitemap metadata live in the `PAGES` list in `tools/build.py`.
+and sitemap metadata live in the `PAGES` list in `tools/build.py`; `page_out()`
+routes each slug into its section folder (`guides/`, `calculators/`, `services/`,
+and the directory hubs). Relative `href`/`src` values and hard-coded absolute
+internal URLs in fragments are rewritten to root-absolute paths during the build,
+so source fragments stay easy to edit while output URLs remain stable from any
+nesting depth.
 
 After changing a fragment, CSS, JS or `build.py`, rebuild:
 
@@ -88,9 +99,11 @@ Fragment markers:
 - `<!--HEAD--> … <!--/HEAD-->` — extra `<head>` content (page JSON-LD, meta tags)
 - `<!--SCRIPTS--> … <!--/SCRIPTS-->` — page-specific `<script>` tags
 
-The build also regenerates `sitemap.xml`, `feed.xml`, `llms.txt`, the blog index,
-the homepage blog teaser, related-reading sections on core guides, and every blog
-article.
+The build also regenerates `sitemap.xml`, `feed.xml`, `llms.txt`, the legacy
+root redirect stubs, the blog index, the homepage blog teaser, related-reading
+sections on core guides, and every blog article. Pages or posts marked
+`legacy=False` (in `PAGES`) or `legacy: false` (in blog front matter) are treated
+as new URLs and get no root redirect stub.
 
 ## Blog posts
 
@@ -98,7 +111,9 @@ Articles live in `tools/blog/*.md`. Each file starts with a `---` front-matter
 block containing: `order`, `title`, `description`, `keywords`, `category`, `image`,
 `image_alt`, `image_caption`, `read_time` and `quick_answer`. Valid categories are
 `Design & Sizing`, `Structures & Mounting`, `Batteries & Storage`,
-`Cables & Protection`, `System Planning` and `Maintenance & Troubleshooting`.
+`Cables & Protection`, `System Planning`, `Solar Basics` and
+`Maintenance & Troubleshooting` (category labels and order live in
+`tools/blog_lib.py`).
 
 The body uses a small, safe Markdown subset: `##`/`###` headings, paragraphs,
 lists, pipe tables, bold/italic/code, relative links, and `:::tip`, `:::warning`,
@@ -107,9 +122,20 @@ UTF-8 characters for symbols such as ° and ×. Headings become automatic table 
 contents entries, and a `## Frequently asked questions` section with `###`
 questions also generates `FAQPage` structured data.
 
+Diagrams and illustrations use a figure block on its own line:
+
+```markdown
+![Alt text describing the diagram](img/blog/pdf/example.png "Caption shown below the image")
+```
+
+`tools/blog_lib.py` validates the PNG dimensions and emits responsive lazy
+`<figure class="article-figure">` markup with intrinsic `width`/`height`, alt text
+and an optional caption. Source PDF diagrams are re-themed brand illustrations in
+`img/blog/pdf/`.
+
 Add or edit a file in `tools/blog/`, then run `python3 tools/build.py`. The post is
-written to the repository root as `<slug>.html` (the filename without `.md`), added
-to `blog.html`, `sitemap.xml`, `feed.xml` and `llms.txt`.
+written to `blogs/<slug>.html` (the filename without `.md`), added to
+`blogs/index.html`, `sitemap.xml`, `feed.xml` and `llms.txt`.
 
 ## SEO and AEO
 
@@ -132,7 +158,8 @@ The build generates and keeps in sync:
   `robots.txt` (explicit search and AI answer crawler access), `feed.xml` (RSS),
   and `llms.txt` (curated Markdown map of core pages, guides, tools and articles).
   `llms.txt` is a low-cost convenience for agents; Google Search does not use it.
-- **Internal linking:** navigation and footer hubs, contextual links in every
+- **Internal linking:** section-folder routing, navigation dropdowns for
+  calculators, guides and services, a footer site index, contextual links in every
   article, automatic related-reading bands on core guides, related posts,
   previous/next pager and breadcrumb navigation.
 - **Performance:** self-hosted fonts with preload, no animation libraries, no
@@ -147,10 +174,11 @@ python3 tools/build.py
 python3 tools/audit.py
 ```
 
-`tools/audit.py` fails on missing/duplicate metadata, invalid JSON-LD, missing
+`tools/audit.py` fails on missing/unexpected generated HTML, missing or malformed
+legacy redirect stubs, missing/duplicate metadata, invalid JSON-LD, missing
 Breadcrumb or page-type schema, broken local links/anchors, duplicate IDs, missing
 image alt text, sitemap/feed/llms mismatches, stale template artifacts and other
-regressions. It exits 0 only when errors are zero.
+regressions. It exits 0 only when errors and warnings are zero.
 
 After deployment, verify live URLs with Search Console and Bing Webmaster Tools
 (submit `https://pvdesk.website/sitemap.xml`) and track a fixed set of real solar
@@ -164,8 +192,12 @@ python3 -m http.server 8000
 # open http://localhost:8000/
 ```
 
-Note: opening pages via `file://` also works for the UI, but for the most faithful
-test of root-relative fonts and `<base>` handling use the local HTTP server.
+Open section URLs directly, for example `http://localhost:8000/blogs/`,
+`http://localhost:8000/guides/solar-design-basics.html` or
+`http://localhost:8000/services/`. Legacy stubs such as
+`http://localhost:8000/solar-design-basics.html` redirect to the new folder URL.
+Opening pages via `file://` does not resolve root-absolute links (`/css/...`,
+`/img/...`), so use the local HTTP server for testing.
 
 ## Calculators
 
@@ -183,6 +215,24 @@ All three calculators run entirely in the browser; no inputs leave the device.
 Each result panel includes a summary the visitor can copy or send via WhatsApp.
 The calculators are planning tools: they show their formulas and assumptions and
 state clearly that a qualified professional must verify a final design.
+
+## Services and maintenance
+
+`services/index.html` explains the two kinds of help PVDesk coordinates:
+
+- **Design and engineering support** — independent design reviews and second
+  opinions on installer quotes (`solar-design-review.html`), plus broader
+  engineering support (`work-with-us.html`).
+- **Maintenance and repair** — solar panel washing and cleaning
+  (`solar-panel-cleaning.html`), inverter cleaning and cooling
+  (`inverter-cleaning.html`), MC4 connector and DC cable repair
+  (`mc4-connector-replacement.html`), fault diagnosis (`solar-fault-diagnosis.html`)
+  and an annual maintenance plan (`solar-maintenance-plan.html`).
+
+Service pages provide scope, safety caveats, what information to send and an FAQ
+with `Service` and `FAQPage` structured data. They never quote fixed prices or
+invent credentials; every booking starts with photos, system details and a
+written scope from `contact/index.html` or WhatsApp.
 
 ## Configuration placeholders
 
@@ -217,8 +267,10 @@ for f in js/*.js; do node --check "$f"; done
 ```
 
 Manual browser checks before release: home hero animation and reduced-motion path,
-mobile navigation and action bar, all three calculators, blog filter/search and
-deep links, article reading progress, contact/enquiry form, and 360–1440px layouts.
+hero sizer and sizing-desk tabs, mobile navigation and action bar, all three
+calculators, blog filter/search and deep links, nested article/guide/service
+pages, article figures, legacy redirects, reading progress, contact/enquiry form,
+and 360–1440px layouts.
 
 ## Credits
 

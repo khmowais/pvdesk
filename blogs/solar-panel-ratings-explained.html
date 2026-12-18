@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Panel Ratings Explained: Watts, Volts and Daily Energy | PVDesk</title>
+    <meta name="description" content="Read a solar panel datasheet: Pmax, Vmp, Imp, Voc, Isc and efficiency explained, STC and heat losses, a 580 W daily energy example and buying tips.">
+    <meta name="keywords" content="solar panel ratings explained, solar panel datasheet, pmax vmp imp voc isc, solar panel efficiency, standard test conditions, solar panel watts per day, solar panel temperature coefficient">
+    <meta name="author" content="PVDesk Engineering">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#061A33">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://pvdesk.website/blogs/solar-panel-ratings-explained.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="Solar Panel Ratings Explained: Watts, Volts and Daily Energy | PVDesk">
+    <meta property="og:description" content="Read a solar panel datasheet: Pmax, Vmp, Imp, Voc, Isc and efficiency explained, STC and heat losses, a 580 W daily energy example and buying tips.">
+    <meta property="og:url" content="https://pvdesk.website/blogs/solar-panel-ratings-explained.html">
+    <meta property="og:image" content="https://pvdesk.website/img/og/basics.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PVDesk blog, Solar Basics: Solar Panel Ratings Explained: Watts, Volts and Daily Energy">
+    <meta property="og:locale" content="en_US">
+    <meta property="article:published_time" content="2026-12-18">
+    <meta property="article:modified_time" content="2026-12-18">
+    <meta property="article:section" content="Solar Basics">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Solar Panel Ratings Explained: Watts, Volts and Daily Energy | PVDesk">
+    <meta name="twitter:description" content="Read a solar panel datasheet: Pmax, Vmp, Imp, Voc, Isc and efficiency explained, STC and heat losses, a 580 W daily energy example and buying tips.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/og/basics.png">
+    <meta name="twitter:image:alt" content="PVDesk blog, Solar Basics: Solar Panel Ratings Explained: Watts, Volts and Daily Energy">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/img/logo-192.png">
+
+    <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="https://pvdesk.website/feed.xml">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "alternateName": "PVDesk Solar Engineering",
+          "url": "https://pvdesk.website/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pvdesk.website/img/logo-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Independent solar engineering desk publishing practical PV design guides, mounting structure explainers and free browser-based calculators.",
+          "slogan": "Solar design, structures and calculators",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "email": "hello@pvdesk.website",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          },
+          "areaServed": "Worldwide",
+          "knowsAbout": [
+            "Solar photovoltaic system design",
+            "PV array sizing",
+            "Solar mounting structures",
+            "Wind loading on solar arrays",
+            "Solar battery bank sizing",
+            "Solar cable sizing and protection",
+            "Solar panel cleaning and maintenance",
+            "Solar inverter cooling maintenance",
+            "MC4 connector replacement and DC fault diagnosis"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": {
+            "@id": "https://pvdesk.website/#organization"
+          },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": "https://pvdesk.website/blogs/solar-panel-ratings-explained.html#article",
+      "headline": "Solar Panel Ratings Explained: Watts, Volts and Daily Energy",
+      "description": "Read a solar panel datasheet: Pmax, Vmp, Imp, Voc, Isc and efficiency explained, STC and heat losses, a 580 W daily energy example and buying tips.",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "inLanguage": "en",
+      "articleSection": "Solar Basics",
+      "keywords": "solar panel ratings explained, solar panel datasheet, pmax vmp imp voc isc, solar panel efficiency, standard test conditions, solar panel watts per day, solar panel temperature coefficient",
+      "wordCount": 1140,
+      "timeRequired": "PT9M",
+      "author": {
+        "@type": "Organization",
+        "name": "PVDesk Engineering",
+        "url": "https://pvdesk.website/about/#editorial-standards"
+      },
+      "publisher": {
+        "@id": "https://pvdesk.website/#organization"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://pvdesk.website/blogs/#blog",
+        "name": "PVDesk Blog",
+        "url": "https://pvdesk.website/blogs/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pvdesk.website/blogs/solar-panel-ratings-explained.html"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://pvdesk.website/img/og/basics.png",
+        "width": 1200,
+        "height": 630
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pvdesk.website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://pvdesk.website/blogs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Solar Panel Ratings Explained: Watts, Volts and Daily Energy",
+          "item": "https://pvdesk.website/blogs/solar-panel-ratings-explained.html"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a 580 W panel really 580 watts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only under Standard Test Conditions. On a hot roof it will usually produce less, and it may briefly produce around its rating on a cool, very sunny day. The STC value is a standardised reference for comparing products and designing systems."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Vmp and Voc?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vmp is the voltage when the panel is producing power at its maximum point. Voc is the voltage when the panel is open-circuit (not producing current), which is higher. Voc is used to check that the string stays below the inverter's maximum voltage, particularly when cold."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many kWh does a 580 W panel produce per day?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the example above with 4.5 peak sun hours and 80% system efficiency, about 2.1 kWh per day. Your real result depends on your location, season, tilt, temperature and dust, so use local sunshine data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do panels lose power in hot weather?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Higher cell temperature reduces voltage and power. A power temperature coefficient around −0.3% to −0.35% per °C means a module can lose roughly 10–12% of rated output when cells reach 60°C."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="/" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="/img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="/calculators/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="/calculators/pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/calculators/">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/guides/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Guides</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/guides/">All design guides</a>
+                            <a class="dropdown-item" href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                            <a class="dropdown-item" href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                            <a class="dropdown-item" href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                            <a class="dropdown-item" href="/glossary/">Solar Glossary</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/services/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/services/">All services</a>
+                            <a class="dropdown-item" href="/services/solar-design-review.html">Solar design review</a>
+                            <a class="dropdown-item" href="/services/solar-panel-cleaning.html">Panel cleaning &amp; washing</a>
+                            <a class="dropdown-item" href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                            <a class="dropdown-item" href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                            <a class="dropdown-item" href="/services/solar-fault-diagnosis.html">Fault diagnosis &amp; clearing</a>
+                            <a class="dropdown-item" href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                            <a class="dropdown-item" href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="/blogs/" class="nav-link active">Blog</a></li>
+                    <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="/contact/#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Quote<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                <div class="navbar-extra">
+                    <p class="navbar-extra-title">Talk to PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="/services/">
+                        <i class="fas fa-tools"></i><span>Services &amp; maintenance</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <main id="main-content" tabindex="-1">
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="/img/header-array.svg" class="page-header-bg" alt="" width="800" height="520">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/blogs/" class="text-white-50">Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Solar Basics</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">Solar Panel Ratings Explained: Watts, Volts and Daily Energy</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i><a href="/blogs/?category=basics" class="text-white-50">Solar Basics</a></span>
+                    <span><i class="fas fa-clock"></i>9 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published 18 Dec 2026</span>
+                    <span><i class="fas fa-check-circle"></i>Reviewed by <a href="/about/#editorial-standards" class="text-white-50">PVDesk Engineering</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">A 580 W solar panel is rated at <strong>Standard Test Conditions</strong>: 1,000 W/m² irradiance and a 25°C cell temperature. Its power equals voltage at the maximum power point multiplied by current there; for the example panel, 43.5 V × 13.3 A is about 579 W. Real modules run hotter than 25°C, losing roughly 10–12% of power on a hot afternoon. Daily energy is panel kW × peak sun hours × system efficiency, so roughly 0.58 × 4.5 × 0.8 ≈ 2.1 kWh per day for that example.</p>
+                    </div>
+
+                    <nav class="toc" aria-label="Table of contents">
+                        <p class="toc-title">In this article</p>
+                        <ol><li><a href="#inside-a-solar-panel">Inside a solar panel</a></li><li><a href="#the-water-pipe-analogy">The water pipe analogy</a></li><li><a href="#reading-a-580-w-panel-datasheet">Reading a 580 W panel datasheet</a></li><li><a href="#stc-the-test-conditions-behind-the-rating">STC: the test conditions behind the rating</a></li><li><a href="#temperature-coefficient-why-hot-panels-lose-power">Temperature coefficient: why hot panels lose power</a></li><li><a href="#how-much-energy-does-a-panel-give-per-day">How much energy does a panel give per day?</a></li><li><a href="#degradation-how-panels-age">Degradation: how panels age</a></li><li><a href="#types-of-panels-at-a-glance">Types of panels at a glance</a></li><li><a href="#what-to-check-before-buying-panels">What to check before buying panels</a></li><li><a href="#bottom-line">Bottom line</a></li></ol>
+                    </nav>
+                    <article class="article-body">
+                        <figure>
+                            <img src="/img/blog/solar-panel-ratings-cover.png" alt="Illustration of a solar panel beside a datasheet list showing Pmax 580 W, Vmp 43.5 V, Imp 13.3 A, Voc 52 V, Isc 14 A and efficiency 22.5 percent" loading="lazy" decoding="async" width="1200" height="800">
+                            <figcaption>A datasheet rating is measured at Standard Test Conditions; real hot modules produce less than the nameplate value.</figcaption>
+                        </figure>
+
+<h2 id="inside-a-solar-panel">Inside a solar panel</h2>
+<p>A solar panel is built from many solar cells, commonly 60 to 144 cells, connected in series. When sunlight strikes a cell, electrons begin to move and direct current (DC) is produced. The cells are protected by a glass sheet on the front and a strong backsheet behind, all held in an aluminium frame. A junction box at the back connects the panel to the cables.</p>
+<p>Because the cells are connected in series, their voltages add up. Several panels joined in series form a <strong>string</strong>. That is why module voltage matters so much when designing an inverter connection.</p>
+<h2 id="the-water-pipe-analogy">The water pipe analogy</h2>
+<p>Electricity is easier to picture as water in a pipe:</p>
+<ul><li><strong>Voltage (V)</strong> is like water pressure.</li><li><strong>Current (A)</strong> is like the amount of water flowing.</li><li><strong>Power (W)</strong> is pressure multiplied by flow. In electricity, <strong>power equals voltage × current</strong>.</li></ul>
+<p>So a panel can deliver high power either by producing a higher voltage, a larger current, or both. In a PV module, the current is roughly proportional to sunlight, while voltage falls as the cells get hotter.</p>
+<h2 id="reading-a-580-w-panel-datasheet">Reading a 580 W panel datasheet</h2>
+<p>Datasheets vary between manufacturers, but the key terms are consistent. Here is an example set of values for a 580 W module:</p>
+<table><thead><tr><th>Term</th><th>Example value</th><th>What it means</th></tr></thead><tbody><tr><td><strong>Pmax</strong></td><td>580 W</td><td>Maximum power at STC</td></tr><tr><td><strong>Vmp</strong></td><td>43.5 V</td><td>Voltage at the maximum power point</td></tr><tr><td><strong>Imp</strong></td><td>13.3 A</td><td>Current at the maximum power point</td></tr><tr><td><strong>Voc</strong></td><td>52 V</td><td>Open-circuit voltage with nothing connected; used for safe string design</td></tr><tr><td><strong>Isc</strong></td><td>14 A</td><td>Short-circuit current when the output is shorted</td></tr><tr><td><strong>Efficiency</strong></td><td>22.5%</td><td>Share of incoming sunlight converted into electricity</td></tr></tbody></table>
+<p>Check the arithmetic: 43.5 V × 13.3 A = 578.55 W, which matches the 580 W rating after rounding. The open-circuit voltage (52 V) is higher than Vmp, which is normal. That higher voltage is the number designers check against the inverter's maximum input voltage, especially on cold mornings when Voc rises.</p>
+<div class="callout callout-warning"><strong class="callout-title">Voc is not the number to ignore</strong><p>Even a single panel can produce dangerous DC voltage in daylight. A string of several panels adds those voltages together. Never touch connectors or open a DC isolator without proper training, tools and isolation procedures.</p></div>
+<h2 id="stc-the-test-conditions-behind-the-rating">STC: the test conditions behind the rating</h2>
+<p>Panel ratings are measured under <strong>Standard Test Conditions (STC)</strong>:</p>
+<ul><li>Sunlight (irradiance) of <strong>1,000 W/m²</strong></li><li>Cell temperature of <strong>25°C</strong></li><li>A standard reference spectrum</li></ul>
+<p>Real life differs. Panels often run hotter than 25°C, and sunlight changes through the day. A 580 W panel therefore rarely delivers exactly 580 W on a roof; its output is lower in heat, dust and non-peak light.</p>
+<h2 id="temperature-coefficient-why-hot-panels-lose-power">Temperature coefficient: why hot panels lose power</h2>
+<p>When panels get hot, their power drops. Many modern crystalline silicon panels have a power temperature coefficient around <strong>−0.30% to −0.35% per °C</strong> above 25°C. On a hot summer afternoon, cell temperature can reach 60°C or more.</p>
+<p>Worked example: at 60°C cell temperature, the cells are 35°C above 25°C. At −0.33% per °C:</p>
+<div class="formula-box">Power loss = 35 × 0.33% ≈ 11.6%</div>
+<p>So a panel can lose roughly <strong>10–12%</strong> of its rated power in hot conditions. That is a normal operating effect, not a fault. Roof clearance, rear ventilation, mounting height and choosing a module with a better temperature coefficient all help.</p>
+<h2 id="how-much-energy-does-a-panel-give-per-day">How much energy does a panel give per day?</h2>
+<p>The daily energy estimate uses three numbers:</p>
+<div class="formula-box">Daily energy (kWh) = Panel power (kW) × Peak sun hours × System efficiency<br>Example: 0.58 kW × 4.5 PSH × 0.80 = about 2.1 kWh per day</div>
+<p>In that example, the 580 W panel produces about <strong>2.1 units</strong> per day after allowing for losses. To put it in everyday terms, that is about enough to run a 75 W ceiling fan for the whole day (75 W × 24 h = 1.8 kWh), or an LED bulb for many hours. The efficiency factor of 0.80 represents real losses: heat, dust, wiring, inverter conversion and mismatch. Use a local peak sun hour value and a realistic performance ratio for a proper estimate. The free <a href="/calculators/pv-sizing-calculator.html">PV sizing calculator</a> applies this formula to a whole array.</p>
+<h2 id="degradation-how-panels-age">Degradation: how panels age</h2>
+<p>Panels slowly lose a small amount of power every year. Many modern modules lose about 1–2% in the first year and around 0.4–0.5% per year after that. Manufacturers commonly warrant about 80–88% of the original power after 25–30 years, depending on the module type and warranty terms.</p>
+<p>Look at both warranties when comparing panels:</p>
+<ul><li><strong>Product warranty:</strong> covers defects in materials and workmanship.</li><li><strong>Performance (power) warranty:</strong> sets a minimum power curve over the years.</li></ul>
+<p>For more detail, see the <a href="/blogs/solar-panel-degradation-rate-guide.html">solar panel degradation guide</a>.</p>
+<h2 id="types-of-panels-at-a-glance">Types of panels at a glance</h2>
+<table><thead><tr><th>Type</th><th>Typical characteristics</th><th>Notes</th></tr></thead><tbody><tr><td><strong>Monocrystalline</strong></td><td>High efficiency; the most common residential choice today</td><td>Single-crystal silicon cells</td></tr><tr><td><strong>Polycrystalline</strong></td><td>Older, generally lower efficiency and lower cost</td><td>Still used where budget or availability needs it</td></tr><tr><td><strong>Bifacial</strong></td><td>Generates from light hitting both front and rear</td><td>Rear yield depends on albedo, mounting height and shading</td></tr><tr><td><strong>TOPCon / HJT</strong></td><td>Newer cell structures with higher efficiency and often better heat performance</td><td>Compare datasheet and warranty, not marketing names</td></tr></tbody></table>
+<h2 id="what-to-check-before-buying-panels">What to check before buying panels</h2>
+<ol><li><strong>Compare price per watt</strong>, not price per panel.</li><li>Check both the <strong>product warranty</strong> and the <strong>power performance curve</strong>.</li><li>Look for recognised safety and performance standards such as <strong>IEC 61215</strong> (design qualification) and <strong>IEC 61730</strong> (safety), where applicable.</li><li>Check module <strong>dimensions and weight</strong> against your roof area, structure and handling access.</li><li>Review the <strong>temperature coefficient</strong> if you live in a hot climate.</li><li>Confirm the datasheet <strong>fuse rating, maximum system voltage and connector type</strong> match your electrical design.</li></ol>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="is-a-580-w-panel-really-580-watts">Is a 580 W panel really 580 watts?</h3>
+<p>Only under Standard Test Conditions. On a hot roof it will usually produce less, and it may briefly produce around its rating on a cool, very sunny day. The STC value is a standardised reference for comparing products and designing systems.</p>
+<h3 id="what-is-the-difference-between-vmp-and-voc">What is the difference between Vmp and Voc?</h3>
+<p>Vmp is the voltage when the panel is producing power at its maximum point. Voc is the voltage when the panel is open-circuit (not producing current), which is higher. Voc is used to check that the string stays below the inverter's maximum voltage, particularly when cold.</p>
+<h3 id="how-many-kwh-does-a-580-w-panel-produce-per-day">How many kWh does a 580 W panel produce per day?</h3>
+<p>In the example above with 4.5 peak sun hours and 80% system efficiency, about 2.1 kWh per day. Your real result depends on your location, season, tilt, temperature and dust, so use local sunshine data.</p>
+<h3 id="do-panels-lose-power-in-hot-weather">Do panels lose power in hot weather?</h3>
+<p>Yes. Higher cell temperature reduces voltage and power. A power temperature coefficient around −0.3% to −0.35% per °C means a module can lose roughly 10–12% of rated output when cells reach 60°C.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p>Read a solar panel datasheet for what it tells you: Pmax is a laboratory reference, Vmp and Imp are its maximum-power operating values, Voc and Isc support string and safety design, and efficiency compares the panel's share of sunlight converted. Then apply real-world corrections for heat, dust and system losses before expecting kWh. That is how a 580 W label becomes a realistic daily energy plan.</p>
+                    </article>
+
+                    <div class="blog-author-box">
+                        <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                        <div>
+                            <p class="blog-author-name mb-1">PVDesk Engineering</p>
+                            <p class="mb-0">Practical solar design, mounting structure and battery engineering notes,
+                                checked against the formulas and assumptions in our <a href="/about/#editorial-standards">editorial standards</a>.
+                                Spotted an error or have a question? <a href="/contact/">Get in touch</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="blog-related mt-5">
+                        <h2 class="mb-4">Related articles</h2>
+                        <div class="row g-4">
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/how-a-solar-system-works.html" class="guide-card-media">
+                                    <img src="/img/blog/how-a-solar-system-works-cover.png" alt="Diagram showing sunlight becoming DC power in solar panels, an inverter converting DC to AC, and power reaching home loads" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/how-a-solar-system-works.html">How a Solar System Works: From Sunlight to Your Ceiling Fan</a></h3>
+                                    <p>Follow sunlight from the roof to your ceiling fan in five steps, see how a solar home runs day to night, and compare on-grid, off-grid and hybrid systems.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Solar Basics / 8 min read</span>
+                                        <a class="guide-more" href="/blogs/how-a-solar-system-works.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/what-does-a-solar-inverter-do.html" class="guide-card-media">
+                                    <img src="/img/blog/what-does-a-solar-inverter-do-cover.png" alt="Diagram of a solar inverter receiving DC from solar panels and supplying AC to a main board, home loads, battery and grid" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/what-does-a-solar-inverter-do.html">What Does a Solar Inverter Do? Functions, Types and Backup</a></h3>
+                                    <p>Learn what a solar inverter does: DC to AC conversion, MPPT, grid protection and monitoring, plus string, hybrid and micro types and blackout behaviour.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Solar Basics / 9 min read</span>
+                                        <a class="guide-more" href="/blogs/what-does-a-solar-inverter-do.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-system-sizes-1kw-to-10mw.html" class="guide-card-media">
+                                    <img src="/img/blog/solar-system-sizes-cover.png" alt="Diagram showing how a solar cell becomes a module, string, array, inverter and transformer in a utility-scale power plant" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-system-sizes-1kw-to-10mw.html">Solar System Sizes: From 1 kW at Home to 10 MW Power Plants</a></h3>
+                                    <p>Understand kW and kWh and the solar size ladder from a 1 kW rooftop to a 10 MW plant: panel counts, daily units and how to estimate the size you need.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">System Planning / 9 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-system-sizes-1kw-to-10mw.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        </div>
+                    </div>
+
+                    <nav class="blog-pager" aria-label="More articles">
+                        <a class="blog-pager-link" href="/blogs/solar-mounting-structures-types-installation.html"><span><i class="fas fa-arrow-left me-2"></i>Previous</span>Solar Mounting Structures: Types, Materials and Installation</a>
+                        <a class="blog-pager-link text-md-end" href="/blogs/what-does-a-solar-inverter-do.html"><span>Next<i class="fas fa-arrow-right ms-2"></i></span>What Does a Solar Inverter Do? Functions, Types and Backup</a>
+                    </nav>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="blog-sidebar">
+                    <div class="sidebar-box">
+                        <h4>Free Solar Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/calculators/load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="/calculators/battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="/calculators/">All calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>More in Solar Basics</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/blogs/how-a-solar-system-works.html">How a Solar System Works: From Sunlight to Your Ceiling Fan</a></li>
+                            <li><a href="/blogs/what-does-a-solar-inverter-do.html">What Does a Solar Inverter Do? Functions, Types and Backup</a></li>
+                        </ul>
+                        <a class="guide-more d-inline-block mt-3" href="/blogs/?category=basics">View all Solar Basics<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Core Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/guides/solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="/guides/solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="/guides/solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
+                            <li><a href="/guides/solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
+                            <li><a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                            <li><a href="/glossary/">Solar Glossary: 50 terms</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Need a design review?</h4>
+                        <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
+                        <a href="/services/work-with-us.html" class="btn btn-accent px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+
+    </main>
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="container footer-main">
+            <div class="footer-top">
+                <div class="footer-brand-block">
+                    <a href="/" class="footer-brand" aria-label="PVDesk home">
+                        <img src="/img/logo-mark.svg" alt="" width="44" height="44">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="footer-statement">Solar design, structures and calculators.</p>
+                    <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
+                        installers, students and EPC teams, worldwide.</p>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></li>
+                    </ul>
+                </div>
+                <nav class="footer-index" aria-label="PVDesk site index">
+                    <p class="footer-index-title">Explore PVDesk</p>
+                    <div class="footer-all-links">
+                        <a href="/services/">Solar services hub</a>
+                        <a href="/services/solar-panel-cleaning.html">Solar panel cleaning</a>
+                        <a href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                        <a href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                        <a href="/services/solar-fault-diagnosis.html">Solar fault diagnosis</a>
+                        <a href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                        <a href="/services/solar-design-review.html">Solar design review</a>
+                        <a href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        <a href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                        <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                        <a href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                        <a href="/calculators/">All calculators</a>
+                        <a href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                        <a href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                        <a href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                        <a href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                        <a href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                        <a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        <a href="/guides/battery-bank-sizing-guide.html">Battery Bank Sizing Guide</a>
+                        <a href="/guides/solar-site-survey-checklist.html">Site Survey Checklist</a>
+                        <a href="/guides/">All design guides</a>
+                        <a href="/blogs/">PVDesk Blog</a>
+                        <a href="/glossary/">Solar Glossary</a>
+                        <a href="/feed.xml">Blog RSS feed</a>
+                        <a href="/about/">About PVDesk</a>
+                        <a href="/contact/">Contact</a>
+                        <a href="/privacy-policy/">Privacy Policy</a>
+                        <a href="/terms/">Terms of Use</a>
+                        <a href="/disclaimer/">Engineering Disclaimer</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
+                    <p class="mb-0 footer-note">Independent solar engineering resource / English / Worldwide</p>
+                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <nav class="mobile-action-bar" aria-label="Quick actions">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="/calculators/"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="/guides/"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+    </nav>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/enquiry-form.js"></script>
+</body>
+
+</html>

@@ -121,7 +121,7 @@
             "Typical charge current (0.2C): about " + fmt(result.chargeCurrent, 0) + " A",
             "",
             "Indicative estimate only - confirm with a full site-specific design.",
-            "https://pvdesk.website/battery-calculator.html"
+            "https://pvdesk.website/calculators/battery-calculator.html"
         ].join("\n");
 
         byId("bat-summary").textContent = summary;

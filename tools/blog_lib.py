@@ -36,10 +36,34 @@ CATEGORIES = [
     ("batteries", "Batteries & Storage"),
     ("cables", "Cables & Protection"),
     ("planning", "System Planning"),
+    ("basics", "Solar Basics"),
     ("maintenance", "Maintenance & Troubleshooting"),
 ]
 CATEGORY_SLUG = {label: slug for slug, label in CATEGORIES}
 CATEGORY_LABEL = {slug: label for slug, label in CATEGORIES}
+
+_IMAGE_SIZE_CACHE: dict[str, tuple[int, int] | None] = {}
+
+
+def image_dimensions(src: str) -> tuple[int, int] | None:
+    """Read intrinsic pixel size for local PNG assets (used for img width/height)."""
+    if src in _IMAGE_SIZE_CACHE:
+        return _IMAGE_SIZE_CACHE[src]
+    proj_root = BLOG_DIR.parent.parent
+    path = (proj_root / src.lstrip("/")).resolve()
+    size: tuple[int, int] | None = None
+    try:
+        data = path.read_bytes()[:24]
+        if data[:8] == b"\x89PNG\r\n\x1a\n":
+            width = int.from_bytes(data[16:20], "big")
+            height = int.from_bytes(data[20:24], "big")
+            if width and height:
+                size = (width, height)
+    except OSError:
+        size = None
+    _IMAGE_SIZE_CACHE[src] = size
+    return size
+
 
 REQUIRED_FIELDS = (
     "title",
@@ -179,6 +203,19 @@ def parse_blocks(markdown: str) -> list[dict]:
             index += 1
             continue
 
+        figure = re.match(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$', stripped)
+        if figure:
+            blocks.append(
+                {
+                    "type": "figure",
+                    "alt": figure.group(1),
+                    "src": figure.group(2),
+                    "caption": figure.group(3) or "",
+                }
+            )
+            index += 1
+            continue
+
         heading = re.match(r"^(#{2,3})\s+(.+?)\s*#*$", stripped)
         if heading:
             blocks.append(
@@ -227,7 +264,7 @@ def parse_blocks(markdown: str) -> list[dict]:
                     items.append(marker.group(2))
                 elif not ordered and current.startswith("- "):
                     items.append(current[2:].strip())
-                elif current and items and not re.match(r"^(#{2,3}\s|:::|>|\|)", current):
+                elif current and items and not re.match(r"^(#{2,3}\s|:::|>|\||!\[)", current):
                     items[-1] += " " + current
                 else:
                     break
@@ -241,7 +278,7 @@ def parse_blocks(markdown: str) -> list[dict]:
             nxt = lines[index].strip()
             if (
                 not nxt
-                or re.match(r"^(#{2,3}\s|:::|>|\||- |\d+\.\s)", nxt)
+                or re.match(r"^(#{2,3}\s|:::|>|\||- |\d+\.\s|!\[)", nxt)
             ):
                 break
             paragraph.append(nxt)
@@ -288,6 +325,19 @@ def render_blocks(blocks: list[dict], ids: _HeadingIds | None = None) -> str:
                 body_rows.append(f"<tr>{cells}</tr>")
             parts.append(
                 f"<table><thead><tr>{head}</tr></thead><tbody>{''.join(body_rows)}</tbody></table>"
+            )
+        elif kind == "figure":
+            dims = image_dimensions(block["src"])
+            dim_attr = f' width="{dims[0]}" height="{dims[1]}"' if dims else ""
+            caption = (
+                f"<figcaption>{render_inline(block['caption'])}</figcaption>"
+                if block["caption"]
+                else ""
+            )
+            parts.append(
+                f'<figure class="article-figure">'
+                f'<img src="{html.escape(block["src"], quote=True)}" alt="{html.escape(block["alt"], quote=True)}" '
+                f'loading="lazy" decoding="async"{dim_attr}>{caption}</figure>'
             )
         elif kind == "formula":
             content = "<br>".join(_escape(line.strip()) for line in block["inner"] if line.strip())
@@ -400,9 +450,9 @@ def expand_index_fragment(fragment: str, posts: list[dict]) -> str:
 
 
 HOME_FEATURED = (
-    "solar-panel-degradation-rate-guide",
-    "rooftop-solar-rail-sizing",
-    "solar-hot-spot-diagnosis",
+    "how-a-solar-system-works",
+    "solar-panel-ratings-explained",
+    "solar-mounting-structures-types-installation",
 )
 
 

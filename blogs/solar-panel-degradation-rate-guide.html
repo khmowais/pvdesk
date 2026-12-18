@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Panel Degradation Rate: What 0.5% per Year Means | PVDesk</title>
+    <meta name="description" content="How solar panel degradation works, typical annual rates, linear vs compounded loss, and how to model 25 years of output in your design and payback calculations.">
+    <meta name="keywords" content="solar panel degradation rate, solar panel degradation per year, pv degradation, solar panel lifespan output, 25 year solar output">
+    <meta name="author" content="PVDesk Engineering">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#061A33">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://pvdesk.website/blogs/solar-panel-degradation-rate-guide.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="Solar Panel Degradation Rate: What 0.5% per Year Means | PVDesk">
+    <meta property="og:description" content="How solar panel degradation works, typical annual rates, linear vs compounded loss, and how to model 25 years of output in your design and payback calculations.">
+    <meta property="og:url" content="https://pvdesk.website/blogs/solar-panel-degradation-rate-guide.html">
+    <meta property="og:image" content="https://pvdesk.website/img/og/design.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PVDesk blog, Design &amp; Sizing: Solar Panel Degradation Rate: What 0.5% per Year Means">
+    <meta property="og:locale" content="en_US">
+    <meta property="article:published_time" content="2026-12-16">
+    <meta property="article:modified_time" content="2026-12-16">
+    <meta property="article:section" content="Design &amp; Sizing">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Solar Panel Degradation Rate: What 0.5% per Year Means | PVDesk">
+    <meta name="twitter:description" content="How solar panel degradation works, typical annual rates, linear vs compounded loss, and how to model 25 years of output in your design and payback calculations.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/og/design.png">
+    <meta name="twitter:image:alt" content="PVDesk blog, Design &amp; Sizing: Solar Panel Degradation Rate: What 0.5% per Year Means">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/img/logo-192.png">
+
+    <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="https://pvdesk.website/feed.xml">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "alternateName": "PVDesk Solar Engineering",
+          "url": "https://pvdesk.website/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pvdesk.website/img/logo-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Independent solar engineering desk publishing practical PV design guides, mounting structure explainers and free browser-based calculators.",
+          "slogan": "Solar design, structures and calculators",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "email": "hello@pvdesk.website",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          },
+          "areaServed": "Worldwide",
+          "knowsAbout": [
+            "Solar photovoltaic system design",
+            "PV array sizing",
+            "Solar mounting structures",
+            "Wind loading on solar arrays",
+            "Solar battery bank sizing",
+            "Solar cable sizing and protection",
+            "Solar panel cleaning and maintenance",
+            "Solar inverter cooling maintenance",
+            "MC4 connector replacement and DC fault diagnosis"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": {
+            "@id": "https://pvdesk.website/#organization"
+          },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": "https://pvdesk.website/blogs/solar-panel-degradation-rate-guide.html#article",
+      "headline": "Solar Panel Degradation Rate: What 0.5% per Year Means",
+      "description": "How solar panel degradation works, typical annual rates, linear vs compounded loss, and how to model 25 years of output in your design and payback calculations.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "Design & Sizing",
+      "keywords": "solar panel degradation rate, solar panel degradation per year, pv degradation, solar panel lifespan output, 25 year solar output",
+      "wordCount": 1505,
+      "timeRequired": "PT7M",
+      "author": {
+        "@type": "Organization",
+        "name": "PVDesk Engineering",
+        "url": "https://pvdesk.website/about/#editorial-standards"
+      },
+      "publisher": {
+        "@id": "https://pvdesk.website/#organization"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://pvdesk.website/blogs/#blog",
+        "name": "PVDesk Blog",
+        "url": "https://pvdesk.website/blogs/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pvdesk.website/blogs/solar-panel-degradation-rate-guide.html"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://pvdesk.website/img/og/design.png",
+        "width": 1200,
+        "height": 630
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pvdesk.website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://pvdesk.website/blogs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Solar Panel Degradation Rate: What 0.5% per Year Means",
+          "item": "https://pvdesk.website/blogs/solar-panel-degradation-rate-guide.html"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much do solar panels degrade in 25 years?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At a typical 0.5% per year, a panel loses about 12% of its initial output over 25 years and retains around 88%. Premium or modern N-type modules may retain 90% or more, while older or poorly installed modules can fall below 80%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do solar panels degrade faster in hot climates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Heat accelerates the underlying ageing mechanisms, so yes, modules in consistently hot locations tend to sit at the upper end of the degradation range. Good rear ventilation and choosing modules with suitable temperature coefficients reduce the effect."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is degradation covered by warranty?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most module warranties cover power output below a specified curve for 25 to 30 years, plus a separate product warranty for defects. Keep your commissioning records and annual performance data; a claim is much easier to support with normalised measurements over time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does cleaning reset degradation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Cleaning removes reversible soiling and can recover several percent of output, but it does not repair the cell-level changes that cause permanent degradation. Always clean before measuring to avoid mixing the two effects."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="/" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="/img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="/calculators/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="/calculators/pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/calculators/">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/guides/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Guides</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/guides/">All design guides</a>
+                            <a class="dropdown-item" href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                            <a class="dropdown-item" href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                            <a class="dropdown-item" href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                            <a class="dropdown-item" href="/glossary/">Solar Glossary</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/services/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/services/">All services</a>
+                            <a class="dropdown-item" href="/services/solar-design-review.html">Solar design review</a>
+                            <a class="dropdown-item" href="/services/solar-panel-cleaning.html">Panel cleaning &amp; washing</a>
+                            <a class="dropdown-item" href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                            <a class="dropdown-item" href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                            <a class="dropdown-item" href="/services/solar-fault-diagnosis.html">Fault diagnosis &amp; clearing</a>
+                            <a class="dropdown-item" href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                            <a class="dropdown-item" href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="/blogs/" class="nav-link active">Blog</a></li>
+                    <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="/contact/#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Quote<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                <div class="navbar-extra">
+                    <p class="navbar-extra-title">Talk to PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="/services/">
+                        <i class="fas fa-tools"></i><span>Services &amp; maintenance</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <main id="main-content" tabindex="-1">
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="/img/header-array.svg" class="page-header-bg" alt="" width="800" height="520">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/blogs/" class="text-white-50">Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Design &amp; Sizing</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">Solar Panel Degradation Rate: What 0.5% per Year Means</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i><a href="/blogs/?category=design" class="text-white-50">Design &amp; Sizing</a></span>
+                    <span><i class="fas fa-clock"></i>7 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published 16 Dec 2026</span>
+                    <span><i class="fas fa-check-circle"></i>Reviewed by <a href="/about/#editorial-standards" class="text-white-50">PVDesk Engineering</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">Most modern crystalline silicon panels degrade at roughly <strong>0.4% to 0.7% per year</strong>, so a system typically keeps about <strong>82% to 90% of its original output after 25 years</strong>. Use <strong>0.5% per year</strong> for early planning, check the module datasheet warranty curve, and model degradation explicitly when comparing lifetime energy or payback.</p>
+                    </div>
+
+                    <nav class="toc" aria-label="Table of contents">
+                        <p class="toc-title">In this article</p>
+                        <ol><li><a href="#what-solar-panel-degradation-actually-is">What solar panel degradation actually is</a></li><li><a href="#typical-degradation-rates">Typical degradation rates</a></li><li><a href="#linear-vs-compounded-degradation">Linear vs compounded degradation</a></li><li><a href="#worked-example-lifetime-energy-from-a-10-kwp-array">Worked example: lifetime energy from a 10 kWp array</a></li><li><a href="#why-real-systems-sometimes-degrade-faster">Why real systems sometimes degrade faster</a></li><li><a href="#how-to-measure-degradation-on-an-existing-system">How to measure degradation on an existing system</a></li><li><a href="#where-degradation-fits-in-design-and-payback">Where degradation fits in design and payback</a></li><li><a href="#bottom-line">Bottom line</a></li></ol>
+                    </nav>
+                    <article class="article-body">
+                        <figure>
+                            <img src="/img/img-600x400-1.jpg" alt="Rooftop solar array showing the long-term output of modules over 25 years" loading="lazy" decoding="async" width="1200" height="800">
+                            <figcaption>Degradation is a slow, measurable loss of module power. Good design and monitoring keep it close to the lower end of the typical range.</figcaption>
+                        </figure>
+
+<h2 id="what-solar-panel-degradation-actually-is">What solar panel degradation actually is</h2>
+<p>A solar module's power rating falls slowly with age. There is no single cause. Instead, several small mechanisms add up: light-induced degradation in the first weeks, slow deterioration of the cell's surface passivation, interaction with moisture and oxygen, thermal cycling of solder joints, yellowing or delamination of encapsulants, and gradual cover-glass soiling that cannot be fully washed off.</p>
+<p>Manufacturers separate this into two phases. The first is a small initial drop during the first weeks or months of operation, typically well under 2% for good quality modules. The second is a steadier linear or slightly curved decline over decades. Datasheets usually express the second phase as a <strong>warranty curve</strong>: for example, no more than 2% loss in year one and no more than 0.55% per year thereafter. That is a contractual ceiling, not a guarantee of average real-world performance.</p>
+<h2 id="typical-degradation-rates">Typical degradation rates</h2>
+<p>Use these ranges as planning benchmarks, then replace them with the actual datasheet figure for your chosen module.</p>
+<table><thead><tr><th>Module technology</th><th>Typical annual degradation</th><th>Typical output retained at year 25</th></tr></thead><tbody><tr><td>Monocrystalline PERC</td><td>0.45% to 0.60%</td><td>85% to 89%</td></tr><tr><td>N-type TOPCon</td><td>0.35% to 0.50%</td><td>87% to 92%</td></tr><tr><td>HJT (heterojunction)</td><td>0.25% to 0.40%</td><td>89% to 94%</td></tr><tr><td>Older polycrystalline</td><td>0.60% to 0.85%</td><td>78% to 84%</td></tr><tr><td>Thin-film (varies widely)</td><td>0.5% to 1.0%</td><td>75% to 87%</td></tr></tbody></table>
+<p>These are indicative industry ranges. A cheap module can perform well, and a premium module can degrade faster than expected if it runs hot, gets microcracked during installation, or sits in a harsh coastal environment. The datasheet warranty tells you what the manufacturer is willing to back; your design and installation quality decide where you land inside the range.</p>
+<h2 id="linear-vs-compounded-degradation">Linear vs compounded degradation</h2>
+<p>Designers often approximate degradation as a fixed percentage of the original rating lost each year: 0.5% of year-one output every year. That is a <strong>linear</strong> model. The physical process is closer to a percentage of the remaining output, which is <strong>compound</strong>. The difference is small over 25 years but worth knowing.</p>
+<div class="formula-box">Linear: P(n) = P₁ × (1 − d × (n − 1))<br>Compounded: P(n) = P₁ × (1 − d)^(n − 1)<br>where d is the annual degradation rate and n is the operating year</div>
+<p>For d = 0.5% and P₁ = 10 kWp:</p>
+<table><thead><tr><th>Year</th><th>Linear model</th><th>Compounded model</th><th>Difference</th></tr></thead><tbody><tr><td>1</td><td>10.00 kWp</td><td>10.00 kWp</td><td>0</td></tr><tr><td>10</td><td>9.55 kWp</td><td>9.56 kWp</td><td>0.01 kWp</td></tr><tr><td>20</td><td>9.05 kWp</td><td>9.09 kWp</td><td>0.04 kWp</td></tr><tr><td>25</td><td>8.80 kWp</td><td>8.82 kWp</td><td>0.02 kWp</td></tr></tbody></table>
+<p>At 0.5% per year the two models barely differ. At 0.8% per year the gap grows to roughly 0.15% of original output by year 25. For most residential and commercial yield studies, a linear year-over-year loss is a reasonable simplification. For lifetime revenue models or performance guarantees, use the compounded form and state which one you chose.</p>
+<h2 id="worked-example-lifetime-energy-from-a-10-kwp-array">Worked example: lifetime energy from a 10 kWp array</h2>
+<p>Suppose a 10 kWp rooftop system produces <strong>15,000 kWh in year one</strong> at its location. We will use 0.5% per year linear degradation and ignore other year-to-year changes.</p>
+<ul><li>Year 1 output: 15,000 kWh.</li><li>Year 10 output: 15,000 × (1 − 0.005 × 9) = <strong>14,325 kWh</strong>.</li><li>Year 25 output: 15,000 × (1 − 0.005 × 24) = <strong>13,200 kWh</strong>.</li><li>Average output across 25 years: roughly <strong>14,100 kWh per year</strong>, or about 94% of the year-one figure.</li><li>Total 25-year production: about <strong>352,500 kWh</strong>.</li></ul>
+<p>That total is what you multiply by the value of solar energy to estimate lifetime savings. If you forgot degradation and simply multiplied 15,000 kWh by 25, you would get 375,000 kWh — an overestimate of about 6.4%. Over a 30-year horizon the overestimate grows to roughly 7.5% at 0.5% annual loss.</p>
+<div class="callout callout-tip"><strong class="callout-title">Read the right number off the datasheet</strong><p>Many datasheets mix two different numbers: <strong>first-year degradation</strong> (for example ≤2%) and <strong>annual degradation after year one</strong> (for example 0.55%). Do not apply the 2% figure every year. Model year one separately if you want to be precise, then apply the annual rate from year two onward.</p></div>
+<h2 id="why-real-systems-sometimes-degrade-faster">Why real systems sometimes degrade faster</h2>
+<p>A warranty curve assumes the module is installed and operated within its ratings. Field degradation can exceed it when:</p>
+<ul><li><strong>Thermal stress is high.</strong> Roof-mounted modules with little rear ventilation in hot climates run hotter, accelerating encapsulant and interconnect ageing. Keep at least the manufacturer's minimum clearance and avoid trapping heat under the array.</li><li><strong>Installers damage cells.</strong> Standing on modules, dropping them, or clamping outside the allowed zones creates microcracks. Those cracks can grow under thermal cycling and cut output. Follow the clamp placement guide and handle modules in pairs.</li><li><strong>Humidity and salt reach the cells.</strong> Damaged backsheets, poorly sealed junction boxes and cut cable insulation let moisture in. In coastal or humid locations, specify modules with proven encapsulant and backsheet construction and inspect after major storms.</li><li><strong>System voltage stresses the modules.</strong> Potential induced degradation (PID) is a voltage-driven loss that shows up more often in large ungrounded strings with demanding climates. It is covered separately in the PID article.</li><li><strong>Soiling is confused with degradation.</strong> Dirty glass can cut output by several percent between cleanings, and the loss recovers when the array is washed. Always compare module performance in a similar soiling state before blaming the modules.</li></ul>
+<h2 id="how-to-measure-degradation-on-an-existing-system">How to measure degradation on an existing system</h2>
+<p>You do not need a laboratory. A reasonable field estimate compares a clean array's output under stable irradiance with its expected output from the datasheet and a current weather source.</p>
+<ol><li><strong>Normalise to measured irradiance.</strong> Record AC or DC power alongside plane-of-array irradiance in kW/m². Divide power by irradiance to get an effective kWp reading, then correct for module temperature using the temperature coefficient.</li><li><strong>Clean first.</strong> Wash a test section and measure immediately. Soiling loss is reversible and should not be treated as permanent degradation.</li><li><strong>Compare with year-one data if available.</strong> Use the same season, similar sun angle and similar module temperature. Comparing a December reading with a July commissioning log is meaningless.</li><li><strong>Use a trend, not a single point.</strong> A yearly clean-and-test record of the whole array gives a cleaner signal than one noisy afternoon. Monitoring software that reports performance ratio over time is even better.</li></ol>
+<p>If the measured loss is more than about 0.8% per year beyond early-year degradation, look for a system problem before concluding the modules are tired: string mismatch, shading growth, inverter clipping, hot spots or loose connectors. See the guide on <a href="/blogs/solar-system-underperformance-diagnosis.html">diagnosing underperformance</a> for a step-by-step method.</p>
+<h2 id="where-degradation-fits-in-design-and-payback">Where degradation fits in design and payback</h2>
+<p>Degradation should appear in three places:</p>
+<ol><li><strong>PV sizing.</strong> Size the array using its expected year-one output, then check that the later-year output still covers the load or revenue assumption you care about. The free <a href="/calculators/pv-sizing-calculator.html">PV array sizing calculator</a> gives you the year-one estimate to start from.</li><li><strong>Payback and lifetime value.</strong> Apply the degradation curve to yearly energy, alongside any tariff inflation and O&amp;M costs. Use a spreadsheet or a simple annual table rather than a flat average.</li><li><strong>Replacement planning.</strong> Inverters commonly need replacement or major service before modules reach year 25. Add that cost to the lifecycle model. Modules are usually expected to keep operating well past 25 years, but at reduced output.</li></ol>
+<p>For non-compounding design comparisons, a useful shortcut is the <strong>lifetime capacity factor</strong>: the average fraction of year-one output delivered over N years is approximately 1 − d × (N − 1) / 2. For 25 years and d = 0.5%, that is 94%, matching the worked example.</p>
+<div class="callout callout-warning"><strong class="callout-title">Do not confuse power warranty with expected output</strong><p>A 25-year warranty that guarantees 84% of nominal power is not a prediction that the system will produce 84% of its year-one energy. It is a minimum power threshold under test conditions. The energy produced also depends on irradiance, temperature, soiling, inverter losses and availability, all of which are captured by the performance ratio.</p></div>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="how-much-do-solar-panels-degrade-in-25-years">How much do solar panels degrade in 25 years?</h3>
+<p>At a typical 0.5% per year, a panel loses about 12% of its initial output over 25 years and retains around 88%. Premium or modern N-type modules may retain 90% or more, while older or poorly installed modules can fall below 80%.</p>
+<h3 id="do-solar-panels-degrade-faster-in-hot-climates">Do solar panels degrade faster in hot climates?</h3>
+<p>Heat accelerates the underlying ageing mechanisms, so yes, modules in consistently hot locations tend to sit at the upper end of the degradation range. Good rear ventilation and choosing modules with suitable temperature coefficients reduce the effect.</p>
+<h3 id="is-degradation-covered-by-warranty">Is degradation covered by warranty?</h3>
+<p>Most module warranties cover power output below a specified curve for 25 to 30 years, plus a separate product warranty for defects. Keep your commissioning records and annual performance data; a claim is much easier to support with normalised measurements over time.</p>
+<h3 id="does-cleaning-reset-degradation">Does cleaning reset degradation?</h3>
+<p>No. Cleaning removes reversible soiling and can recover several percent of output, but it does not repair the cell-level changes that cause permanent degradation. Always clean before measuring to avoid mixing the two effects.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p>Plan with a realistic annual degradation rate from the actual module datasheet, typically 0.4% to 0.7% per year for modern crystalline silicon. Use a linear approximation for simple estimates and compound loss for detailed lifetime models, and keep soiling, hot spots and installation damage out of the degradation bucket. If you want to see how degradation changes the array you need in year one, <a href="/calculators/pv-sizing-calculator.html">size the PV array first</a>, then apply the yearly loss to the production estimate.</p>
+                    </article>
+
+                    <div class="blog-author-box">
+                        <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                        <div>
+                            <p class="blog-author-name mb-1">PVDesk Engineering</p>
+                            <p class="mb-0">Practical solar design, mounting structure and battery engineering notes,
+                                checked against the formulas and assumptions in our <a href="/about/#editorial-standards">editorial standards</a>.
+                                Spotted an error or have a question? <a href="/contact/">Get in touch</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="blog-related mt-5">
+                        <h2 class="mb-4">Related articles</h2>
+                        <div class="row g-4">
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/dc-ac-ratio-solar-design.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-2.jpg" alt="Ground-mounted solar array with a compact inverter cabinet, showing the DC to AC sizing relationship" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/dc-ac-ratio-solar-design.html">DC/AC Ratio in Solar Design: Clipping and the Right Number</a></h3>
+                                    <p>How the DC/AC ratio works in PV design, why inverters clip, typical overload factors by system type, and a worked hourly example at a ratio of 1.33.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Design &amp; Sizing / 7 min read</span>
+                                        <a class="guide-more" href="/blogs/dc-ac-ratio-solar-design.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-inverter-sizing-guide.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-3.jpg" alt="Wall-mounted string inverter with DC isolator and cable entries below a residential solar array" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-inverter-sizing-guide.html">How to Size a Solar Inverter for a PV Array</a></h3>
+                                    <p>Match a PV array to an inverter using AC power, DC voltage limits, MPPT window and per-MPPT current, with a worked 11 kWp example and topology comparison.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Design &amp; Sizing / 8 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-inverter-sizing-guide.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-irradiance-vs-peak-sun-hours.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-4.jpg" alt="Pyrheliometer and irradiance sensors mounted beside a solar array on a clear day" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-irradiance-vs-peak-sun-hours.html">Solar Irradiance vs Peak Sun Hours: What the Numbers Mean</a></h3>
+                                    <p>Irradiance, irradiation and peak sun hours are three different things. Learn the conversions, typical ranges and why 4.5 PSH is not 4.5 hours of sun.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Design &amp; Sizing / 7 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-irradiance-vs-peak-sun-hours.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        </div>
+                    </div>
+
+                    <nav class="blog-pager" aria-label="More articles">
+                        <a class="blog-pager-link" href="/blogs/what-does-a-solar-inverter-do.html"><span><i class="fas fa-arrow-left me-2"></i>Previous</span>What Does a Solar Inverter Do? Functions, Types and Backup</a>
+                        <a class="blog-pager-link text-md-end" href="/blogs/dc-ac-ratio-solar-design.html"><span>Next<i class="fas fa-arrow-right ms-2"></i></span>DC/AC Ratio in Solar Design: Clipping and the Right Number</a>
+                    </nav>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="blog-sidebar">
+                    <div class="sidebar-box">
+                        <h4>Free Solar Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/calculators/load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="/calculators/battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="/calculators/">All calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>More in Design &amp; Sizing</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/blogs/dc-ac-ratio-solar-design.html">DC/AC Ratio in Solar Design: Clipping and the Right Number</a></li>
+                            <li><a href="/blogs/solar-inverter-sizing-guide.html">How to Size a Solar Inverter for a PV Array</a></li>
+                            <li><a href="/blogs/solar-irradiance-vs-peak-sun-hours.html">Solar Irradiance vs Peak Sun Hours: What the Numbers Mean</a></li>
+                            <li><a href="/blogs/solar-performance-ratio-guide.html">Solar Performance Ratio: Calculating and Improving PR</a></li>
+                            <li><a href="/blogs/bifacial-solar-panels-design.html">Bifacial Solar Panels: Rear Yield, Height and Albedo</a></li>
+                            <li><a href="/blogs/solar-shading-analysis-guide.html">Solar Shading Analysis: Shadows, Strings and Yield Loss</a></li>
+                        </ul>
+                        <a class="guide-more d-inline-block mt-3" href="/blogs/?category=design">View all Design &amp; Sizing<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Core Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/guides/solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="/guides/solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="/guides/solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
+                            <li><a href="/guides/solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
+                            <li><a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                            <li><a href="/glossary/">Solar Glossary: 50 terms</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Need a design review?</h4>
+                        <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
+                        <a href="/services/work-with-us.html" class="btn btn-accent px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+
+    </main>
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="container footer-main">
+            <div class="footer-top">
+                <div class="footer-brand-block">
+                    <a href="/" class="footer-brand" aria-label="PVDesk home">
+                        <img src="/img/logo-mark.svg" alt="" width="44" height="44">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="footer-statement">Solar design, structures and calculators.</p>
+                    <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
+                        installers, students and EPC teams, worldwide.</p>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></li>
+                    </ul>
+                </div>
+                <nav class="footer-index" aria-label="PVDesk site index">
+                    <p class="footer-index-title">Explore PVDesk</p>
+                    <div class="footer-all-links">
+                        <a href="/services/">Solar services hub</a>
+                        <a href="/services/solar-panel-cleaning.html">Solar panel cleaning</a>
+                        <a href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                        <a href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                        <a href="/services/solar-fault-diagnosis.html">Solar fault diagnosis</a>
+                        <a href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                        <a href="/services/solar-design-review.html">Solar design review</a>
+                        <a href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        <a href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                        <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                        <a href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                        <a href="/calculators/">All calculators</a>
+                        <a href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                        <a href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                        <a href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                        <a href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                        <a href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                        <a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        <a href="/guides/battery-bank-sizing-guide.html">Battery Bank Sizing Guide</a>
+                        <a href="/guides/solar-site-survey-checklist.html">Site Survey Checklist</a>
+                        <a href="/guides/">All design guides</a>
+                        <a href="/blogs/">PVDesk Blog</a>
+                        <a href="/glossary/">Solar Glossary</a>
+                        <a href="/feed.xml">Blog RSS feed</a>
+                        <a href="/about/">About PVDesk</a>
+                        <a href="/contact/">Contact</a>
+                        <a href="/privacy-policy/">Privacy Policy</a>
+                        <a href="/terms/">Terms of Use</a>
+                        <a href="/disclaimer/">Engineering Disclaimer</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
+                    <p class="mb-0 footer-note">Independent solar engineering resource / English / Worldwide</p>
+                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <nav class="mobile-action-bar" aria-label="Quick actions">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="/calculators/"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="/guides/"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+    </nav>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/enquiry-form.js"></script>
+</body>
+
+</html>

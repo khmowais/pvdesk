@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimum Solar Panel Tilt Angle and Azimuth Guide | PVDesk</title>
+    <meta name="description" content="How to choose solar panel tilt angle and azimuth: latitude rules, seasonal trade-offs, roof pitch, inter-row shading spacing and practical adjustment tips.">
+    <meta name="keywords" content="solar panel tilt angle, optimum tilt angle, solar azimuth, inter row spacing, solar panel angle calculator">
+    <meta name="author" content="PVDesk">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#061A33">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://pvdesk.website/guides/solar-tilt-angle-guide.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="Optimum Solar Panel Tilt Angle and Azimuth Guide | PVDesk">
+    <meta property="og:description" content="How to choose solar panel tilt angle and azimuth: latitude rules, seasonal trade-offs, roof pitch, inter-row shading spacing and practical adjustment tips.">
+    <meta property="og:url" content="https://pvdesk.website/guides/solar-tilt-angle-guide.html">
+    <meta property="og:image" content="https://pvdesk.website/img/og/default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PVDesk: solar design, structures and calculators">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Optimum Solar Panel Tilt Angle and Azimuth Guide | PVDesk">
+    <meta name="twitter:description" content="How to choose solar panel tilt angle and azimuth: latitude rules, seasonal trade-offs, roof pitch, inter-row shading spacing and practical adjustment tips.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/og/default.png">
+    <meta name="twitter:image:alt" content="PVDesk: solar design, structures and calculators">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/img/logo-192.png">
+
+    <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="https://pvdesk.website/feed.xml">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "alternateName": "PVDesk Solar Engineering",
+          "url": "https://pvdesk.website/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pvdesk.website/img/logo-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Independent solar engineering desk publishing practical PV design guides, mounting structure explainers and free browser-based calculators.",
+          "slogan": "Solar design, structures and calculators",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "email": "hello@pvdesk.website",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          },
+          "areaServed": "Worldwide",
+          "knowsAbout": [
+            "Solar photovoltaic system design",
+            "PV array sizing",
+            "Solar mounting structures",
+            "Wind loading on solar arrays",
+            "Solar battery bank sizing",
+            "Solar cable sizing and protection",
+            "Solar panel cleaning and maintenance",
+            "Solar inverter cooling maintenance",
+            "MC4 connector replacement and DC fault diagnosis"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": {
+            "@id": "https://pvdesk.website/#organization"
+          },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Optimum Solar Panel Tilt Angle and Azimuth",
+      "description": "How to choose solar panel tilt angle and azimuth: latitude rules, seasonal trade-offs, roof pitch, inter-row shading spacing and practical adjustment tips.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "author": { "@type": "Organization", "name": "PVDesk", "url": "https://pvdesk.website/about/" },
+      "publisher": { "@type": "Organization", "name": "PVDesk", "logo": { "@type": "ImageObject", "url": "https://pvdesk.website/img/logo-512.png" } },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://pvdesk.website/guides/solar-tilt-angle-guide.html" },
+      "image": "https://pvdesk.website/img/img-600x400-3.jpg"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pvdesk.website/" },
+        { "@type": "ListItem", "position": 2, "name": "Design Guides", "item": "https://pvdesk.website/guides/" },
+        { "@type": "ListItem", "position": 3, "name": "Tilt Angle & Azimuth", "item": "https://pvdesk.website/guides/solar-tilt-angle-guide.html" }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="/" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="/img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="/calculators/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="/calculators/pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/calculators/">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/guides/" class="nav-link dropdown-toggle active" role="button" data-bs-toggle="dropdown" aria-expanded="false">Guides</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/guides/">All design guides</a>
+                            <a class="dropdown-item" href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                            <a class="dropdown-item" href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                            <a class="dropdown-item" href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                            <a class="dropdown-item" href="/glossary/">Solar Glossary</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/services/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/services/">All services</a>
+                            <a class="dropdown-item" href="/services/solar-design-review.html">Solar design review</a>
+                            <a class="dropdown-item" href="/services/solar-panel-cleaning.html">Panel cleaning &amp; washing</a>
+                            <a class="dropdown-item" href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                            <a class="dropdown-item" href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                            <a class="dropdown-item" href="/services/solar-fault-diagnosis.html">Fault diagnosis &amp; clearing</a>
+                            <a class="dropdown-item" href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                            <a class="dropdown-item" href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="/blogs/" class="nav-link">Blog</a></li>
+                    <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="/contact/#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Quote<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                <div class="navbar-extra">
+                    <p class="navbar-extra-title">Talk to PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="/services/">
+                        <i class="fas fa-tools"></i><span>Services &amp; maintenance</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <main id="main-content" tabindex="-1">
+
+
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img width="800" height="520" src="/img/header-array.svg" class="page-header-bg" alt="">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/guides/" class="text-white-50">Design Guides</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Tilt Angle &amp; Azimuth</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">Optimum Solar Panel Tilt Angle and Azimuth Guide</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i>Solar Design</span>
+                    <span><i class="fas fa-clock"></i>9 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Updated December 2026</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">For a year-round fixed array, the rule of thumb is
+                            <strong>tilt &asymp; site latitude</strong>. Shift it <strong>&minus;10&deg; to &minus;15&deg;</strong>
+                            to favour summer or <strong>+10&deg; to +15&deg;</strong> to favour winter. Keep tilt at
+                            <strong>10&deg; or more</strong> so rain cleans the glass. Face true south in the Northern
+                            Hemisphere (true north in the Southern Hemisphere); in inter-row layouts, space rows so the
+                            winter-solstice noon shadow does not reach the next row.</p>
+                    </div>
+
+                    <div class="toc">
+                        <p class="toc-title">In this guide</p>
+                        <ol>
+                            <li><a href="#why-tilt">Why tilt and azimuth matter</a></li>
+                            <li><a href="#latitude">The latitude rule for tilt</a></li>
+                            <li><a href="#seasonal">Seasonal tilt adjustment</a></li>
+                            <li><a href="#azimuth">Azimuth: facing the right direction</a></li>
+                            <li><a href="#roof">Working with an existing roof</a></li>
+                            <li><a href="#spacing">Inter-row spacing and shading</a></li>
+                            <li><a href="#worked">Worked spacing example</a></li>
+                            <li><a href="#tips">Practical tips</a></li>
+                        </ol>
+                    </div>
+
+                    <article class="article-body">
+                        <figure>
+                            <img width="600" height="400" decoding="async" src="/img/img-600x400-3.jpg" alt="Tilted solar panels mounted on a frame facing the sun" loading="lazy">
+                            <figcaption>Tilt controls the yearly energy harvest; azimuth shifts it between morning
+                                and afternoon.</figcaption>
+                        </figure>
+
+                        <h2 id="why-tilt">Why tilt and azimuth matter</h2>
+                        <p>The output of a solar module depends on how much irradiance lands on its surface. Tilt
+                            (the angle above horizontal) sets how directly the sun's rays strike the array across the
+                            year, and azimuth (the compass direction it faces) decides whether the array harvests
+                            more morning, midday or afternoon sun. Together they can change annual yield by
+                            10&ndash;20% compared with a poorly oriented array, and more than that in high-latitude
+                            sites with steep winter sun angles.</p>
+                        <p>Three competing effects decide the optimum tilt:</p>
+                        <ul>
+                            <li><strong>Cosine loss.</strong> A surface facing the sun directly receives maximum
+                                irradiance; the further the sun is from perpendicular, the less it collects.</li>
+                            <li><strong>Atmospheric air mass.</strong> When the sun is low in the sky its light travels
+                                through more atmosphere and loses intensity, so a steeper array catches more winter
+                                energy.</li>
+                            <li><strong>Ground reflection and clearing.</strong> Tilted arrays see reflected light
+                                from the ground and, with modest tilt, allow rainwater and dust to slide off.</li>
+                        </ul>
+
+                        <h2 id="latitude">The latitude rule for tilt</h2>
+                        <p>At solar noon on the equinoxes the sun's elevation equals 90&deg; minus latitude. A fixed
+                            array perpendicular to the equinox noon sun therefore has a tilt equal to the site's
+                            latitude. Seasonally, the sun is 23.44&deg; higher at the June solstice and 23.44&deg; lower
+                            at the December solstice &mdash; which is the basis of the seasonal rule.</p>
+                        <table>
+                            <thead>
+                                <tr><th>Site latitude</th><th>Year-round fixed tilt</th><th>Summer-optimised</th><th>Winter-optimised</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>0&ndash;10&deg;</td><td>10&deg; (minimum for self-cleaning)</td><td>10&deg;</td><td>15&deg;</td></tr>
+                                <tr><td>15&deg;</td><td>15&deg;</td><td>10&deg;</td><td>28&deg;</td></tr>
+                                <tr><td>30&deg;</td><td>30&deg;</td><td>18&deg;</td><td>45&deg;</td></tr>
+                                <tr><td>40&deg;</td><td>40&deg;</td><td>26&deg;</td><td>55&deg;</td></tr>
+                                <tr><td>50&deg;</td><td>50&deg;</td><td>36&deg;</td><td>63&deg;</td></tr>
+                            </tbody>
+                        </table>
+                        <p>The summer-optimised column is roughly <strong>latitude &minus; 12&deg;</strong> and the
+                            winter-optimised column roughly <strong>latitude + 13&deg;</strong>. Always run a proper
+                            simulation (for example with a free tool such as PVWatts or PVGIS) for your exact
+                            coordinates, because local climate and latitude both matter.</p>
+                        <div class="callout callout-tip">
+                            <strong class="callout-title">Why not tilt &ldquo;latitude &minus; 15&deg;&rdquo; everywhere?</strong>
+                            <p>Near the equator, latitude &minus; 15&deg; would produce a near-flat array that collects
+                                dirt and holds water. Most designers apply a <strong>minimum tilt of about 10&deg;</strong>
+                                for self-cleaning, and up to 15&deg; on dusty sites. For very high latitudes
+                                (above about 55&deg;), annual yield is less sensitive to tilt between roughly 35&deg;
+                                and 60&deg;, so snow shedding and structural loads drive the choice.</p>
+                        </div>
+
+                        <h2 id="seasonal">Seasonal tilt adjustment</h2>
+                        <p>On ground mounts and adjustable racks, changing tilt two or four times a year can add
+                            roughly 3&ndash;8% annual energy compared with a single fixed angle. A simple schedule:</p>
+                        <table>
+                            <thead>
+                                <tr><th>Period</th><th>Adjustment from latitude</th><th>Goal</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Summer (Apr&ndash;Sep in north)</td><td>&minus;10&deg; to &minus;15&deg;</td><td>Catch high midday sun</td></tr>
+                                <tr><td>Equinox (Mar, Sep)</td><td>Latitude</td><td>Balanced harvest</td></tr>
+                                <tr><td>Winter (Oct&ndash;Mar in north)</td><td>+10&deg; to +15&deg;</td><td>Catch low winter sun, shed snow</td></tr>
+                            </tbody>
+                        </table>
+                        <p>The gain only justifies adjustment if the rack is safe to change and the access is easy;
+                            for most rooftop jobs a fixed tilt chosen for the design period is the right answer.</p>
+
+                        <h2 id="azimuth">Azimuth: facing the right direction</h2>
+                        <p>Azimuth is measured clockwise from true north. In the Northern Hemisphere, true
+                            <strong>south (180&deg;)</strong> is the reference; in the Southern Hemisphere, true
+                            <strong>north (0&deg;)</strong>. Important details:</p>
+                        <ul>
+                            <li>Use <strong>true south/north</strong>, not magnetic. Magnetic declination can be
+                                10&ndash;20&deg; or more depending on location &mdash; get it from a declination
+                                calculator for your site.</li>
+                            <li>Yields are forgiving: for a fixed-tilt array at latitude, deviating 10&ndash;15&deg;
+                                from the ideal azimuth typically costs only about 1&ndash;3%; 30&deg; off costs roughly
+                                4&ndash;8%; and 90&deg; off (east or west facing) can cut yield by around 15&ndash;25%
+                                depending on latitude and tilt.</li>
+                            <li>For roofs that face east or west, split the array across both azimuths using separate
+                                MPPTs, or consider a low-tilt layout; the combined yield is often better than either
+                                face alone.</li>
+                            <li>In the tropics, tilt is small and azimuth matters less &mdash; east/west facing can
+                                even smooth the production curve and improve self-consumption.</li>
+                        </ul>
+
+                        <h2 id="roof">Working with an existing roof</h2>
+                        <p>Most rooftop systems are constrained by the building. The three common approaches are:</p>
+                        <table>
+                            <thead>
+                                <tr><th>Approach</th><th>When to use</th><th>Trade-off</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Flush-mount on roof pitch</td><td>Pitch is within roughly 10&deg;&ndash;40&deg; and roof faces within &plusmn;45&deg; of south/north</td><td>Lower cost, lower wind uplift, but tilt is fixed by the roof</td></tr>
+                                <tr><td>Tilted bracket frames on the roof</td><td>Flat roofs or shallow pitches</td><td>Better tilt, but more steel, ballast or fixings, more wind uplift and row spacing</td></tr>
+                                <tr><td>East&ndash;west low-tilt pairs</td><td>Flat roofs with limited area and high self-consumption value</td><td>More modules per m&sup2; of roof, flatter production curve, slightly lower annual kWh per module</td></tr>
+                            </tbody>
+                        </table>
+                        <p>Never block roof drainage paths, and respect the manufacturer's clamp zones on the module
+                            frame. On flat roofs, check the ballast or fixing design for wind uplift (see the
+                            <a href="/guides/wind-load-solar-mounting.html">wind load guide</a>) and the structural capacity of
+                            the roof.</p>
+
+                        <h2 id="spacing">Inter-row spacing and shading</h2>
+                        <p>On tilted rows, each row casts a shadow onto the row behind it. To avoid self-shading at
+                            worst-case sun angle (typically solar noon on the winter solstice), calculate the shadow
+                            length behind the row:</p>
+                        <div class="formula-box">Solar elevation at winter-solstice noon: &alpha; = 90&deg; &minus; |latitude| &minus; 23.44&deg;</div>
+                        <div class="formula-box">Maximum module height: h = L &times; sin(tilt)</div>
+                        <div class="formula-box">Shadow length (gap): G = h &divide; tan(&alpha;)</div>
+                        <div class="formula-box">Row pitch: P = L &times; cos(tilt) + G</div>
+                        <p>where <strong>L</strong> is the slope length of the module (portrait or landscape) and
+                            <strong>tilt</strong> is measured from horizontal. The <strong>ground coverage ratio
+                            (GCR)</strong> is the module horizontal projection divided by the row pitch:
+                            <strong>GCR = L &times; cos(tilt) &divide; P</strong>. Higher GCR uses land more
+                            densely but increases shading losses; typical values are 0.35&ndash;0.55 for fixed-tilt
+                            ground mounts.</p>
+                        <div class="callout callout-tip">
+                            <strong class="callout-title">Designing for 9 am to 3 pm instead of noon</strong>
+                            <p>Using the noon winter-solstice sun is the most conservative rule. Many utility-scale
+                                designs allow inter-row shading only near sunrise and sunset and accept a small loss
+                                to fit more rows in. For rooftop and small ground mounts, the noon rule is simpler and
+                                safe.</p>
+                        </div>
+
+                        <h2 id="worked">Worked spacing example</h2>
+                        <p>A ground-mounted array at latitude <strong>30&deg;N</strong>, with tilted brackets at
+                            <strong>30&deg;</strong> and modules 2.0 m long in landscape/portrait slope:</p>
+                        <ol>
+                            <li>Winter-solstice noon elevation: &alpha; = 90 &minus; 30 &minus; 23.44 = <strong>36.56&deg;</strong>.</li>
+                            <li>Module height: h = 2.0 &times; sin 30&deg; = <strong>1.0 m</strong>.</li>
+                            <li>Shadow length: G = 1.0 &divide; tan 36.56&deg; = 1.0 &divide; 0.742 = <strong>1.35 m</strong>.</li>
+                            <li>Horizontal projection: 2.0 &times; cos 30&deg; = <strong>1.73 m</strong>.</li>
+                            <li>Row pitch: P = 1.73 + 1.35 = <strong>3.08 m</strong>.</li>
+                            <li>Ground coverage ratio: 1.73 &divide; 3.08 = <strong>0.56</strong>.</li>
+                        </ol>
+                        <p>With a 30&deg; tilt at this site, the winter-optimised tilt would be around 42&ndash;45&deg;
+                            &mdash; which would raise the module height to 1.4 m and push the row pitch out to about
+                            3.8 m. That is the trade-off between winter energy and land use.</p>
+
+                        <h2 id="tips">Practical tips</h2>
+                        <ul>
+                            <li><strong>Don't over-optimise tilt.</strong> Annual yield changes slowly near the optimum;
+                                structural simplicity, drainage and wind load usually matter more than 1&ndash;2&deg;.</li>
+                            <li><strong>Check shading objects at the low sun angles.</strong> A parapet, satellite dish
+                                or tree that is harmless in summer can shade a row for hours in December.</li>
+                            <li><strong>Avoid ground-snow burial.</strong> In snowy climates, leave at least the winter
+                                snow depth of clearance below the lower module edge.</li>
+                            <li><strong>Keep the lowest edge off the roof surface</strong> enough for airflow and water
+                                drainage &mdash; typically 100 mm or more, per the mounting supplier's instructions.</li>
+                            <li><strong>Use a validated simulation.</strong> For any non-trivial project, model the
+                                exact layout, azimuth and tilt in a solar design tool and check the monthly yield
+                                profile.</li>
+                        </ul>
+
+                        <div class="callout callout-warning">
+                            <strong class="callout-title">Local conditions rule</strong>
+                            <p>These are standard engineering rules of thumb. Final tilt, layout and spacing must be
+                                confirmed against the site survey, local structural and wind codes, and a bankable
+                                yield simulation for the specific project.</p>
+                        </div>
+                    </article>
+
+                    <div class="cta-band p-4 p-lg-5 mt-5">
+                        <div class="row align-items-center g-4 position-relative" style="z-index: 2;">
+                            <div class="col-lg-7">
+                                <h2 class="mb-2">Size the array once the layout is set</h2>
+                                <p class="mb-0">Use the PV Array Sizing Calculator to turn the layout into estimated
+                                    daily, monthly and annual generation.</p>
+                            </div>
+                            <div class="col-lg-5 d-flex flex-column flex-sm-row gap-2 justify-content-lg-end">
+                                <a href="/calculators/pv-sizing-calculator.html" class="btn btn-accent py-3 px-4 text-nowrap">PV Sizing Tool<i class="fas fa-arrow-right ms-2"></i></a>
+                                <a href="/guides/" class="btn btn-outline-accent py-3 px-4 text-nowrap">All Guides</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5">
+<h2 class="h3 mt-2 mb-4">Related guides</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <article class="guide-card">
+                                    <div class="guide-card-body">
+                                        <span class="guide-tag">Structures</span>
+                                        <h3><a href="/guides/wind-load-solar-mounting.html">Wind Load on Solar Mounting Structures</a></h3>
+                                        <p>Steeper tilt catches more wind; check uplift and ballast before finalising.</p>
+                                        <a class="guide-more" href="/guides/wind-load-solar-mounting.html">Read guide<i class="fas fa-arrow-right ms-2"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="col-md-6">
+                                <article class="guide-card">
+                                    <div class="guide-card-body">
+                                        <span class="guide-tag">Solar Design</span>
+                                        <h3><a href="/guides/solar-design-basics.html">How to Design a Grid-Tied PV System</a></h3>
+                                        <p>See how tilt and layout fit into the full design sequence.</p>
+                                        <a class="guide-more" href="/guides/solar-design-basics.html">Read guide<i class="fas fa-arrow-right ms-2"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="sidebar-box">
+                        <h4>Free Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/calculators/load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="/calculators/battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>All Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/guides/solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="/guides/solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="/guides/solar-string-sizing-guide.html">Solar String Sizing</a></li>
+                            <li><a href="/guides/solar-cable-sizing-guide.html">Solar Cable Sizing</a></li>
+                            <li><a href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a></li>
+                            <li><a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                            <li><a href="/guides/battery-bank-sizing-guide.html">Battery Bank Sizing</a></li>
+                            <li><a href="/guides/solar-site-survey-checklist.html">Site Survey Checklist</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Need a Design Review?</h4>
+                        <p class="text-muted-2 mb-3">Send your layout details and PVDesk will connect you with
+                            practical engineering help.</p>
+                        <a href="/services/work-with-us.html" class="btn btn-primary py-2 px-3 w-100">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+    <!-- Related reading Start -->
+    <section class="section-pad related-reading" aria-labelledby="related-reading-heading">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2 id="related-reading-heading">Field notes on this topic</h2>
+                </div>
+                <a href="/blogs/" class="text-link">Browse all 55 articles<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="home-notes">
+                <a class="home-note" href="/blogs/solar-irradiance-vs-peak-sun-hours.html">
+                    <h3>Solar Irradiance vs Peak Sun Hours: What the Numbers Mean</h3>
+                    <p>Irradiance, irradiation and peak sun hours are three different things. Learn the conversions, typical ranges and why 4.5 PSH is not 4.5 hours of sun.</p>
+                    <span class="home-note-foot">
+                        <span class="home-note-meta">Design &amp; Sizing / 7 min read</span>
+                        <span class="home-note-more">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </span>
+                </a>
+                <a class="home-note" href="/blogs/east-west-solar-array-layout.html">
+                    <h3>East-West Solar Arrays vs South-Facing: Yield, Layout</h3>
+                    <p>Compare east-west opposed solar rows with a south-facing array: annual yield per kWp, kWp per roof area, inverter ratio, tariff timing and where each wins.</p>
+                    <span class="home-note-foot">
+                        <span class="home-note-meta">Design &amp; Sizing / 8 min read</span>
+                        <span class="home-note-more">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </span>
+                </a>
+                <a class="home-note" href="/blogs/solar-ground-mount-spacing.html">
+                    <h3>Ground-Mount Solar Row Spacing and GCR Calculation</h3>
+                    <p>Calculate inter-row spacing for ground-mounted solar from module length, tilt and winter solstice sun altitude, then convert the result into GCR and land use.</p>
+                    <span class="home-note-foot">
+                        <span class="home-note-meta">Design &amp; Sizing / 8 min read</span>
+                        <span class="home-note-more">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Related reading End -->
+
+    </main>
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="container footer-main">
+            <div class="footer-top">
+                <div class="footer-brand-block">
+                    <a href="/" class="footer-brand" aria-label="PVDesk home">
+                        <img src="/img/logo-mark.svg" alt="" width="44" height="44">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="footer-statement">Solar design, structures and calculators.</p>
+                    <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
+                        installers, students and EPC teams, worldwide.</p>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></li>
+                    </ul>
+                </div>
+                <nav class="footer-index" aria-label="PVDesk site index">
+                    <p class="footer-index-title">Explore PVDesk</p>
+                    <div class="footer-all-links">
+                        <a href="/services/">Solar services hub</a>
+                        <a href="/services/solar-panel-cleaning.html">Solar panel cleaning</a>
+                        <a href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                        <a href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                        <a href="/services/solar-fault-diagnosis.html">Solar fault diagnosis</a>
+                        <a href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                        <a href="/services/solar-design-review.html">Solar design review</a>
+                        <a href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        <a href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                        <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                        <a href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                        <a href="/calculators/">All calculators</a>
+                        <a href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                        <a href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                        <a href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                        <a href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                        <a href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                        <a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        <a href="/guides/battery-bank-sizing-guide.html">Battery Bank Sizing Guide</a>
+                        <a href="/guides/solar-site-survey-checklist.html">Site Survey Checklist</a>
+                        <a href="/guides/">All design guides</a>
+                        <a href="/blogs/">PVDesk Blog</a>
+                        <a href="/glossary/">Solar Glossary</a>
+                        <a href="/feed.xml">Blog RSS feed</a>
+                        <a href="/about/">About PVDesk</a>
+                        <a href="/contact/">Contact</a>
+                        <a href="/privacy-policy/">Privacy Policy</a>
+                        <a href="/terms/">Terms of Use</a>
+                        <a href="/disclaimer/">Engineering Disclaimer</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
+                    <p class="mb-0 footer-note">Independent solar engineering resource / English / Worldwide</p>
+                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <nav class="mobile-action-bar" aria-label="Quick actions">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="/calculators/"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="/guides/"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+    </nav>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/enquiry-form.js"></script>
+</body>
+
+</html>

@@ -51,7 +51,7 @@
         }
 
         var href = $(this).attr('href');
-        if (!href || href.charAt(0) === '#' || href.indexOf('.html') === -1) {
+        if (!href || href.charAt(0) === '#' || $(this).hasClass('dropdown-toggle') || $(this).attr('target') === '_blank') {
             return;
         }
 
@@ -250,7 +250,7 @@
                 $btn.toggleClass('active', isActive).attr('aria-pressed', isActive ? 'true' : 'false');
             });
             if (updateUrl && window.history && window.history.replaceState) {
-                var nextUrl = filter === 'all' ? 'blog.html' : 'blog.html?category=' + encodeURIComponent(filter);
+                var nextUrl = filter === 'all' ? '/blogs/' : '/blogs/?category=' + encodeURIComponent(filter);
                 window.history.replaceState(null, '', nextUrl);
             }
             applyBlogFilter();

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potential Induced Degradation (PID) in Solar Modules | PVDesk</title>
+    <meta name="description" content="PID quietly cuts solar output through voltage-driven leakage in the modules. Learn the conditions, detection methods, prevention and realistic recovery.">
+    <meta name="keywords" content="potential induced degradation, solar pid recovery, pid resistant solar panels, pv insulation resistance, negative pole grounding solar, solar module leakage current">
+    <meta name="author" content="PVDesk Engineering">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#061A33">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://pvdesk.website/blogs/solar-pid-degradation-fix.html">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PVDesk">
+    <meta property="og:title" content="Potential Induced Degradation (PID) in Solar Modules | PVDesk">
+    <meta property="og:description" content="PID quietly cuts solar output through voltage-driven leakage in the modules. Learn the conditions, detection methods, prevention and realistic recovery.">
+    <meta property="og:url" content="https://pvdesk.website/blogs/solar-pid-degradation-fix.html">
+    <meta property="og:image" content="https://pvdesk.website/img/og/maintenance.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PVDesk blog, Maintenance &amp; Troubleshooting: Potential Induced Degradation (PID) in Solar Modules">
+    <meta property="og:locale" content="en_US">
+    <meta property="article:published_time" content="2026-12-16">
+    <meta property="article:modified_time" content="2026-12-16">
+    <meta property="article:section" content="Maintenance &amp; Troubleshooting">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Potential Induced Degradation (PID) in Solar Modules | PVDesk">
+    <meta name="twitter:description" content="PID quietly cuts solar output through voltage-driven leakage in the modules. Learn the conditions, detection methods, prevention and realistic recovery.">
+    <meta name="twitter:image" content="https://pvdesk.website/img/og/maintenance.png">
+    <meta name="twitter:image:alt" content="PVDesk blog, Maintenance &amp; Troubleshooting: Potential Induced Degradation (PID) in Solar Modules">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/img/logo-192.png">
+
+    <!-- Self-hosted typefaces: Bricolage Grotesque (display), IBM Plex Sans (body), IBM Plex Mono (data) -->
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + PVDesk stylesheet -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link rel="alternate" type="application/rss+xml" title="PVDesk Blog" href="https://pvdesk.website/feed.xml">
+
+    <!-- Google AdSense: after approval, paste your AdSense verification / ad code here -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pvdesk.website/#organization",
+          "name": "PVDesk",
+          "alternateName": "PVDesk Solar Engineering",
+          "url": "https://pvdesk.website/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pvdesk.website/img/logo-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Independent solar engineering desk publishing practical PV design guides, mounting structure explainers and free browser-based calculators.",
+          "slogan": "Solar design, structures and calculators",
+          "email": "hello@pvdesk.website",
+          "telephone": "+923171084016",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+923171084016",
+            "email": "hello@pvdesk.website",
+            "contactType": "customer support",
+            "availableLanguage": "English"
+          },
+          "areaServed": "Worldwide",
+          "knowsAbout": [
+            "Solar photovoltaic system design",
+            "PV array sizing",
+            "Solar mounting structures",
+            "Wind loading on solar arrays",
+            "Solar battery bank sizing",
+            "Solar cable sizing and protection",
+            "Solar panel cleaning and maintenance",
+            "Solar inverter cooling maintenance",
+            "MC4 connector replacement and DC fault diagnosis"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pvdesk.website/#website",
+          "url": "https://pvdesk.website/",
+          "name": "PVDesk",
+          "description": "Solar design, structures and calculators",
+          "publisher": {
+            "@id": "https://pvdesk.website/#organization"
+          },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": "https://pvdesk.website/blogs/solar-pid-degradation-fix.html#article",
+      "headline": "Potential Induced Degradation (PID) in Solar Modules",
+      "description": "PID quietly cuts solar output through voltage-driven leakage in the modules. Learn the conditions, detection methods, prevention and realistic recovery.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "articleSection": "Maintenance & Troubleshooting",
+      "keywords": "potential induced degradation, solar pid recovery, pid resistant solar panels, pv insulation resistance, negative pole grounding solar, solar module leakage current",
+      "wordCount": 1348,
+      "timeRequired": "PT8M",
+      "author": {
+        "@type": "Organization",
+        "name": "PVDesk Engineering",
+        "url": "https://pvdesk.website/about/#editorial-standards"
+      },
+      "publisher": {
+        "@id": "https://pvdesk.website/#organization"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://pvdesk.website/blogs/#blog",
+        "name": "PVDesk Blog",
+        "url": "https://pvdesk.website/blogs/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pvdesk.website/blogs/solar-pid-degradation-fix.html"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://pvdesk.website/img/og/maintenance.png",
+        "width": 1200,
+        "height": 630
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pvdesk.website/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://pvdesk.website/blogs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Potential Induced Degradation (PID) in Solar Modules",
+          "item": "https://pvdesk.website/blogs/solar-pid-degradation-fix.html"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does PID affect all solar panels?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Susceptibility varies widely by cell type, glass composition and module construction. Modern PID-resistant modules and N-type cells are generally less prone, but harsh conditions can still cause loss on older or cheaper modules."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can PID be repaired by cleaning or by adding a recovery box?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cleaning removes soiling and nothing else. A separate recovery box applies a bias voltage to strings at night, similar to an inverter's built-in function. It can help, but it is an add-on with wiring and safety implications and should be installed by a qualified technician with the inverter manufacturer's agreement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I know it is PID and not a ground fault?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A ground fault lowers insulation resistance and usually trips the inverter's R_iso alarm. PID leaves insulation resistance roughly normal and shows up as a gradual power and fill-factor loss. Check both before concluding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is PID covered by warranty?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many module warranties include PID-related power loss clauses. The claim needs string-level performance data, I-V traces, insulation readings and evidence that the modules were operated within their ratings. Keep monitoring records from commissioning onward."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Topbar Start -->
+    <div class="topbar d-none d-xl-block">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <div class="d-flex align-items-center">
+                    <span class="me-4"><i class="fas fa-phone-alt text-accent me-2"></i><a href="tel:+923171084016">0317 1084016</a></span>
+                    <span class="me-4"><i class="fab fa-whatsapp text-accent me-2"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></span>
+                    <span class="me-4"><i class="fas fa-envelope text-accent me-2"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="topbar-tagline"><i class="fas fa-solar-panel text-accent me-2"></i>Solar design, structures and calculators</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-xl navbar-pro sticky-top p-0">
+        <div class="container">
+            <a href="/" class="navbar-brand d-flex align-items-center" aria-label="PVDesk home">
+                <img src="/img/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-word">PV<span>Desk</span></span>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="/calculators/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Calculators</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                            <a class="dropdown-item" href="/calculators/pv-sizing-calculator.html">PV Array Sizing</a>
+                            <a class="dropdown-item" href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/calculators/">All Calculators</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/guides/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Guides</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/guides/">All design guides</a>
+                            <a class="dropdown-item" href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                            <a class="dropdown-item" href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                            <a class="dropdown-item" href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                            <a class="dropdown-item" href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                            <a class="dropdown-item" href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                            <a class="dropdown-item" href="/glossary/">Solar Glossary</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="/services/" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <div class="dropdown-menu bg-light m-0">
+                            <a class="dropdown-item" href="/services/">All services</a>
+                            <a class="dropdown-item" href="/services/solar-design-review.html">Solar design review</a>
+                            <a class="dropdown-item" href="/services/solar-panel-cleaning.html">Panel cleaning &amp; washing</a>
+                            <a class="dropdown-item" href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                            <a class="dropdown-item" href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                            <a class="dropdown-item" href="/services/solar-fault-diagnosis.html">Fault diagnosis &amp; clearing</a>
+                            <a class="dropdown-item" href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                            <a class="dropdown-item" href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="/blogs/" class="nav-link active">Blog</a></li>
+                    <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="/contact/#get-quote" class="btn btn-accent px-4 navbar-cta">Get a Quote<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                <div class="navbar-extra">
+                    <p class="navbar-extra-title">Talk to PVDesk</p>
+                    <a class="navbar-mobile-contact" href="tel:+923171084016">
+                        <i class="fas fa-phone-alt"></i><span>0317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20need%20help%20with%20a%20solar%20service." target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i><span>WhatsApp +92 317 1084016</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="mailto:hello@pvdesk.website">
+                        <i class="fas fa-envelope"></i><span>hello@pvdesk.website</span>
+                    </a>
+                    <a class="navbar-mobile-contact" href="/services/">
+                        <i class="fas fa-tools"></i><span>Services &amp; maintenance</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <main id="main-content" tabindex="-1">
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <img src="/img/header-electrical.svg" class="page-header-bg" alt="" width="800" height="520">
+        <div class="container py-5">
+            <div class="py-lg-4 py-xl-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/blogs/" class="text-white-50">Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Maintenance &amp; Troubleshooting</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 text-white mt-3 mb-3">Potential Induced Degradation (PID) in Solar Modules</h1>
+                <div class="article-meta mt-4">
+                    <span><i class="fas fa-folder-open"></i><a href="/blogs/?category=maintenance" class="text-white-50">Maintenance &amp; Troubleshooting</a></span>
+                    <span><i class="fas fa-clock"></i>8 min read</span>
+                    <span><i class="fas fa-calendar-alt"></i>Published 16 Dec 2026</span>
+                    <span><i class="fas fa-check-circle"></i>Reviewed by <a href="/about/#editorial-standards" class="text-white-50">PVDesk Engineering</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Article Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="answer-box">
+                        <span class="answer-label">Quick Answer</span>
+                        <p class="mb-0">PID is a voltage-driven loss where leakage current between the cells and the module frame lets sodium ions degrade the cell surface, cutting fill factor and power. It needs high string voltage, heat and humidity. Prevention combines PID-resistant modules, voltage management and an approved inverter recovery function; reversal is partial and should be verified, not assumed.</p>
+                    </div>
+
+                    <nav class="toc" aria-label="Table of contents">
+                        <p class="toc-title">In this article</p>
+                        <ol><li><a href="#what-pid-is-and-how-it-develops">What PID is and how it develops</a></li><li><a href="#conditions-that-make-pid-likely">Conditions that make PID likely</a></li><li><a href="#detecting-pid-in-the-field">Detecting PID in the field</a></li><li><a href="#prevention-modules-earthing-and-inverter-functions">Prevention: modules, earthing and inverter functions</a></li><li><a href="#reversal-and-recovery-what-the-evidence-supports">Reversal and recovery: what the evidence supports</a></li><li><a href="#bottom-line">Bottom line</a></li></ol>
+                    </nav>
+                    <article class="article-body">
+                        <figure>
+                            <img src="/img/img-600x400-3.jpg" alt="Solar technician measuring string I-V curve to check for potential induced degradation" loading="lazy" decoding="async" width="1200" height="800">
+                            <figcaption>PID shows up as a fill-factor loss at string level long before it is visible on a roof.</figcaption>
+                        </figure>
+
+<h2 id="what-pid-is-and-how-it-develops">What PID is and how it develops</h2>
+<p>Potential induced degradation is a loss of module power caused by a voltage difference between the solar cells and the module's grounded frame. The cell circuit sits at hundreds of volts relative to ground on a long string. That voltage drives a small leakage current through the glass, encapsulant and frame. Over months, the current carries sodium ions from the cover glass toward the cell surface, where they increase recombination and effectively shunt the cell. The result is a module that still has a reasonable open-circuit voltage but produces noticeably less current at its maximum power point.</p>
+<p>The mechanism is electrochemical rather than mechanical. Nothing cracks and nothing burns. Power simply fades, often faster in the first years than ordinary degradation would explain, and the affected modules are usually those at the high-voltage end of a string, or the negative end where cell potential relative to ground is most negative on a transformerless inverter.</p>
+<p>Several variants exist. The common sodium-driven shunt type (PID-s) is what most people mean. Polarisation-type PID and PID-p appear in some cell architectures and behave differently, recovering partly in the dark without any external treatment. That is why the module technology matters as much as the system design.</p>
+<h2 id="conditions-that-make-pid-likely">Conditions that make PID likely</h2>
+<p>PID is not caused by one factor. It appears where several conditions overlap.</p>
+<table><thead><tr><th>Condition</th><th>Why it matters</th><th>What reduces the risk</th></tr></thead><tbody><tr><td>High DC string voltage</td><td>Raises the driving voltage for leakage</td><td>Shorter strings, lower-voltage designs, central placement</td></tr><tr><td>Negative cell potential to ground</td><td>Drives sodium ions toward the cell</td><td>Grounded system or active bias management</td></tr><tr><td>High humidity</td><td>Increases leakage through glass and encapsulant</td><td>Moisture-resistant module construction</td></tr><tr><td>High operating temperature</td><td>Speeds ion migration</td><td>Rear ventilation, mounting height</td></tr><tr><td>Glass and cell type</td><td>Sodium content and cell resistance vary</td><td>PID-resistant or PID-free certified modules</td></tr><tr><td>Long operating hours at high voltage</td><td>Cumulative dose</td><td>Recovery function during night hours</td></tr></tbody></table>
+<p>Large 1,000 V and 1,500 V strings in hot, humid regions are the classic setting. Coastal installations, rooftop arrays with poor airflow and utility-scale ground mounts in tropical climates see it most. Cool, dry, high-altitude sites rarely report it even with long strings.</p>
+<div class="formula-box">V_stress = |V_string,mp − V_ground|<br>I_leak = V_stress ÷ R_iso<br>Example: 400 V bias with 20 MΩ insulation gives 20 µA of leakage</div>
+<p>The current is tiny, but it flows continuously through the same cells for years. Whether a given system suffers depends on the module's tolerance as much as the leakage magnitude.</p>
+<h2 id="detecting-pid-in-the-field">Detecting PID in the field</h2>
+<p>PID rarely announces itself. The first signal is usually a string that produces less than its neighbours under the same conditions, with the gap widening over months. Performance ratio falls, and the loss is not explained by soiling or shading.</p>
+<p>Steps for a structured check:</p>
+<ol><li><strong>Compare strings.</strong> Normalise each string's current and power for irradiance and temperature. A PID-affected string often shows reduced current at maximum power point with near-normal open-circuit voltage.</li><li><strong>Check where the loss sits.</strong> Modules nearest the negative end of a long string are usually worst hit. If the loss is distributed evenly, look for another cause first.</li><li><strong>Trace I-V curves.</strong> A PID-affected module or string shows a reduced fill factor and a softer knee. The curve keeps its general shape but encloses less area.</li><li><strong>Measure insulation resistance.</strong> A low R_iso points to moisture or damage rather than PID. PID is a cell-level effect and usually leaves insulation resistance normal, so check it to rule out ground faults.</li><li><strong>Run a PID test or EL image.</strong> A PID tester applies a controlled reverse bias between string and ground, normally at night, and compares before and after. Electroluminescence imaging shows affected cells darkening near the frame or uniformly across the module. Both are specialist procedures.</li></ol>
+<p>Daytime and night-time measurements tell different things. Voc measured at night or with the inverter isolated is a rough indicator: severe PID-s lowers it slightly, but a normal Voc does not rule PID out, because the main loss is in fill factor. Power loss under load is the better measure.</p>
+<h2 id="prevention-modules-earthing-and-inverter-functions">Prevention: modules, earthing and inverter functions</h2>
+<p>Prevention is far cheaper than cure, so design it in at the specification stage.</p>
+<ul><li><strong>Specify PID-resistant modules.</strong> Look for test data or certification showing the module passed a recognised PID test, and check the warranty wording covers PID-related power loss.</li><li><strong>Manage string voltage.</strong> Keeping strings shorter, or using a design where the cell circuit never sits far from ground potential, reduces the driving voltage. The <a href="/guides/solar-string-sizing-guide.html">string sizing guide</a> covers how voltage changes with temperature and string length.</li><li><strong>Ground the DC side only where allowed.</strong> Grounding the negative pole of the array fixes the potential at one end, but many transformerless inverters do not permit it and it changes the protection and fault-detection arrangement. Never ground one pole as a field modification without the inverter manufacturer's written approval and a qualified designer.</li><li><strong>Use the inverter's recovery function.</strong> Many modern inverters include a PID prevention or recovery mode that applies a positive bias to the string relative to ground during night hours, or disconnects the array so it floats to a benign potential. Check that the function is enabled, compatible with the inverter's insulation monitoring and permitted in your installation.</li><li><strong>Keep the array cool and dry.</strong> Rear ventilation, elevated mounting and avoiding roof areas with trapped heat all help. In humid locations, inspect junction boxes and cable entries for water ingress.</li></ul>
+<div class="callout callout-warning"><strong class="callout-title">High DC voltage is present even at night</strong><p>PID recovery functions intentionally raise string voltage relative to ground while the array is dark. Do not assume a string is safe to touch because the inverter is not producing. Isolate both poles, verify with a rated tester and follow the manufacturer's lock-off procedure.</p></div>
+<h2 id="reversal-and-recovery-what-the-evidence-supports">Reversal and recovery: what the evidence supports</h2>
+<p>Recovery exists, but claims should be read carefully. Polarisation-type losses often reverse substantially when the module rests in the dark or is held under reverse bias. Sodium-driven PID-s recovers partially at best, and the degree depends on how far the degradation has progressed and on the module's construction. A recovery cycle that restores a few percent on a lightly affected array may do little for a module that has been degraded for years.</p>
+<p>Treat any recovery figure from a vendor as a claim to verify on your own array. Record string power and I-V curves before and after a recovery period, under comparable weather, and judge by measured results. If PID returns after the recovery function is switched off, the system needs permanent prevention rather than repeated treatment.</p>
+<p>For how PID sits alongside ordinary ageing, see the <a href="/blogs/solar-panel-degradation-rate-guide.html">degradation rate guide</a>. PID should not be folded into normal annual loss; it is a separate, voltage-driven mechanism with its own fix.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="does-pid-affect-all-solar-panels">Does PID affect all solar panels?</h3>
+<p>No. Susceptibility varies widely by cell type, glass composition and module construction. Modern PID-resistant modules and N-type cells are generally less prone, but harsh conditions can still cause loss on older or cheaper modules.</p>
+<h3 id="can-pid-be-repaired-by-cleaning-or-by-adding-a-recovery-box">Can PID be repaired by cleaning or by adding a recovery box?</h3>
+<p>Cleaning removes soiling and nothing else. A separate recovery box applies a bias voltage to strings at night, similar to an inverter's built-in function. It can help, but it is an add-on with wiring and safety implications and should be installed by a qualified technician with the inverter manufacturer's agreement.</p>
+<h3 id="how-do-i-know-it-is-pid-and-not-a-ground-fault">How do I know it is PID and not a ground fault?</h3>
+<p>A ground fault lowers insulation resistance and usually trips the inverter's R_iso alarm. PID leaves insulation resistance roughly normal and shows up as a gradual power and fill-factor loss. Check both before concluding.</p>
+<h3 id="is-pid-covered-by-warranty">Is PID covered by warranty?</h3>
+<p>Many module warranties include PID-related power loss clauses. The claim needs string-level performance data, I-V traces, insulation readings and evidence that the modules were operated within their ratings. Keep monitoring records from commissioning onward.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p>PID is a slow, voltage-driven loss that favours long strings, heat and humidity, and it looks like unexplained underperformance rather than a failure. Confirm it with string comparisons and I-V curves, rule out ground faults and soiling, and fix the cause with PID-resistant modules and proper voltage management. Recovery functions can restore some output, but they are a treatment, not a substitute for designing the voltage stress out of the system.</p>
+                    </article>
+
+                    <div class="blog-author-box">
+                        <div class="blog-author-mark" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div>
+                        <div>
+                            <p class="blog-author-name mb-1">PVDesk Engineering</p>
+                            <p class="mb-0">Practical solar design, mounting structure and battery engineering notes,
+                                checked against the formulas and assumptions in our <a href="/about/#editorial-standards">editorial standards</a>.
+                                Spotted an error or have a question? <a href="/contact/">Get in touch</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="blog-related mt-5">
+                        <h2 class="mb-4">Related articles</h2>
+                        <div class="row g-4">
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-hot-spot-diagnosis.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-2.jpg" alt="Thermal camera image of a solar module showing a hot cell and bypassed substring" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-hot-spot-diagnosis.html">Solar Hot Spots: Causes, Thermal Imaging and Prevention</a></h3>
+                                    <p>Hot spots form from shading, cracked cells and failed bypass diodes. Learn how thermal imaging and I-V tracing separate a fault from normal warmth.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Maintenance &amp; Troubleshooting / 8 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-hot-spot-diagnosis.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-soiling-cleaning-frequency.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-4.jpg" alt="Solar array being cleaned with a soft brush and low-pressure water on a rooftop" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-soiling-cleaning-frequency.html">Solar Panel Cleaning: Soiling Losses and Frequency</a></h3>
+                                    <p>Soiling losses vary from 1% to 20% depending on where you live. Work out a cleaning interval that pays for itself, and clean without damaging glass.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Maintenance &amp; Troubleshooting / 7 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-soiling-cleaning-frequency.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="guide-card">
+                                <a href="/blogs/solar-inverter-derating-troubleshooting.html" class="guide-card-media">
+                                    <img src="/img/img-600x400-5.jpg" alt="Wall-mounted solar inverter with clearances and a dusty heatsink on a hot afternoon" loading="lazy" width="600" height="400">
+                                </a>
+                                <div class="guide-card-body">
+                                    <h3><a href="/blogs/solar-inverter-derating-troubleshooting.html">Solar Inverter Derating and Overheating Troubleshooting</a></h3>
+                                    <p>Derating is the inverter protecting itself. Separate heat, blocked airflow, grid voltage limits and DC clipping before replacing hardware.</p>
+                                    <div class="blog-card-foot">
+                                        <span class="blog-read-time">Maintenance &amp; Troubleshooting / 7 min read</span>
+                                        <a class="guide-more" href="/blogs/solar-inverter-derating-troubleshooting.html">Read article<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        </div>
+                    </div>
+
+                    <nav class="blog-pager" aria-label="More articles">
+                        <a class="blog-pager-link" href="/blogs/solar-hot-spot-diagnosis.html"><span><i class="fas fa-arrow-left me-2"></i>Previous</span>Solar Hot Spots: Causes, Thermal Imaging and Prevention</a>
+                        <a class="blog-pager-link text-md-end" href="/blogs/solar-soiling-cleaning-frequency.html"><span>Next<i class="fas fa-arrow-right ms-2"></i></span>Solar Panel Cleaning: Soiling Losses and Frequency</a>
+                    </nav>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="blog-sidebar">
+                    <div class="sidebar-box">
+                        <h4>Free Solar Calculators</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/calculators/load-calculator.html">Solar Load Calculator</a></li>
+                            <li><a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a></li>
+                            <li><a href="/calculators/battery-calculator.html">Battery Bank Sizing Calculator</a></li>
+                            <li><a href="/calculators/">All calculators</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>More in Maintenance &amp; Troubleshooting</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/blogs/solar-hot-spot-diagnosis.html">Solar Hot Spots: Causes, Thermal Imaging and Prevention</a></li>
+                            <li><a href="/blogs/solar-soiling-cleaning-frequency.html">Solar Panel Cleaning: Soiling Losses and Frequency</a></li>
+                            <li><a href="/blogs/solar-inverter-derating-troubleshooting.html">Solar Inverter Derating and Overheating Troubleshooting</a></li>
+                            <li><a href="/blogs/solar-ground-fault-troubleshooting.html">Solar Array Ground Fault and Insulation Fault Finding</a></li>
+                            <li><a href="/blogs/solar-microcrack-causes-inspection.html">Microcracks in Solar Panels: Causes, Handling and Inspection</a></li>
+                            <li><a href="/blogs/solar-system-underperformance-diagnosis.html">Solar Output Dropped: A Step-by-Step Diagnosis Checklist</a></li>
+                        </ul>
+                        <a class="guide-more d-inline-block mt-3" href="/blogs/?category=maintenance">View all Maintenance &amp; Troubleshooting<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="sidebar-box">
+                        <h4>Core Design Guides</h4>
+                        <ul class="sidebar-links">
+                            <li><a href="/guides/solar-design-basics.html">How to Design a Grid-Tied PV System</a></li>
+                            <li><a href="/guides/solar-tilt-angle-guide.html">Optimum Tilt Angle &amp; Azimuth</a></li>
+                            <li><a href="/guides/solar-string-sizing-guide.html">String Sizing &amp; MPPT Limits</a></li>
+                            <li><a href="/guides/solar-mounting-structures-guide.html">Solar Mounting Structures</a></li>
+                            <li><a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a></li>
+                            <li><a href="/glossary/">Solar Glossary: 50 terms</a></li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-box sidebar-cta">
+                        <h4>Need a design review?</h4>
+                        <p>Planning a PV system and want a second pair of eyes on the sizing, structure or electrical design?</p>
+                        <a href="/services/work-with-us.html" class="btn btn-accent px-3 py-2">Work With Us<i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- Article End -->
+
+    </main>
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="container footer-main">
+            <div class="footer-top">
+                <div class="footer-brand-block">
+                    <a href="/" class="footer-brand" aria-label="PVDesk home">
+                        <img src="/img/logo-mark.svg" alt="" width="44" height="44">
+                        <span>PV<em>Desk</em></span>
+                    </a>
+                    <p class="footer-statement">Solar design, structures and calculators.</p>
+                    <p class="footer-about">Practical engineering resources for homeowners, solar engineers,
+                        installers, students and EPC teams, worldwide.</p>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+923171084016">0317 1084016</a></li>
+                        <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/923171084016" target="_blank" rel="noopener">+92 317 1084016</a></li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:hello@pvdesk.website">hello@pvdesk.website</a></li>
+                    </ul>
+                </div>
+                <nav class="footer-index" aria-label="PVDesk site index">
+                    <p class="footer-index-title">Explore PVDesk</p>
+                    <div class="footer-all-links">
+                        <a href="/services/">Solar services hub</a>
+                        <a href="/services/solar-panel-cleaning.html">Solar panel cleaning</a>
+                        <a href="/services/inverter-cleaning.html">Inverter cleaning</a>
+                        <a href="/services/mc4-connector-replacement.html">MC4 connector replacement</a>
+                        <a href="/services/solar-fault-diagnosis.html">Solar fault diagnosis</a>
+                        <a href="/services/solar-maintenance-plan.html">Annual maintenance plan</a>
+                        <a href="/services/solar-design-review.html">Solar design review</a>
+                        <a href="/services/work-with-us.html">Design &amp; engineering support</a>
+                        <a href="/calculators/load-calculator.html">Solar Load Calculator</a>
+                        <a href="/calculators/pv-sizing-calculator.html">PV Array Sizing Calculator</a>
+                        <a href="/calculators/battery-calculator.html">Battery Bank Sizing</a>
+                        <a href="/calculators/">All calculators</a>
+                        <a href="/guides/solar-design-basics.html">How to Design a PV System</a>
+                        <a href="/guides/solar-tilt-angle-guide.html">Tilt Angle &amp; Azimuth</a>
+                        <a href="/guides/solar-string-sizing-guide.html">String Sizing</a>
+                        <a href="/guides/solar-cable-sizing-guide.html">Cable Sizing</a>
+                        <a href="/guides/solar-mounting-structures-guide.html">Mounting Structures</a>
+                        <a href="/guides/wind-load-solar-mounting.html">Wind Load &amp; Uplift</a>
+                        <a href="/guides/battery-bank-sizing-guide.html">Battery Bank Sizing Guide</a>
+                        <a href="/guides/solar-site-survey-checklist.html">Site Survey Checklist</a>
+                        <a href="/guides/">All design guides</a>
+                        <a href="/blogs/">PVDesk Blog</a>
+                        <a href="/glossary/">Solar Glossary</a>
+                        <a href="/feed.xml">Blog RSS feed</a>
+                        <a href="/about/">About PVDesk</a>
+                        <a href="/contact/">Contact</a>
+                        <a href="/privacy-policy/">Privacy Policy</a>
+                        <a href="/terms/">Terms of Use</a>
+                        <a href="/disclaimer/">Engineering Disclaimer</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-inner">
+                    <p class="mb-0">&copy; <span id="footer-year">2026</span> PVDesk. All rights reserved.</p>
+                    <p class="mb-0 footer-note">Independent solar engineering resource / English / Worldwide</p>
+                    <p class="mb-0 footer-credit">Base template by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Floating WhatsApp (desktop and tablet) -->
+    <a href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with PVDesk on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
+    <!-- Mobile Action Bar -->
+    <nav class="mobile-action-bar" aria-label="Quick actions">
+        <a class="mob-action" href="tel:+923171084016"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>Call</span></a>
+        <a class="mob-action mob-action-wa" href="https://wa.me/923171084016?text=Hello%20PVDesk%2C%20I%20have%20a%20solar%20design%20question." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+        <a class="mob-action" href="/calculators/"><i class="fas fa-calculator" aria-hidden="true"></i><span>Calculators</span></a>
+        <a class="mob-action mob-action-accent" href="/guides/"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a>
+    </nav>
+
+    <!-- Cookie notice -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-inner">
+            <p class="mb-0">PVDesk uses essential cookies to work and may use analytics or advertising cookies
+                (including Google AdSense) to keep the tools free. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+            <div class="cookie-actions">
+                <button id="cookie-accept" class="btn btn-accent btn-sm cookie-btn" type="button">Got it</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PVDesk scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/enquiry-form.js"></script>
+</body>
+
+</html>
